@@ -1,0 +1,313 @@
+# Maa-HBR pipeline inventory (for EN adaptation)
+
+- Total nodes: **135** across 7 pipeline files
+- By kind: {'action-only': 20, 'ocr-cjk': 62, 'ocr-latin': 28, 'template': 24, 'or-composite': 1, 'nodes': 135, 'templates_referenced': 29, 'unique_expected_in_pipeline': 69, 'unique_cjk_expected_in_pipeline': 58, 'iface_override_expected': 147}
+- Unique `expected` strings in pipelines: 69 (58 contain CJK)
+- Unique templates referenced: 29
+- interface.json tasks: 21, override expected strings: 147
+
+## Battle.json (44 nodes, {'action-only': 5, 'ocr-cjk': 19, 'ocr-latin': 14, 'template': 6})
+
+- `StartBattle` [action-only]
+- `MainStory` [ocr-cjk] expected='主线剧情'
+- `StrengthenAndCultivate` [ocr-cjk] expected='强化/养成'
+- `Event` [ocr-cjk] expected='活动'
+- `SelectStageType` [ocr-latin]
+- `EnterPastStoryEvent` [ocr-latin] expected='STORY'
+- `SelectEvent` [ocr-cjk] expected='开放中'
+- `EnterEventPrismBattle` [ocr-cjk] expected='活动棱镜战'
+- `SelectOrbBossType` [ocr-latin] expected='OrbBoss'
+- `SelectBoss` [ocr-latin]
+- `SelectOrbBoss` [ocr-latin]
+- `DungeonClickToFirstPage` [action-only]
+- `ClickNextPage` [action-only]
+- `SelectDungeonType` [ocr-cjk] expected='强化回廊'
+- `SelectDungeonLevel` [ocr-cjk] expected='炎之回廊'
+- `ArenaTraining` [ocr-cjk] expected='竞技场训练'
+- `SelectLevel` [ocr-latin]
+- `TopLevel` [template] template=SelectBossLevel1__932_514_164_39__882_464_264_139.png, SelectBossLevel2__1152_573_54_54__1102_523_154_154.png [CROP]
+- `AddOrbLevel` [action-only]
+- `HasSelectedOrbLevel` [ocr-latin]
+- `StartFight` [ocr-cjk] expected='战斗', '挑战', '部队编队'
+- `UseAPOrTickets` [template]
+- `AtConfirmConsumeRate` [ocr-cjk] expected='奖励倍率'
+- `ClearAP` [template] template=ClearAp.png
+- `AddAP` [template] template=AddAp.png
+- `ConsumeNAPs` [ocr-latin] expected='1'
+- `APOK` [ocr-latin] expected='OK'
+- `ConsumeAPStones` [ocr-cjk] expected='消耗体力石'
+- `ApNotEnough` [ocr-cjk] expected='体力不足'
+- `HasSelectedUnit` [ocr-latin]
+- `UnitList` [template] template=SelectUnit__1221_36_33_30__1171_0_109_116.png [CROP]
+- `SelectUnit` [ocr-latin] expected='1'
+- `Sally` [ocr-cjk] expected='出击'
+- `Auto` [ocr-latin] expected='AUTO OFF'
+- `Full` [ocr-latin] expected='FULL'
+- `IsAutoOn` [ocr-latin] expected='AUTO ON'
+- `EndFight` [ocr-cjk] expected='奖励'
+- `GiveUp` [ocr-cjk] expected='放弃'
+- `FightAgain` [ocr-cjk] expected='再次挑战'
+- `FightAgainLoop` [action-only]
+- `EndAutoSweep` [ocr-cjk] expected='结束自动刷图'
+- `EnterTimeTrainingArena` [template] template=TimeTrainingArena.png
+- `EndAutoSweepButton` [ocr-cjk] expected='修炼结束'
+- `AutoSweepButton` [ocr-cjk] expected='自动刷图'
+
+## Casual.json (11 nodes, {'ocr-cjk': 9, 'ocr-latin': 2})
+
+- `StartCasual` [ocr-cjk] expected='休闲'
+- `EnterArtsBattle` [ocr-cjk] expected='技术模拟战'
+- `SelectArtsBattleMode` [ocr-cjk] expected='技术模拟战'
+- `SelectArtsBattleNormal` [ocr-cjk] expected='战斗'
+- `SelectArtsBattleEndless` [ocr-cjk] expected='无尽模式'
+- `SwipeToTop` [ocr-cjk] expected='赛季点数'
+- `SelectArtsBattleLevel` [ocr-latin]
+- `HasSelectedArtsBattleUnit` [ocr-latin]
+- `SelectUnitButton` [ocr-cjk] expected='选择队伍'
+- `StartArtsBattle` [ocr-cjk] expected='挑战'
+- `EndArtsBattle` [ocr-cjk] expected='奖励'
+
+## Dungeon.json (15 nodes, {'ocr-latin': 8, 'action-only': 2, 'ocr-cjk': 5})
+
+- `SelectStory` [ocr-latin]
+- `PreviousStory` [ocr-latin]
+- `NextStory` [ocr-latin]
+- `SelectDay` [ocr-latin]
+- `PreviousDay` [action-only]
+- `NextDay` [action-only]
+- `StartFromTheMiddle` [ocr-cjk] expected='从中途开始', '追溯过去'
+- `SelectNormalStory` [ocr-cjk] expected='追溯过去'
+- `SelectTime` [ocr-latin]
+- `PreviousTime` [ocr-latin]
+- `NextTime` [ocr-latin]
+- `MainStoryDungeon` [ocr-latin] expected='Day'
+- `NextTimePeriod` [ocr-cjk] expected='到下一时间段'
+- `RunRight` [ocr-cjk] expected='前进吧'
+- `RunLeft` [ocr-cjk] expected='前进吧'
+
+## General.json (32 nodes, {'action-only': 11, 'ocr-cjk': 12, 'template': 7, 'ocr-latin': 2})
+
+- `StartHBR` [action-only]
+- `EndHBR` [action-only]
+- `EndHBR_PC` [action-only]
+- `EndGame` [ocr-cjk] expected='结束游戏'
+- `AcceptAgreement` [ocr-cjk] expected='同意'
+- `Login` [ocr-cjk] expected='点击开始'
+- `LoginButton` [template] template=LoginButton.png
+- `EndHomepage` [template] template=AtHomePage1__70_263_49_44__20_213_149_144.png [CROP]
+- `AtHomepage` [template] template=AtHomePage1__70_263_49_44__20_213_149_144.png, AtHomePage2__0_233_523_292__0_183_573_392.png [CROP]
+- `GoBack` [template] template=GoBack__27_22_50_55__0_0_127_127.png [CROP]
+- `ExitWindow` [template] template=TopRightGoBack__1121_103_69_67__1071_53_169_167.png [CROP]
+- `SkipHomepageDialogue` [template] template=AtHomePage2__0_233_523_292__0_183_573_392.png [CROP]
+- `GoBackHomepage` [action-only]
+- `HomepageButton` [ocr-cjk] expected='主页'
+- `ForceGoBackHomepage` [action-only]
+- `ClickTopLeft` [action-only]
+- `Click` [action-only]
+- `ClickScreen` [ocr-cjk] expected='点击画面继续', '上吧'
+- `SkipStory` [template] template=SkipStory__1106_46_52_49__1056_0_152_145.png [CROP]
+- `SwipeUp` [action-only]
+- `SwipeDown` [action-only]
+- `SwipeLeft` [action-only]
+- `SwipeRight` [action-only]
+- `SkipCutscene` [ocr-latin] expected='SKIP'
+- `Menu` [ocr-cjk] expected='菜单'
+- `UnitButton` [ocr-cjk] expected='队伍'
+- `ExitMenu` [ocr-cjk] expected='队伍', '角色', '风格', '持有物'
+- `Cancel` [ocr-cjk] expected='取消'
+- `OK` [ocr-latin] expected='OK'
+- `SkipTimeLimitShop` [ocr-cjk] expected='限时商店'
+- `SkipBaseball` [ocr-cjk] expected='中路反击'
+- `GetCommonReward` [ocr-cjk] expected='领取'
+
+## Gift.json (10 nodes, {'ocr-cjk': 7, 'template': 1, 'ocr-latin': 1, 'action-only': 1})
+
+- `Gift` [ocr-cjk] expected='礼物'
+- `GiftBox` [ocr-cjk] expected='礼物箱'
+- `GetGift` [template] template=GetGift__987_606_242_55__937_556_342_155.png [CROP]
+- `GetConfirm` [ocr-cjk] expected='领取'
+- `GetOK` [ocr-latin] expected='OK'
+- `GetCancel` [ocr-cjk] expected='取消'
+- `WeeklyFreeGift` [action-only]
+- `HasWeeklyFreeGift` [ocr-cjk] expected='免费礼包'
+- `PurchaseWeeklyFreeGift` [ocr-cjk] expected='每周免费礼包'
+- `ConfirmPurchase` [ocr-cjk] expected='进行购买'
+
+## Lottery.json (7 nodes, {'ocr-cjk': 5, 'ocr-latin': 1, 'template': 1})
+
+- `Lottery` [ocr-cjk] expected='扭蛋'
+- `AtLottery` [ocr-latin] expected='Lottery'
+- `AtLottery1` [ocr-cjk] expected='扭蛋'
+- `TraverseLottery` [ocr-cjk] expected='还剩', '扭蛋', 'Step'
+- `FreeLottery` [template] template=FreeLottery__845_410_198_67__795_360_298_167.png, FreeLottery2__846_405_190_75__796_355_290_175.png, FreeLottery3.png [CROP]
+- `FreeLotteryTag` [ocr-cjk] expected='还有1次免费'
+- `ConfirmLottery` [ocr-cjk] expected='连抽'
+
+## Mission.json (16 nodes, {'ocr-cjk': 5, 'template': 9, 'or-composite': 1, 'action-only': 1})
+
+- `Mission` [ocr-cjk] expected='任务'
+- `GetReward` [template] template=MissionGetReward__999_606_210_53__949_556_310_153.png [CROP]
+- `MissionPopup` [or-composite]
+- `MonthlyMission` [ocr-cjk] expected='每月任务'
+- `DailyMission` [ocr-cjk] expected='通行证'
+- `ConfirmAtDailyMission` [ocr-cjk] expected='任务'
+- `WeeklyMission` [template] template=AtDailyMission__28_117_1220_50__0_67_1280_150.png, AtDailyMission1.png [CROP]
+- `AccumulatedMission` [template] template=AtWeeklyMission__28_117_1220_50__0_67_1280_150.png, AtWeeklyMission1.png [CROP]
+- `ChallengeMission` [template] template=AtAccumulatedMission__28_117_1220_50__0_67_1280_150.png, AtAccumulatedMission1.png [CROP]
+- `EventMission` [template] template=AtChallengeMission__28_117_1220_50__0_67_1280_150.png, AtChallengeMission1.png [CROP]
+- `LimitedTimeMission` [template] template=AtEventMission__28_117_1220_50__0_67_1280_150.png, AtEventMission1.png [CROP]
+- `BackToHomepage` [template] template=AtLimitedTimeMission__28_117_1220_50__0_67_1280_150.png [CROP]
+- `RewardMission` [action-only]
+- `EnterRewardMission` [ocr-cjk] expected='激励任务'
+- `GetReward1` [template] template=MissionGetReward__999_606_210_53__949_556_310_153.png [CROP]
+- `NoReward` [template] template=NoReward.png
+
+## interface.json override expected strings
+
+- `棱镜战` (/task[2]/pipeline_override/SelectStageType)
+- `宝石棱镜战` (/task[3]/pipeline_override/SelectStageType)
+- `光球BOSS` (/task[4]/pipeline_override/SelectStageType)
+- `开放中` (/task[6]/pipeline_override/SelectEvent)
+- `精选` (/task[6]/pipeline_override/SelectEvent)
+- `废域` (/task[7]/pipeline_override/SelectStageType)
+- `跳过` (/task[7]/pipeline_override/StartFight)
+- `跳过` (/task[7]/pipeline_override/Sally)
+- `废域` (/task[8]/pipeline_override/SelectStageType)
+- `宝珠迷宫` (/task[8]/pipeline_override/SelectDungeonType)
+- `跳过` (/task[8]/pipeline_override/StartFight)
+- `跳过` (/task[8]/pipeline_override/Sally)
+- `B46-B50` (/task[8]/pipeline_override/SelectDungeonLevel)
+- `废域` (/task[9]/pipeline_override/SelectStageType)
+- `圣环之庭` (/task[9]/pipeline_override/SelectDungeonType)
+- `跳过` (/task[9]/pipeline_override/StartFight)
+- `跳过` (/task[9]/pipeline_override/Sally)
+- `竞技场` (/task[17]/pipeline_override/SelectStageType)
+- `出击` (/task[17]/pipeline_override/StartFight)
+- `深渊重锤` (/option/棱镜战boss/cases[0]/pipeline_override/SelectBoss)
+- `钻石眼魔` (/option/棱镜战boss/cases[1]/pipeline_override/SelectBoss)
+- `针嘴鸟` (/option/棱镜战boss/cases[2]/pipeline_override/SelectBoss)
+- `群山重锤` (/option/宝石棱镜战boss/cases[0]/pipeline_override/SelectBoss)
+- `冰雹马` (/option/宝石棱镜战boss/cases[1]/pipeline_override/SelectBoss)
+- `石柱像T` (/option/宝石棱镜战boss/cases[2]/pipeline_override/SelectBoss)
+- `坚甲皓珠` (/option/宝石棱镜战boss/cases[3]/pipeline_override/SelectBoss)
+- `掩面死神O` (/option/宝石棱镜战boss/cases[4]/pipeline_override/SelectBoss)
+- `阿拉克尼巨蛛A` (/option/宝石棱镜战boss/cases[5]/pipeline_override/SelectBoss)
+- `异度监测之眼R` (/option/光球boss/cases[0]/pipeline_override/SelectOrbBoss)
+- `异度监测之眼B` (/option/光球boss/cases[1]/pipeline_override/SelectOrbBoss)
+- `异度监测之眼Y` (/option/光球boss/cases[2]/pipeline_override/SelectOrbBoss)
+- `异度监测之眼W` (/option/光球boss/cases[3]/pipeline_override/SelectOrbBoss)
+- `异度监测之眼P` (/option/光球boss/cases[4]/pipeline_override/SelectOrbBoss)
+- `空无R` (/option/光球boss/cases[5]/pipeline_override/SelectOrbBoss)
+- `空无B` (/option/光球boss/cases[6]/pipeline_override/SelectOrbBoss)
+- `空无Y` (/option/光球boss/cases[7]/pipeline_override/SelectOrbBoss)
+- `空无W` (/option/光球boss/cases[8]/pipeline_override/SelectOrbBoss)
+- `空无P` (/option/光球boss/cases[9]/pipeline_override/SelectOrbBoss)
+- `阿蒙之门R` (/option/光球boss/cases[10]/pipeline_override/SelectOrbBoss)
+- `阿蒙之门B` (/option/光球boss/cases[11]/pipeline_override/SelectOrbBoss)
+- `阿蒙之门Y` (/option/光球boss/cases[12]/pipeline_override/SelectOrbBoss)
+- `阿蒙之门W` (/option/光球boss/cases[13]/pipeline_override/SelectOrbBoss)
+- `阿蒙之门P` (/option/光球boss/cases[14]/pipeline_override/SelectOrbBoss)
+- `1` (/option/光球boss难度/cases[0]/pipeline_override/HasSelectedOrbLevel)
+- `2` (/option/光球boss难度/cases[1]/pipeline_override/HasSelectedOrbLevel)
+- `3` (/option/光球boss难度/cases[2]/pipeline_override/HasSelectedOrbLevel)
+- `4` (/option/光球boss难度/cases[3]/pipeline_override/HasSelectedOrbLevel)
+- `1` (/option/消耗数量/cases[1]/pipeline_override/ConsumeNAPs)
+- `2` (/option/消耗数量/cases[2]/pipeline_override/ConsumeNAPs)
+- `3` (/option/消耗数量/cases[3]/pipeline_override/ConsumeNAPs)
+- `4` (/option/消耗数量/cases[4]/pipeline_override/ConsumeNAPs)
+- `5` (/option/消耗数量/cases[5]/pipeline_override/ConsumeNAPs)
+- `01` (/option/选择队伍/cases[0]/pipeline_override/HasSelectedUnit)
+- `01` (/option/选择队伍/cases[0]/pipeline_override/SelectUnit)
+- `01` (/option/选择队伍/cases[0]/pipeline_override/HasSelectedArtsBattleUnit)
+- `02` (/option/选择队伍/cases[1]/pipeline_override/HasSelectedUnit)
+- `02` (/option/选择队伍/cases[1]/pipeline_override/SelectUnit)
+- `02` (/option/选择队伍/cases[1]/pipeline_override/HasSelectedArtsBattleUnit)
+- `03` (/option/选择队伍/cases[2]/pipeline_override/HasSelectedUnit)
+- `03` (/option/选择队伍/cases[2]/pipeline_override/SelectUnit)
+- `03` (/option/选择队伍/cases[2]/pipeline_override/HasSelectedArtsBattleUnit)
+- `04` (/option/选择队伍/cases[3]/pipeline_override/HasSelectedUnit)
+- `04` (/option/选择队伍/cases[3]/pipeline_override/SelectUnit)
+- `04` (/option/选择队伍/cases[3]/pipeline_override/HasSelectedArtsBattleUnit)
+- `05` (/option/选择队伍/cases[4]/pipeline_override/HasSelectedUnit)
+- `05` (/option/选择队伍/cases[4]/pipeline_override/SelectUnit)
+- `05` (/option/选择队伍/cases[4]/pipeline_override/HasSelectedArtsBattleUnit)
+- `06` (/option/选择队伍/cases[5]/pipeline_override/HasSelectedUnit)
+- `06` (/option/选择队伍/cases[5]/pipeline_override/SelectUnit)
+- `06` (/option/选择队伍/cases[5]/pipeline_override/HasSelectedArtsBattleUnit)
+- `07` (/option/选择队伍/cases[6]/pipeline_override/HasSelectedUnit)
+- `07` (/option/选择队伍/cases[6]/pipeline_override/SelectUnit)
+- `07` (/option/选择队伍/cases[6]/pipeline_override/HasSelectedArtsBattleUnit)
+- `08` (/option/选择队伍/cases[7]/pipeline_override/HasSelectedUnit)
+- `08` (/option/选择队伍/cases[7]/pipeline_override/SelectUnit)
+- `08` (/option/选择队伍/cases[7]/pipeline_override/HasSelectedArtsBattleUnit)
+- `09` (/option/选择队伍/cases[8]/pipeline_override/HasSelectedUnit)
+- `09` (/option/选择队伍/cases[8]/pipeline_override/SelectUnit)
+- `09` (/option/选择队伍/cases[8]/pipeline_override/HasSelectedArtsBattleUnit)
+- `10` (/option/选择队伍/cases[9]/pipeline_override/HasSelectedUnit)
+- `10` (/option/选择队伍/cases[9]/pipeline_override/SelectUnit)
+- `10` (/option/选择队伍/cases[9]/pipeline_override/HasSelectedArtsBattleUnit)
+- `11` (/option/选择队伍/cases[10]/pipeline_override/HasSelectedUnit)
+- `11` (/option/选择队伍/cases[10]/pipeline_override/SelectUnit)
+- `11` (/option/选择队伍/cases[10]/pipeline_override/HasSelectedArtsBattleUnit)
+- `12` (/option/选择队伍/cases[11]/pipeline_override/HasSelectedUnit)
+- `12` (/option/选择队伍/cases[11]/pipeline_override/SelectUnit)
+- `12` (/option/选择队伍/cases[11]/pipeline_override/HasSelectedArtsBattleUnit)
+- `13` (/option/选择队伍/cases[12]/pipeline_override/HasSelectedUnit)
+- `13` (/option/选择队伍/cases[12]/pipeline_override/SelectUnit)
+- `13` (/option/选择队伍/cases[12]/pipeline_override/HasSelectedArtsBattleUnit)
+- `14` (/option/选择队伍/cases[13]/pipeline_override/HasSelectedUnit)
+- `14` (/option/选择队伍/cases[13]/pipeline_override/SelectUnit)
+- `14` (/option/选择队伍/cases[13]/pipeline_override/HasSelectedArtsBattleUnit)
+- `15` (/option/选择队伍/cases[14]/pipeline_override/HasSelectedUnit)
+- `15` (/option/选择队伍/cases[14]/pipeline_override/SelectUnit)
+- `15` (/option/选择队伍/cases[14]/pipeline_override/HasSelectedArtsBattleUnit)
+- `16` (/option/选择队伍/cases[15]/pipeline_override/HasSelectedUnit)
+- `16` (/option/选择队伍/cases[15]/pipeline_override/SelectUnit)
+- `16` (/option/选择队伍/cases[15]/pipeline_override/HasSelectedArtsBattleUnit)
+- `17` (/option/选择队伍/cases[16]/pipeline_override/HasSelectedUnit)
+- `17` (/option/选择队伍/cases[16]/pipeline_override/SelectUnit)
+- `17` (/option/选择队伍/cases[16]/pipeline_override/HasSelectedArtsBattleUnit)
+- `18` (/option/选择队伍/cases[17]/pipeline_override/HasSelectedUnit)
+- `18` (/option/选择队伍/cases[17]/pipeline_override/SelectUnit)
+- `18` (/option/选择队伍/cases[17]/pipeline_override/HasSelectedArtsBattleUnit)
+- `19` (/option/选择队伍/cases[18]/pipeline_override/HasSelectedUnit)
+- `19` (/option/选择队伍/cases[18]/pipeline_override/SelectUnit)
+- `19` (/option/选择队伍/cases[18]/pipeline_override/HasSelectedArtsBattleUnit)
+- `20` (/option/选择队伍/cases[19]/pipeline_override/HasSelectedUnit)
+- `20` (/option/选择队伍/cases[19]/pipeline_override/SelectUnit)
+- `20` (/option/选择队伍/cases[19]/pipeline_override/HasSelectedArtsBattleUnit)
+- `追溯过去` (/option/选择剧情迷宫/cases[0]/pipeline_override/SelectStageType)
+- `第二章` (/option/选择剧情迷宫/cases[0]/pipeline_override/SelectStory)
+- `第三章` (/option/选择剧情迷宫/cases[0]/pipeline_override/PreviousStory)
+- `第四章` (/option/选择剧情迷宫/cases[0]/pipeline_override/PreviousStory)
+- `第五章` (/option/选择剧情迷宫/cases[0]/pipeline_override/PreviousStory)
+- `序章` (/option/选择剧情迷宫/cases[0]/pipeline_override/NextStory)
+- `第一章` (/option/选择剧情迷宫/cases[0]/pipeline_override/NextStory)
+- `25` (/option/选择剧情迷宫/cases[0]/pipeline_override/SelectDay)
+- `4:00` (/option/选择剧情迷宫/cases[0]/pipeline_override/SelectTime)
+- `消耗备用体力` (/option/消耗体力/入场券/cases[1]/pipeline_override/ConsumeAPStones)
+- `\[31A\]普通` (/option/选择技术模拟战关卡/cases[0]/pipeline_override/SelectArtsBattleLevel)
+- `\[31A\]困难` (/option/选择技术模拟战关卡/cases[1]/pipeline_override/SelectArtsBattleLevel)
+- `\[31B\]普通` (/option/选择技术模拟战关卡/cases[2]/pipeline_override/SelectArtsBattleLevel)
+- `\[31B\]困难` (/option/选择技术模拟战关卡/cases[3]/pipeline_override/SelectArtsBattleLevel)
+- `\[31C\]普通` (/option/选择技术模拟战关卡/cases[4]/pipeline_override/SelectArtsBattleLevel)
+- `\[31C\]困难` (/option/选择技术模拟战关卡/cases[5]/pipeline_override/SelectArtsBattleLevel)
+- `\[31D\]普通` (/option/选择技术模拟战关卡/cases[6]/pipeline_override/SelectArtsBattleLevel)
+- `\[31D\]困难` (/option/选择技术模拟战关卡/cases[7]/pipeline_override/SelectArtsBattleLevel)
+- `\[31E\]普通` (/option/选择技术模拟战关卡/cases[8]/pipeline_override/SelectArtsBattleLevel)
+- `\[31E\]困难` (/option/选择技术模拟战关卡/cases[9]/pipeline_override/SelectArtsBattleLevel)
+- `\[31F\]普通` (/option/选择技术模拟战关卡/cases[10]/pipeline_override/SelectArtsBattleLevel)
+- `\[31F\]困难` (/option/选择技术模拟战关卡/cases[11]/pipeline_override/SelectArtsBattleLevel)
+- `\[31X\]普通` (/option/选择技术模拟战关卡/cases[12]/pipeline_override/SelectArtsBattleLevel)
+- `\[31X\]困难` (/option/选择技术模拟战关卡/cases[13]/pipeline_override/SelectArtsBattleLevel)
+- `\[MIX\]困难` (/option/选择技术模拟战关卡/cases[14]/pipeline_override/SelectArtsBattleLevel)
+- `无尽模式` (/option/选择技术模拟战关卡/cases[15]/pipeline_override/SelectArtsBattleLevel)
+- `炎之回廊` (/option/选择强化回廊关卡/cases[0]/pipeline_override/SelectDungeonLevel)
+- `冰之回廊` (/option/选择强化回廊关卡/cases[1]/pipeline_override/SelectDungeonLevel)
+- `雷之回廊` (/option/选择强化回廊关卡/cases[2]/pipeline_override/SelectDungeonLevel)
+- `光之回廊` (/option/选择强化回廊关卡/cases[3]/pipeline_override/SelectDungeonLevel)
+- `暗之回廊` (/option/选择强化回廊关卡/cases[4]/pipeline_override/SelectDungeonLevel)
+- `黄金跳虫巢穴` (/option/选择强化回廊关卡/cases[5]/pipeline_override/SelectDungeonLevel)
+- `雷鸣之庭` (/option/选择圣环之庭关卡/cases[0]/pipeline_override/SelectDungeonLevel)
+- `跳过` (/option/是否跳过战斗/cases[0]/pipeline_override/StartFight)
+- `跳过` (/option/是否跳过战斗/cases[0]/pipeline_override/Sally)

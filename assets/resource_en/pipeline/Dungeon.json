@@ -1,0 +1,292 @@
+{
+    "SelectStory": {
+        "recognition": "OCR",
+        "roi": [
+            488,
+            405,
+            313,
+            137
+        ],
+        "action": "Click",
+        "pre_wait_freezes": 500,
+        "post_wait_freezes": 500,
+        "next": [
+            "SelectStory",
+            "SelectDay",
+            "[JumpBack]PreviousDay",
+            "[JumpBack]NextDay"
+        ],
+        "replace": [
+            [
+                "Chapter2",
+                "Chapter 2"
+            ]
+        ]
+    },
+    "PreviousStory": {
+        "recognition": "OCR",
+        "roi": [
+            488,
+            405,
+            313,
+            137
+        ],
+        "action": "Click",
+        "target": [
+            337,
+            279,
+            51,
+            86
+        ],
+        "post_wait_freezes": 500,
+        "replace": [
+            [
+                "Chapter3",
+                "Chapter 3"
+            ],
+            [
+                "Chapter4",
+                "Chapter 4"
+            ],
+            [
+                "Chapter5",
+                "Chapter 5"
+            ]
+        ]
+    },
+    "NextStory": {
+        "recognition": "OCR",
+        "roi": [
+            488,
+            405,
+            313,
+            137
+        ],
+        "action": "Click",
+        "target": [
+            892,
+            279,
+            51,
+            86
+        ],
+        "post_wait_freezes": 500,
+        "replace": [
+            [
+                "Chapter1",
+                "Chapter 1"
+            ]
+        ]
+    },
+    "SelectDay": {
+        "recognition": "OCR",
+        "roi": [
+            566,
+            163,
+            705,
+            380
+        ],
+        "post_wait_freezes": 500,
+        "next": [
+            "StartFromTheMiddle"
+        ]
+    },
+    "PreviousDay": {
+        "action": "Click",
+        "target": [
+            1032,
+            508,
+            77,
+            52
+        ],
+        "post_wait_freezes": 500
+    },
+    "NextDay": {
+        "action": "Click",
+        "target": [
+            1032,
+            508,
+            77,
+            52
+        ],
+        "post_wait_freezes": 500
+    },
+    "StartFromTheMiddle": {
+        "recognition": "OCR",
+        "roi": [
+            639,
+            230,
+            354,
+            267
+        ],
+        "expected": [
+            "Flashback",
+            "Start from the Middle"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": [
+            "StartFromTheMiddle",
+            "SelectNormalStory",
+            "SelectTime",
+            "[JumpBack]PreviousTime",
+            "[JumpBack]NextTime"
+        ],
+        "replace": [
+            [
+                "StartfromtheMiddle",
+                "Start from the Middle"
+            ]
+        ]
+    },
+    "SelectNormalStory": {
+        "recognition": "OCR",
+        "roi": [
+            834,
+            15,
+            387,
+            73
+        ],
+        "expected": [
+            "Flashback"
+        ],
+        "action": "Click",
+        "next": [
+            "SelectTime",
+            "[JumpBack]PreviousTime",
+            "[JumpBack]NextTime"
+        ]
+    },
+    "SelectTime": {
+        "recognition": "OCR",
+        "roi": [
+            715,
+            330,
+            87,
+            61
+        ],
+        "action": "Click",
+        "target": [
+            1018,
+            333,
+            194,
+            52
+        ],
+        "post_wait_freezes": 500,
+        "timeout": 60000,
+        "next": [
+            "SelectTime",
+            "MainStoryDungeon",
+            "[JumpBack]OK",
+            "[JumpBack]SkipStory"
+        ]
+    },
+    "PreviousTime": {
+        "recognition": "OCR",
+        "action": "Click",
+        "target": [
+            1065,
+            80,
+            121,
+            71
+        ],
+        "post_wait_freezes": 500
+    },
+    "NextTime": {
+        "recognition": "OCR",
+        "action": "Click",
+        "target": [
+            1065,
+            557,
+            121,
+            71
+        ],
+        "post_wait_freezes": 500
+    },
+    "MainStoryDungeon": {
+        "recognition": "OCR",
+        "roi": [
+            61,
+            37,
+            172,
+            73
+        ],
+        "expected": "Day",
+        "next": [
+            "Menu"
+        ]
+    },
+    "NextTimePeriod": {
+        "recognition": "OCR",
+        "roi": [
+            973,
+            566,
+            143,
+            154
+        ],
+        "expected": [
+            "Next Period"
+        ],
+        "action": "Click",
+        "pre_wait_freezes": 500,
+        "timeout": 60000,
+        "next": [
+            "RunRight",
+            "NextTimePeriod",
+            "[JumpBack]OK",
+            "[JumpBack]SkipStory"
+        ],
+        "replace": [
+            [
+                "NextPeriod",
+                "Next Period"
+            ]
+        ]
+    },
+    "RunRight": {
+        "recognition": "OCR",
+        "expected": [
+            "Proceed"
+        ],
+        "action": "Swipe",
+        "begin": [
+            500,
+            300
+        ],
+        "end": [
+            700,
+            300
+        ],
+        "timeout": 180000,
+        "next": [
+            "RunLeft",
+            "[JumpBack]Auto",
+            "[JumpBack]EndFight",
+            "[JumpBack]SkipStory",
+            "[JumpBack]SkipCutscene"
+        ]
+    },
+    "RunLeft": {
+        "recognition": "OCR",
+        "expected": [
+            "Proceed"
+        ],
+        "action": "Swipe",
+        "begin": [
+            700,
+            300
+        ],
+        "end": [
+            500,
+            300
+        ],
+        "end_hold": 2,
+        "timeout": 180000,
+        "next": [
+            "RunRight",
+            "[JumpBack]Auto",
+            "[JumpBack]EndFight",
+            "[JumpBack]SkipStory",
+            "[JumpBack]SkipCutscene"
+        ]
+    }
+}

@@ -1,0 +1,234 @@
+{
+    "StartCasual": {
+        "action": "Click",
+        "recognition": "OCR",
+        "expected": [
+            "Casual"
+        ],
+        "roi": [
+            326,
+            558,
+            954,
+            162
+        ],
+        "post_wait_freezes": 500,
+        "next": [
+            "EnterArtsBattle",
+            "StartCasual",
+            "[JumpBack]GoBackHomepage",
+            "[JumpBack]Auto",
+            "[JumpBack]EndFight",
+            "[JumpBack]ClickScreen",
+            "[JumpBack]SkipStory"
+        ]
+    },
+    "EnterArtsBattle": {
+        "recognition": "OCR",
+        "expected": [
+            "Arts Battles",
+            "Arts Battle"
+        ],
+        "action": "Click",
+        "target_offset": [
+            0,
+            -40,
+            -80,
+            0
+        ],
+        "timeout": 60000,
+        "next": [
+            "SelectArtsBattleMode"
+        ],
+        "replace": [
+            [
+                "ArtsBattles",
+                "Arts Battles"
+            ],
+            [
+                "ArtsBattle",
+                "Arts Battle"
+            ]
+        ]
+    },
+    "SelectArtsBattleMode": {
+        "recognition": "OCR",
+        "expected": [
+            "Arts Battles",
+            "Arts Battle"
+        ],
+        "roi": [
+            77,
+            0,
+            214,
+            83
+        ],
+        "next": [
+            "SelectArtsBattleNormal"
+        ],
+        "replace": [
+            [
+                "ArtsBattles",
+                "Arts Battles"
+            ],
+            [
+                "ArtsBattle",
+                "Arts Battle"
+            ]
+        ]
+    },
+    "SelectArtsBattleNormal": {
+        "recognition": "OCR",
+        "expected": [
+            "Battle",
+            "Fight"
+        ],
+        "action": "Click",
+        "roi": [
+            1102,
+            186,
+            178,
+            150
+        ],
+        "post_wait_freezes": 500,
+        "timeout": 7200000,
+        "next": [
+            "SwipeToTop",
+            "EndArtsBattle",
+            "SelectArtsBattleNormal"
+        ]
+    },
+    "SelectArtsBattleEndless": {
+        "recognition": "OCR",
+        "expected": [
+            "Endless"
+        ],
+        "action": "Click",
+        "roi": [
+            1029,
+            459,
+            177,
+            62
+        ],
+        "timeout": 7200000,
+        "next": [
+            "SwipeToTop",
+            "EndArtsBattle",
+            "SelectArtsBattleEndless"
+        ]
+    },
+    "SwipeToTop": {
+        "recognition": "OCR",
+        "action": "Click",
+        "expected": [
+            "Season Pts.",
+            "Season Points"
+        ],
+        "target": [
+            1172,
+            106
+        ],
+        "post_wait_freezes": 1000,
+        "next": [
+            "SelectArtsBattleLevel",
+            "[JumpBack]SwipeUp"
+        ],
+        "replace": [
+            [
+                "SeasonPoints",
+                "Season Points"
+            ]
+        ]
+    },
+    "SelectArtsBattleLevel": {
+        "recognition": "OCR",
+        "action": "Click",
+        "roi": [
+            131,
+            89,
+            1149,
+            631
+        ],
+        "pre_wait_freezes": 500,
+        "index": 0,
+        "next": [
+            "HasSelectedArtsBattleUnit",
+            "SelectUnitButton",
+            "SelectArtsBattleLevel"
+        ]
+    },
+    "HasSelectedArtsBattleUnit": {
+        "recognition": "OCR",
+        "roi": [
+            518,
+            299,
+            478,
+            62
+        ],
+        "pre_wait_freezes": 500,
+        "post_wait_freezes": 500,
+        "next": [
+            "StartArtsBattle"
+        ]
+    },
+    "SelectUnitButton": {
+        "recognition": "OCR",
+        "action": "Click",
+        "expected": [
+            "Select Squad"
+        ],
+        "post_wait_freezes": 500,
+        "next": [
+            "HasSelectedUnit",
+            "UnitList",
+            "SelectUnitButton"
+        ],
+        "replace": [
+            [
+                "SelectSquad",
+                "Select Squad"
+            ]
+        ]
+    },
+    "StartArtsBattle": {
+        "recognition": "OCR",
+        "action": "Click",
+        "expected": [
+            "Challenge"
+        ],
+        "roi": [
+            695,
+            561,
+            304,
+            72
+        ],
+        "pre_wait_freezes": 1000,
+        "post_wait_freezes": 1000,
+        "next": [
+            "EndArtsBattle",
+            "StartArtsBattle",
+            "[JumpBack]Auto"
+        ],
+        "timeout": 7200000
+    },
+    "EndArtsBattle": {
+        "recognition": "OCR",
+        "action": "Click",
+        "expected": [
+            "Rewards"
+        ],
+        "roi": [
+            21,
+            11,
+            117,
+            99
+        ],
+        "post_wait_freezes": 1000,
+        "next": [
+            "SelectArtsBattleMode",
+            "SwipeToTop",
+            "EndArtsBattle",
+            "[JumpBack]SkipCutscene"
+        ],
+        "timeout": 1200000
+    }
+}

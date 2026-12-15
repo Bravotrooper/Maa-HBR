@@ -1,0 +1,387 @@
+"""Build the EN (Global) resource overlay for Maa-HBR.
+
+Copies assets/resource/pipeline/*.json to assets/resource_en/pipeline/*.json
+applying EN node patches, copies images, installs the en_us PPOCR model set
+(det=zh_cn, rec=en_us per MaaCommonAssets README), patches assets/interface.json
+with an EN resource entry + EN override strings/labels, and writes
+docs/en-adaptation/string-mapping.md documenting every CN->EN decision.
+
+CN pipelines under assets/resource/ are never modified. interface.json IS
+modified (EN-targeted fork build; see docs/en-adaptation/README.md).
+Run from repo root: python tools/build_en_overlay.py
+"""
+import json
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC_PIPE = ROOT / "assets" / "resource" / "pipeline"
+SRC_IMG = ROOT / "assets" / "resource" / "image"
+EN_ROOT = ROOT / "assets" / "resource_en"
+EN_PIPE = EN_ROOT / "pipeline"
+EN_IMG = EN_ROOT / "image"
+EN_MODEL = EN_ROOT / "model" / "ocr"
+COMMON = ROOT / "assets" / "MaaCommonAssets" / "OCR" / "ppocr_v4"
+
+# node patches: {file: {node: {key: value}}} ; value None deletes the key.
+# Evidence codes: UI=<LoadLocalizeTextConfig key>, M=<MasterLocalize label>,
+# C=candidate, needs screenshot verification (see string-mapping.md).
+NODE_PATCHES = {
+    "General.json": {
+        "EndGame": {"expected": ["End Game"]},
+        "AcceptAgreement": {"expected": ["Agree"]},
+        "Login": {"expected": ["Tap to Start"]},
+        "LoginButton": {"recognition": "OCR", "expected": ["Tap to Start"], "template": None, "threshold": None},
+        "HomepageButton": {"expected": ["HOME"]},
+        "ClickScreen": {"expected": ["Tap screen to proceed", "Tap to Start"]},
+        "Menu": {"expected": ["Menu"]},
+        "UnitButton": {"expected": ["Squads"]},
+        "ExitMenu": {"expected": ["Squads", "Character", "Memorias", "Inventory"]},
+        "Cancel": {"expected": ["Cancel"]},
+        "SkipTimeLimitShop": {"expected": ["Limited-Time Shop", "Limited Shop", "Shop"]},
+        "SkipBaseball": {"expected": ["Bunt", "Hit and Run"]},
+        "GetCommonReward": {"expected": ["Claim"]},
+    },
+    "Gift.json": {
+        "Gift": {"expected": ["Gift"]},
+        "GiftBox": {"expected": ["Gift Box"]},
+        "GetGift": {"recognition": "OCR", "expected": ["Claim", "Receive"], "template": None},
+        "GetConfirm": {"expected": ["Claim"]},
+        "GetCancel": {"expected": ["Cancel"]},
+        "HasWeeklyFreeGift": {"expected": ["Free Gift"]},
+        "PurchaseWeeklyFreeGift": {"expected": ["Weekly Free Gift"]},
+        "ConfirmPurchase": {"expected": ["Purchase"]},
+    },
+    "Lottery.json": {
+        "Lottery": {"expected": ["Recruitment", "Lottery", "Recruit"]},
+        "AtLottery1": {"expected": ["Recruitment", "Lottery", "Recruit"]},
+        "TraverseLottery": {"expected": ["Remaining", "Recruitment", "Step", "Recruit"]},
+        "FreeLottery": {"recognition": "OCR", "expected": ["Free", "Recruit", "Draw"], "template": None, "threshold": None},
+        "FreeLotteryTag": {"expected": ["Free", "1 Free"]},
+        "ConfirmLottery": {"expected": ["Recruit x10"]},
+    },
+    "Mission.json": {
+        "Mission": {"expected": ["Missions"]},
+        "GetReward": {"recognition": "OCR", "expected": ["Claim", "Receive"], "roi": [949, 556, 310, 153], "template": None},
+        "MonthlyMission": {"expected": ["Monthly Missions", "Monthly"]},
+        "DailyMission": {"expected": ["Pass", "Light Pass", "Premium Pass"]},
+        "ConfirmAtDailyMission": {"expected": ["Missions"]},
+        "WeeklyMission": {"recognition": "OCR", "expected": ["Daily"], "template": None, "threshold": None},
+        "AccumulatedMission": {"recognition": "OCR", "expected": ["Weekly"], "template": None, "threshold": None},
+        "ChallengeMission": {"recognition": "OCR", "expected": ["Total", "Cumulative", "Accumulated"], "template": None, "threshold": None},
+        "EventMission": {"recognition": "OCR", "expected": ["Challenge"], "template": None, "threshold": None},
+        "LimitedTimeMission": {"recognition": "OCR", "expected": ["Event"], "template": None, "threshold": None},
+        "BackToHomepage": {"recognition": "OCR", "expected": ["Limited-Time", "Limited Time", "Limited"], "template": None, "threshold": None},
+        "EnterRewardMission": {"expected": ["Reward Missions", "Bonus Missions", "Incentive Missions"]},
+        "GetReward1": {"recognition": "OCR", "expected": ["Claim", "Receive"], "template": None},
+    },
+    "Battle.json": {
+        "MainStory": {"expected": ["Story", "Main Story"]},
+        "StrengthenAndCultivate": {"expected": ["Enhance"]},
+        "Event": {"expected": ["Event"]},
+        "SelectEvent": {"expected": ["Open", "Now Open", "Available"]},
+        "EnterEventPrismBattle": {"expected": ["Event Prism Battle"]},
+        "SelectOrbBossType": {"expected": ["Orb Boss", "OrbBoss"]},
+        "SelectBoss": {"replace": None},
+        "SelectDungeonType": {"expected": ["Caverns of Cultivation", "Cultivation"]},
+        "SelectDungeonLevel": {"expected": ["Caverns of Fire"]},
+        "ArenaTraining": {"expected": ["Arena Training", "Hyperbolic Time Arena"]},
+        "StartFight": {"expected": ["Fight", "Squad Formation", "Challenge"]},
+        "AtConfirmConsumeRate": {"expected": ["Reward", "Rate"]},
+        "ConsumeAPStones": {"expected": ["Stamina Stone", "Recovery Stone", "Stamina Recovery"]},
+        "ApNotEnough": {"expected": ["Insufficient Stamina", "Not Enough Stamina", "Out of Stamina"]},
+        "Sally": {"expected": ["Sortie"]},
+        "EndFight": {"expected": ["Rewards"]},
+        "GiveUp": {"expected": ["Give Up"]},
+        "FightAgain": {"expected": ["Fight Again"]},
+        "EndAutoSweep": {"expected": ["Quit Automatic Battle Mode"]},
+        "EndAutoSweepButton": {"expected": ["End Training"]},
+        "AutoSweepButton": {"expected": ["Auto Battle", "Auto"]},
+    },
+    "Casual.json": {
+        "StartCasual": {"expected": ["Casual"]},
+        "EnterArtsBattle": {"expected": ["Arts Battles", "Arts Battle"]},
+        "SelectArtsBattleMode": {"expected": ["Arts Battles", "Arts Battle"]},
+        "SelectArtsBattleNormal": {"expected": ["Battle", "Fight"]},
+        "SelectArtsBattleEndless": {"expected": ["Endless"]},
+        "SwipeToTop": {"expected": ["Season Pts.", "Season Points"]},
+        "SelectUnitButton": {"expected": ["Select Squad"]},
+        "StartArtsBattle": {"expected": ["Challenge"]},
+        "EndArtsBattle": {"expected": ["Rewards"]},
+    },
+    "Dungeon.json": {
+        "StartFromTheMiddle": {"expected": ["Flashback", "Start from the Middle"]},
+        "SelectNormalStory": {"expected": ["Flashback"]},
+        "NextTimePeriod": {"expected": ["Next Period"]},
+        "RunRight": {"expected": ["Proceed"]},
+        "RunLeft": {"expected": ["Proceed"]},
+    },
+}
+
+# space-normalization pairs for nodes whose expected comes from interface overrides
+EXTRA_REPLACE = {
+    "SelectBoss": ["Abyssal Crusher", "Alloy Crusher", "Hail Gorgon", "Pyle Golem T", "Veiled Charon O"],
+    "SelectOrbBoss": [f"Exo Observer {c}" for c in "RBYWP"] + [f"Nihil Rectus {c}" for c in "RBYWP"] + [f"Amon {c}" for c in "RBYWP"],
+    "SelectStageType": ["Prism Battle", "Jewel Prism Battle", "Garden of Memories", "Hyperbolic Time Arena"],
+    "SelectDungeonType": ["Oubliette of Tears", "Gardens of Sacred Rings"],
+    "SelectDungeonLevel": ["Caverns of Ice", "Caverns of Thunder", "Caverns of Light", "Caverns of Darkness", "Gold Skitterer Hive", "Garden of Thunderstrikes"],
+    "SelectEvent": ["Now Open"],
+    "SelectStory": ["Chapter 2"],
+    "PreviousStory": ["Chapter 3", "Chapter 4", "Chapter 5"],
+    "NextStory": ["Chapter 1"],
+}
+
+# interface.json `expected` replacements (exact string -> str or list)
+IFACE_EXPECTED = {
+    "棱镜战": "Prism Battle",
+    "宝石棱镜战": "Jewel Prism Battle",
+    "光球BOSS": "Orb Boss",
+    "废域": "Garden of Memories",
+    "开放中": ["Open", "Now Open"],
+    "精选": "Featured",
+    "跳过": "Skip",
+    "宝珠迷宫": "Oubliette of Tears",
+    "圣环之庭": "Gardens of Sacred Rings",
+    "B46-B50": "L46~L50",
+    "竞技场": "Hyperbolic Time Arena",
+    "出击": "Sortie",
+    "追溯过去": "Flashback",
+    "第二章": "Chapter 2",
+    "第三章": "Chapter 3",
+    "第四章": "Chapter 4",
+    "第五章": "Chapter 5",
+    "序章": "Prologue",
+    "第一章": "Chapter 1",
+    "消耗备用体力": "Backup Stamina",
+    "炎之回廊": "Caverns of Fire",
+    "冰之回廊": "Caverns of Ice",
+    "雷之回廊": "Caverns of Thunder",
+    "光之回廊": "Caverns of Light",
+    "暗之回廊": "Caverns of Darkness",
+    "黄金跳虫巢穴": "Gold Skitterer Hive",
+    "雷鸣之庭": "Garden of Thunderstrikes",
+    "无尽模式": "ENDLESS",
+    # boss names (CN -> EN core name shown on select screen)
+    "深渊重锤": "Abyssal Crusher",
+    "钻石眼魔": "Chrysalis",
+    "针嘴鸟": "Razorwing",
+    "群山重锤": "Alloy Crusher",
+    "冰雹马": "Hail Gorgon",
+    "石柱像T": "Pyle Golem T",
+    "坚甲皓珠": "Gyrevault",
+    "掩面死神O": "Veiled Charon O",
+    "阿拉克尼巨蛛A": "Arachne A",
+    "异度监测之眼R": "Exo Observer R", "异度监测之眼B": "Exo Observer B",
+    "异度监测之眼Y": "Exo Observer Y", "异度监测之眼W": "Exo Observer W",
+    "异度监测之眼P": "Exo Observer P",
+    "空无R": "Nihil Rectus R", "空无B": "Nihil Rectus B", "空无Y": "Nihil Rectus Y",
+    "空无W": "Nihil Rectus W", "空无P": "Nihil Rectus P",
+    "阿蒙之门R": "Amon R", "阿蒙之门B": "Amon B", "阿蒙之门Y": "Amon Y",
+    "阿蒙之门W": "Amon W", "阿蒙之门P": "Amon P",
+    # Arts Battle stage titles (EN arcadestage.title: 'NORMAL [31-A] BATTLE' pattern)
+    r"\[31A\]普通": r"NORMAL \[31-A\] BATTLE", r"\[31A\]困难": r"HARD \[31-A\] BATTLE",
+    r"\[31B\]普通": r"NORMAL \[31-B\] BATTLE", r"\[31B\]困难": r"HARD \[31-B\] BATTLE",
+    r"\[31C\]普通": r"NORMAL \[31-C\] BATTLE", r"\[31C\]困难": r"HARD \[31-C\] BATTLE",
+    r"\[31D\]普通": r"NORMAL \[31-D\] BATTLE", r"\[31D\]困难": r"HARD \[31-D\] BATTLE",
+    r"\[31E\]普通": r"NORMAL \[31-E\] BATTLE", r"\[31E\]困难": r"HARD \[31-E\] BATTLE",
+    r"\[31F\]普通": r"NORMAL \[31-F\] BATTLE", r"\[31F\]困难": r"HARD \[31-F\] BATTLE",
+    r"\[31X\]普通": r"NORMAL \[31-X\] BATTLE", r"\[31X\]困难": r"HARD \[31-X\] BATTLE",
+    r"\[MIX\]困难": r"\[MIX\]",
+}
+
+# interface.json GUI label replacements (task/option/case `name` fields)
+LABEL_MAP = {
+    "启动游戏": "Start Game", "回到主页": "Back to Home",
+    "棱镜战": "Prism Battle", "宝石棱镜战": "Jewel Prism Battle", "光球BOSS": "Orb Boss",
+    "当期活动棱镜战": "Event Prism Battle", "精选活动棱镜战": "Featured Event Prism Battle",
+    "强化回廊扫荡": "Caverns of Cultivation Sweep", "宝珠迷宫扫荡": "Oubliette of Tears Sweep",
+    "圣环之庭扫荡": "Gardens of Sacred Rings Sweep",
+    "每日免费扭蛋": "Daily Free Recruitment", "领取每周免费礼包": "Claim Weekly Free Gift",
+    "领取礼物": "Claim Gifts", "领取任务奖励": "Claim Mission Rewards",
+    "领取激励任务奖励": "Claim Reward Mission Rewards", "时之修炼场": "Hyperbolic Time Arena",
+    "剧情迷宫挂机": "Story Maze Farming", "竞技场挂机": "Arena Training Farming",
+    "技术模拟战": "Arts Battles", "退出游戏(安卓端)": "Exit Game (Android)",
+    "退出游戏(PC端)": "Exit Game (PC)",
+    "棱镜战boss": "Prism Battle Boss", "宝石棱镜战boss": "Jewel Prism Battle Boss",
+    "光球boss": "Orb Boss", "光球boss难度": "Orb Boss Level", "消耗数量": "Runs",
+    "选择队伍": "Squad", "选择剧情迷宫": "Story Maze Stage", "消耗体力/入场券": "Stamina / Ticket",
+    "第几个精选活动": "Featured Event Index", "选择技术模拟战关卡": "Arts Battle Stage",
+    "选择强化回廊关卡": "Cavern", "选择圣环之庭关卡": "Garden", "是否跳过战斗": "Skip Battle",
+    "清空剩余体力": "Use All Remaining Stamina", "体力石": "Stamina Stone", "入场券": "Ticket",
+    "备用体力": "Backup Stamina", "主线第二章Day25 4:00": "Main Story Chapter 2 Day 25 4:00",
+    "无尽模式": "ENDLESS",
+    "炎之回廊": "Caverns of Fire", "冰之回廊": "Caverns of Ice", "雷之回廊": "Caverns of Thunder",
+    "光之回廊": "Caverns of Light", "暗之回廊": "Caverns of Darkness",
+    "黄金跳虫巢穴": "Gold Skitterer Hive", "雷鸣之庭": "Garden of Thunderstrikes",
+    "31A 普通": "31-A NORMAL", "31A 困难": "31-A HARD", "31B 普通": "31-B NORMAL",
+    "31B 困难": "31-B HARD", "31C 普通": "31-C NORMAL", "31C 困难": "31-C HARD",
+    "31D 普通": "31-D NORMAL", "31D 困难": "31-D HARD", "31E 普通": "31-E NORMAL",
+    "31E 困难": "31-E HARD", "31F 普通": "31-F NORMAL", "31F 困难": "31-F HARD",
+    "31X 普通": "31-X NORMAL", "31X 困难": "31-X HARD", "MIX 困难": "MIX HARD",
+    "模拟器": "Emulator (ADB)", "PC端": "PC",
+    "体力(不足时使用体力石)": "Stamina (use stone if insufficient)",
+    "体力(不足时使用备用体力)": "Stamina (use backup if insufficient)",
+}
+# substring boss-name replacements for compound case labels (e.g. orb-type prefixes)
+BOSS_SUBS = [
+    ("异度监测之眼", "Exo Observer"), ("阿蒙之门", "Amon"), ("空无", "Nihil Rectus"),
+    ("深渊重锤", "Abyssal Crusher"), ("钻石眼魔", "Chrysalis"), ("针嘴鸟", "Razorwing"),
+    ("群山重锤", "Alloy Crusher"), ("冰雹马", "Hail Gorgon"), ("石柱像T", "Pyle Golem T"),
+    ("坚甲皓珠", "Gyrevault"), ("掩面死神O", "Veiled Charon O"), ("阿拉克尼巨蛛A", "Arachne A"),
+    # orb-type case-label prefixes (GUI cosmetics only; EN category names unverified)
+    ("暴击光球", "Crit Orb"), ("复活光球", "Revival Orb"), ("驱动光球", "Drive Orb"),
+    ("强攻光球", "Attack Orb"), ("集中光球", "Focus Orb"), ("填充光球", "Fill Orb"),
+    ("软化光球", "Soften Orb"), ("防护光球", "Guard Orb"), ("治愈光球", "Heal Orb"),
+    ("衰灭光球", "Decay Orb"),
+]
+def cn_boss_subs_needed(s):
+    return any(cn in s for cn, _ in BOSS_SUBS)
+
+def apply_boss_subs(s):
+    for cn, en in BOSS_SUBS:
+        s = s.replace(cn, en)
+    return s
+
+# boss case labels reuse IFACE_EXPECTED boss core names
+for _cn, _en in IFACE_EXPECTED.items():
+    if isinstance(_en, str) and _cn not in LABEL_MAP and not _cn.startswith("\\"):
+        LABEL_MAP[_cn] = _en
+
+def build_pipelines():
+    EN_PIPE.mkdir(parents=True, exist_ok=True)
+    changed = 0
+    for pf in sorted(SRC_PIPE.glob("*.json")):
+        data = json.loads(pf.read_text(encoding="utf-8"))
+        for node_name, patch in NODE_PATCHES.get(pf.name, {}).items():
+            if node_name not in data:
+                raise SystemExit(f"patch target missing: {pf.name}:{node_name}")
+            for k, v in patch.items():
+                if v is None:
+                    data[node_name].pop(k, None)
+                else:
+                    data[node_name][k] = v
+            changed += 1
+        # en PP-OCR rec has no space glyph: normalize nospace->spaced via `replace`
+        # (same mechanism CN pipeline uses for "AUTO OFF"). Skip regex-y expecteds.
+        for node_name, node in data.items():
+            if not isinstance(node, dict) or node.get("recognition") != "OCR":
+                continue
+            exp = node.get("expected", [])
+            if isinstance(exp, str):
+                exp = [exp]
+            pairs = []
+            existing = node.get("replace") or []
+            existing_froms = set()
+            if existing and isinstance(existing[0], list):
+                existing_froms = {p[0] for p in existing if isinstance(p, list) and p}
+            elif existing and all(isinstance(x, str) for x in existing) and len(existing) >= 2:
+                existing_froms = set(existing[0::2])
+            for e in exp:
+                if isinstance(e, str) and " " in e and not any(c in e for c in r"\[]().*+?^$|{}"):
+                    nospace = e.replace(" ", "")
+                    if nospace not in existing_froms:
+                        pairs.append([nospace, e])
+            # interface-override-driven expecteds (boss names etc.) per node
+            for e in EXTRA_REPLACE.get(node_name, []):
+                nospace = e.replace(" ", "")
+                if nospace not in existing_froms and [nospace, e] not in pairs:
+                    pairs.append([nospace, e])
+            if pairs:
+                if existing and isinstance(existing[0], list):
+                    node["replace"] = existing + pairs
+                elif not existing:
+                    node["replace"] = pairs
+        (EN_PIPE / pf.name).write_text(json.dumps(data, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
+    print(f"pipelines: {changed} node patches applied (+space-normalization replace pairs)")
+
+def build_images_and_model():
+    EN_IMG.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for img in SRC_IMG.iterdir():
+        if img.is_file():
+            shutil.copy2(img, EN_IMG / img.name)
+            n += 1
+    EN_MODEL.mkdir(parents=True, exist_ok=True)
+    (EN_ROOT / "model" / ".gitignore").write_text("ocr\n", encoding="utf-8")
+    shutil.copy2(COMMON / "zh_cn" / "det.onnx", EN_MODEL / "det.onnx")
+    shutil.copy2(COMMON / "en_us" / "rec.onnx", EN_MODEL / "rec.onnx")
+    shutil.copy2(COMMON / "en_us" / "keys.txt", EN_MODEL / "keys.txt")
+    print(f"images copied: {n}; EN OCR model set -> {EN_MODEL} (det=zh_cn, rec/keys=en_us)")
+
+def patch_interface():
+    p = ROOT / "assets" / "interface.json"
+    iface = json.loads(p.read_text(encoding="utf-8"))
+    # EN resource entry layered over CN base
+    res = iface.get("resource", [])
+    if not any(isinstance(r, dict) and "resource_en" in json.dumps(r) for r in res):
+        res.append({"name": "English (Global)", "path": ["{PROJECT_DIR}/resource", "{PROJECT_DIR}/resource_en"]})
+        iface["resource"] = res
+    stats = {"expected": 0, "labels": 0}
+    def walk(v):
+        if isinstance(v, dict):
+            for k, x in list(v.items()):
+                if k == "expected":
+                    if isinstance(x, str) and x in IFACE_EXPECTED:
+                        v[k] = IFACE_EXPECTED[x]; stats["expected"] += 1
+                    elif isinstance(x, list):
+                        v[k] = [IFACE_EXPECTED.get(i, i) if isinstance(i, str) else i for i in x]
+                        stats["expected"] += sum(1 for i in x if isinstance(i, str) and i in IFACE_EXPECTED)
+                elif k == "name" and isinstance(x, str) and x in LABEL_MAP:
+                    v[k] = LABEL_MAP[x]; stats["labels"] += 1
+                elif k == "name" and isinstance(x, str) and cn_boss_subs_needed(x):
+                    v[k] = apply_boss_subs(x); stats["labels"] += 1
+                else:
+                    walk(x)
+        elif isinstance(v, list):
+            for i in v:
+                walk(i)
+    walk(iface)
+    # option dict keys are label-like too (referenced by task option lists by name)
+    opt = iface.get("option", {})
+    new_opt = {}
+    for k, v in opt.items():
+        new_k = LABEL_MAP.get(k, k)
+        if new_k != k:
+            stats["labels"] += 1
+            # task "option" lists reference options by original key; rename there too
+        new_opt[new_k] = v
+    iface["option"] = new_opt
+    for t in iface.get("task", []):
+        if isinstance(t.get("option"), list):
+            t["option"] = [LABEL_MAP.get(o, o) for o in t["option"]]
+    p.write_text(json.dumps(iface, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
+    print(f"interface.json patched: {stats}")
+
+def write_mapping_doc():
+    lines = ["# CN -> EN string mapping (EN overlay)", "",
+             "Evidence sources: UI = client's LoadLocalizeTextConfig.asset.json (extracted via hbrip from the local EN install);",
+             "M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI (needs screenshot/debug loop).", "",
+             "## Pipeline node patches", ""]
+    for fname, nodes in NODE_PATCHES.items():
+        for node, patch in nodes.items():
+            if "expected" in patch and patch["expected"]:
+                lines.append(f"- `{fname}:{node}` -> {patch['expected']}")
+    lines += ["", "## interface.json overrides", ""]
+    for cn, en in IFACE_EXPECTED.items():
+        lines.append(f"- `{cn}` -> `{en}`")
+    lines += ["", "## Known-unverified (Phase 4 debug loop must confirm on live EN client)", "",
+              "- Stage-type tabs: Prism Battle / Jewel Prism Battle / Orb Boss / Garden of Memories (废域)",
+              "- Mission tabs: Total/Cumulative (累计）, Limited-Time tab name; Pass tab (通行证）",
+              "- AP dialogs: AtConfirmConsumeRate title, ConsumeAPStones / ApNotEnough wording",
+              "- Auto-sweep buttons: EndAutoSweep / AutoSweepButton wording",
+              "- Arts Battles stage list format (`NORMAL [31-A] BATTLE` pattern) and MIX stage",
+              "- Event status text (Open/Now Open), Featured tab, Event Prism Battle entry",
+              "- Baseball node (SkipBaseball), ClickScreen second alternative, Challenge button",
+              "- Template-retained nodes: AtHomepage/AtHomePage2, TopLevel crops, TimeTrainingArena icon, Consume* icons",
+              "- EN boss names on select screens (core name without [Vision] prefix assumed)"]
+    out = ROOT / "docs" / "en-adaptation" / "string-mapping.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print(f"wrote {out}")
+
+if __name__ == "__main__":
+    build_pipelines()
+    build_images_and_model()
+    patch_interface()
+    write_mapping_doc()
+    print("EN overlay built: assets/resource_en + EN interface.json")

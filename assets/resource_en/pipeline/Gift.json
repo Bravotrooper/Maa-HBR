@@ -1,0 +1,179 @@
+{
+    "Gift": {
+        "recognition": "OCR",
+        "action": "Click",
+        "roi": [
+            207,
+            557,
+            178,
+            163
+        ],
+        "expected": [
+            "Gift"
+        ],
+        "post_wait_freezes": 500,
+        "next": [
+            "GiftBox",
+            "Gift"
+        ]
+    },
+    "GiftBox": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            0,
+            245,
+            110
+        ],
+        "expected": [
+            "Gift Box"
+        ],
+        "post_wait_freezes": 500,
+        "next": [
+            "GetGift",
+            "GoBackHomepage"
+        ],
+        "replace": [
+            [
+                "GiftBox",
+                "Gift Box"
+            ]
+        ]
+    },
+    "GetGift": {
+        "recognition": "OCR",
+        "roi": [
+            987,
+            606,
+            242,
+            55
+        ],
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": [
+            "GetGift",
+            "GetConfirm",
+            "GoBackHomepage"
+        ],
+        "expected": [
+            "Claim",
+            "Receive"
+        ]
+    },
+    "GetConfirm": {
+        "recognition": "OCR",
+        "action": "Click",
+        "roi": [
+            737,
+            582,
+            130,
+            49
+        ],
+        "expected": [
+            "Claim"
+        ],
+        "post_wait_freezes": 1000,
+        "next": [
+            "GetOK",
+            "GetCancel"
+        ]
+    },
+    "GetOK": {
+        "recognition": "OCR",
+        "action": "Click",
+        "expected": "OK",
+        "post_wait_freezes": 500,
+        "next": [
+            "GetOK",
+            "GoBackHomepage"
+        ]
+    },
+    "GetCancel": {
+        "recognition": "OCR",
+        "action": "Click",
+        "expected": [
+            "Cancel"
+        ],
+        "post_wait_freezes": 500,
+        "next": "GoBackHomepage"
+    },
+    "WeeklyFreeGift": {
+        "post_wait_freezes": 1000,
+        "next": [
+            "HasWeeklyFreeGift",
+            "GoBackHomepage"
+        ]
+    },
+    "HasWeeklyFreeGift": {
+        "recognition": "OCR",
+        "expected": [
+            "Free Gift"
+        ],
+        "roi": [
+            921,
+            34,
+            252,
+            83
+        ],
+        "action": "Click",
+        "target": [
+            1113,
+            40,
+            25,
+            26
+        ],
+        "post_wait_freezes": 1000,
+        "next": [
+            "PurchaseWeeklyFreeGift",
+            "HasWeeklyFreeGift"
+        ],
+        "replace": [
+            [
+                "FreeGift",
+                "Free Gift"
+            ]
+        ]
+    },
+    "PurchaseWeeklyFreeGift": {
+        "recognition": "OCR",
+        "expected": [
+            "Weekly Free Gift"
+        ],
+        "action": "Click",
+        "target_offset": [
+            14,
+            114,
+            -30,
+            0
+        ],
+        "post_wait_freezes": 1000,
+        "next": [
+            "ConfirmPurchase",
+            "PurchaseWeeklyFreeGift"
+        ],
+        "replace": [
+            [
+                "WeeklyFreeGift",
+                "Weekly Free Gift"
+            ]
+        ]
+    },
+    "ConfirmPurchase": {
+        "recognition": "OCR",
+        "expected": [
+            "Purchase"
+        ],
+        "roi": [
+            295,
+            458,
+            726,
+            178
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "ConfirmPurchase",
+            "GoBackHomepage"
+        ]
+    }
+}

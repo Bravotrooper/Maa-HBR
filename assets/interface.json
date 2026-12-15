@@ -10,11 +10,11 @@
     "contact": "https://github.com/KarylDAZE https://space.bilibili.com/36896210",
     "controller": [
         {
-            "name": "模拟器",
+            "name": "Emulator (ADB)",
             "type": "Adb"
         },
         {
-            "name": "PC端",
+            "name": "PC",
             "type": "Win32",
             "win32": {
                 "mouse": "Seize",
@@ -28,34 +28,41 @@
             "path": [
                 "{PROJECT_DIR}/resource"
             ]
+        },
+        {
+            "name": "English (Global)",
+            "path": [
+                "{PROJECT_DIR}/resource",
+                "{PROJECT_DIR}/resource_en"
+            ]
         }
     ],
     "task": [
         {
-            "name": "启动游戏",
+            "name": "Start Game",
             "entry": "StartHBR",
             "default_check": true,
             "description": "启动游戏(若原本未启动)。\n注：无法通过此任务启动PC端HBR。若需要启动PC端HBR请在设置-启动设置中进行相关设定"
         },
         {
-            "name": "回到主页",
+            "name": "Back to Home",
             "entry": "GoBackHomepage",
             "default_check": true,
             "description": "启动游戏后必须回到主页，才能正常执行其他任务。"
         },
         {
-            "name": "棱镜战",
+            "name": "Prism Battle",
             "entry": "StartBattle",
             "option": [
-                "棱镜战boss",
-                "消耗体力/入场券",
-                "消耗数量",
-                "选择队伍",
-                "是否跳过战斗"
+                "Prism Battle Boss",
+                "Stamina / Ticket",
+                "Runs",
+                "Squad",
+                "Skip Battle"
             ],
             "pipeline_override": {
                 "SelectStageType": {
-                    "expected": "棱镜战",
+                    "expected": "Prism Battle",
                     "roi": [
                         724,
                         517,
@@ -70,18 +77,18 @@
             "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
         },
         {
-            "name": "宝石棱镜战",
+            "name": "Jewel Prism Battle",
             "entry": "StartBattle",
             "option": [
-                "宝石棱镜战boss",
-                "消耗体力/入场券",
-                "消耗数量",
-                "选择队伍",
-                "是否跳过战斗"
+                "Jewel Prism Battle Boss",
+                "Stamina / Ticket",
+                "Runs",
+                "Squad",
+                "Skip Battle"
             ],
             "pipeline_override": {
                 "SelectStageType": {
-                    "expected": "宝石棱镜战"
+                    "expected": "Jewel Prism Battle"
                 }
             },
             "default_check": false,
@@ -90,18 +97,18 @@
             "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
         },
         {
-            "name": "光球BOSS",
+            "name": "Orb Boss",
             "entry": "StartBattle",
             "option": [
-                "光球boss",
-                "光球boss难度",
-                "消耗体力/入场券",
-                "消耗数量",
-                "选择队伍"
+                "Orb Boss",
+                "Orb Boss Level",
+                "Stamina / Ticket",
+                "Runs",
+                "Squad"
             ],
             "pipeline_override": {
                 "SelectStageType": {
-                    "expected": "光球BOSS",
+                    "expected": "Orb Boss",
                     "next": "SelectOrbBossType"
                 }
             },
@@ -111,13 +118,13 @@
             "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
         },
         {
-            "name": "当期活动棱镜战",
+            "name": "Event Prism Battle",
             "entry": "StartBattle",
             "option": [
-                "消耗体力/入场券",
-                "消耗数量",
-                "选择队伍",
-                "是否跳过战斗"
+                "Stamina / Ticket",
+                "Runs",
+                "Squad",
+                "Skip Battle"
             ],
             "pipeline_override": {
                 "StartBattle": {
@@ -130,14 +137,14 @@
             "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
         },
         {
-            "name": "精选活动棱镜战",
+            "name": "Featured Event Prism Battle",
             "entry": "StartBattle",
             "option": [
-                "第几个精选活动",
-                "消耗体力/入场券",
-                "消耗数量",
-                "选择队伍",
-                "是否跳过战斗"
+                "Featured Event Index",
+                "Stamina / Ticket",
+                "Runs",
+                "Squad",
+                "Skip Battle"
             ],
             "pipeline_override": {
                 "StartBattle": {
@@ -154,8 +161,11 @@
                         86
                     ],
                     "expected": [
-                        "开放中",
-                        "精选"
+                        [
+                            "Open",
+                            "Now Open"
+                        ],
+                        "Featured"
                     ]
                 }
             },
@@ -165,24 +175,24 @@
             "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
         },
         {
-            "name": "强化回廊扫荡",
+            "name": "Caverns of Cultivation Sweep",
             "entry": "StartBattle",
             "option": [
-                "选择强化回廊关卡",
-                "消耗体力/入场券",
-                "消耗数量",
-                "选择队伍"
+                "Cavern",
+                "Stamina / Ticket",
+                "Runs",
+                "Squad"
             ],
             "pipeline_override": {
                 "SelectStageType": {
-                    "expected": "废域",
+                    "expected": "Garden of Memories",
                     "next": "DungeonClickToFirstPage"
                 },
                 "StartFight": {
-                    "expected": "跳过"
+                    "expected": "Skip"
                 },
                 "Sally": {
-                    "expected": "跳过"
+                    "expected": "Skip"
                 }
             },
             "default_check": false,
@@ -191,29 +201,29 @@
             "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
         },
         {
-            "name": "宝珠迷宫扫荡",
+            "name": "Oubliette of Tears Sweep",
             "entry": "StartBattle",
             "option": [
-                "消耗体力/入场券",
-                "消耗数量",
-                "选择队伍"
+                "Stamina / Ticket",
+                "Runs",
+                "Squad"
             ],
             "pipeline_override": {
                 "SelectStageType": {
-                    "expected": "废域",
+                    "expected": "Garden of Memories",
                     "next": "DungeonClickToFirstPage"
                 },
                 "SelectDungeonType": {
-                    "expected": "宝珠迷宫"
+                    "expected": "Oubliette of Tears"
                 },
                 "StartFight": {
-                    "expected": "跳过"
+                    "expected": "Skip"
                 },
                 "Sally": {
-                    "expected": "跳过"
+                    "expected": "Skip"
                 },
                 "SelectDungeonLevel": {
-                    "expected": "B46-B50"
+                    "expected": "L46~L50"
                 }
             },
             "default_check": false,
@@ -222,27 +232,27 @@
             "description": "目前仅支持扫荡B46-B50。\n队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
         },
         {
-            "name": "圣环之庭扫荡",
+            "name": "Gardens of Sacred Rings Sweep",
             "entry": "StartBattle",
             "option": [
-                "选择圣环之庭关卡",
-                "消耗体力/入场券",
-                "消耗数量",
-                "选择队伍"
+                "Garden",
+                "Stamina / Ticket",
+                "Runs",
+                "Squad"
             ],
             "pipeline_override": {
                 "SelectStageType": {
-                    "expected": "废域",
+                    "expected": "Garden of Memories",
                     "next": "DungeonClickToFirstPage"
                 },
                 "SelectDungeonType": {
-                    "expected": "圣环之庭"
+                    "expected": "Gardens of Sacred Rings"
                 },
                 "StartFight": {
-                    "expected": "跳过"
+                    "expected": "Skip"
                 },
                 "Sally": {
-                    "expected": "跳过"
+                    "expected": "Skip"
                 }
             },
             "default_check": false,
@@ -251,7 +261,7 @@
             "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
         },
         {
-            "name": "每日免费扭蛋",
+            "name": "Daily Free Recruitment",
             "entry": "Lottery",
             "default_check": true,
             "repeatable": true,
@@ -259,36 +269,36 @@
             "description": "需要设置为不小于当前存在免费扭蛋次数的卡池数。例如有2个卡池有免费扭蛋次数，则至少设置为2。"
         },
         {
-            "name": "领取每周免费礼包",
+            "name": "Claim Weekly Free Gift",
             "entry": "WeeklyFreeGift",
             "default_check": true
         },
         {
-            "name": "领取礼物",
+            "name": "Claim Gifts",
             "entry": "Gift",
             "default_check": true
         },
         {
-            "name": "领取任务奖励",
+            "name": "Claim Mission Rewards",
             "entry": "Mission",
             "default_check": true
         },
         {
-            "name": "领取激励任务奖励",
+            "name": "Claim Reward Mission Rewards",
             "entry": "RewardMission",
             "default_check": true
         },
         {
-            "name": "时之修炼场",
+            "name": "Hyperbolic Time Arena",
             "entry": "EnterTimeTrainingArena",
             "default_check": true
         },
         {
-            "name": "剧情迷宫挂机",
+            "name": "Story Maze Farming",
             "entry": "MainStory",
             "option": [
-                "选择队伍",
-                "选择剧情迷宫"
+                "Squad",
+                "Story Maze Stage"
             ],
             "pipeline_override": {
                 "Menu": {
@@ -299,21 +309,21 @@
             "description": "迷宫挂机刷取溶液或提升技能等级"
         },
         {
-            "name": "竞技场挂机",
+            "name": "Arena Training Farming",
             "entry": "StrengthenAndCultivate",
             "option": [
-                "选择队伍"
+                "Squad"
             ],
             "pipeline_override": {
                 "SelectStageType": {
-                    "expected": "竞技场",
+                    "expected": "Hyperbolic Time Arena",
                     "next": [
                         "ArenaTraining",
                         "[JumpBack]SkipStory"
                     ]
                 },
                 "StartFight": {
-                    "expected": "出击"
+                    "expected": "Sortie"
                 },
                 "EndFight": {
                     "next": "FightAgainLoop"
@@ -323,11 +333,11 @@
             "description": "目前仅会选择已解锁的最高难度(最新进度为特别训练II)。\n队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
         },
         {
-            "name": "技术模拟战",
+            "name": "Arts Battles",
             "entry": "StartCasual",
             "option": [
-                "选择队伍",
-                "选择技术模拟战关卡"
+                "Squad",
+                "Arts Battle Stage"
             ],
             "pipeline_override": {
                 "HasSelectedUnit": {
@@ -346,102 +356,102 @@
             }
         },
         {
-            "name": "退出游戏(安卓端)",
+            "name": "Exit Game (Android)",
             "entry": "EndHBR"
         },
         {
-            "name": "退出游戏(PC端)",
+            "name": "Exit Game (PC)",
             "entry": "EndHBR_PC"
         }
     ],
     "option": {
-        "棱镜战boss": {
+        "Prism Battle Boss": {
             "type": "select",
             "cases": [
                 {
-                    "name": "深渊重锤",
+                    "name": "Abyssal Crusher",
                     "pipeline_override": {
                         "SelectBoss": {
-                            "expected": "深渊重锤"
+                            "expected": "Abyssal Crusher"
                         }
                     }
                 },
                 {
-                    "name": "钻石眼魔",
+                    "name": "Chrysalis",
                     "pipeline_override": {
                         "SelectBoss": {
-                            "expected": "钻石眼魔"
+                            "expected": "Chrysalis"
                         }
                     }
                 },
                 {
-                    "name": "针嘴鸟",
+                    "name": "Razorwing",
                     "pipeline_override": {
                         "SelectBoss": {
-                            "expected": "针嘴鸟"
+                            "expected": "Razorwing"
                         }
                     }
                 }
             ]
         },
-        "宝石棱镜战boss": {
+        "Jewel Prism Battle Boss": {
             "type": "select",
             "cases": [
                 {
-                    "name": "群山重锤",
+                    "name": "Alloy Crusher",
                     "pipeline_override": {
                         "SelectBoss": {
-                            "expected": "群山重锤"
+                            "expected": "Alloy Crusher"
                         }
                     }
                 },
                 {
-                    "name": "冰雹马",
+                    "name": "Hail Gorgon",
                     "pipeline_override": {
                         "SelectBoss": {
-                            "expected": "冰雹马"
+                            "expected": "Hail Gorgon"
                         }
                     }
                 },
                 {
-                    "name": "石柱像T",
+                    "name": "Pyle Golem T",
                     "pipeline_override": {
                         "SelectBoss": {
-                            "expected": "石柱像T"
+                            "expected": "Pyle Golem T"
                         }
                     }
                 },
                 {
-                    "name": "坚甲皓珠",
+                    "name": "Gyrevault",
                     "pipeline_override": {
                         "SelectBoss": {
-                            "expected": "坚甲皓珠"
+                            "expected": "Gyrevault"
                         }
                     }
                 },
                 {
-                    "name": "掩面死神O",
+                    "name": "Veiled Charon O",
                     "pipeline_override": {
                         "SelectBoss": {
-                            "expected": "掩面死神O"
+                            "expected": "Veiled Charon O"
                         }
                     }
                 },
                 {
-                    "name": "阿拉克尼巨蛛A",
+                    "name": "Arachne A",
                     "pipeline_override": {
                         "SelectBoss": {
-                            "expected": "阿拉克尼巨蛛A"
+                            "expected": "Arachne A"
                         }
                     }
                 }
             ]
         },
-        "光球boss": {
+        "Orb Boss": {
             "type": "select",
             "cases": [
                 {
-                    "name": "暴击光球-异度监测之眼R",
+                    "name": "Crit Orb-Exo ObserverR",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -450,12 +460,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "异度监测之眼R"
+                            "expected": "Exo Observer R"
                         }
                     }
                 },
                 {
-                    "name": "复活光球-异度监测之眼B",
+                    "name": "Revival Orb-Exo ObserverB",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -464,12 +474,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "异度监测之眼B"
+                            "expected": "Exo Observer B"
                         }
                     }
                 },
                 {
-                    "name": "驱动光球-异度监测之眼Y",
+                    "name": "Drive Orb-Exo ObserverY",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -478,12 +488,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "异度监测之眼Y"
+                            "expected": "Exo Observer Y"
                         }
                     }
                 },
                 {
-                    "name": "防护光球-异度监测之眼W",
+                    "name": "Guard Orb-Exo ObserverW",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -492,12 +502,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "异度监测之眼W"
+                            "expected": "Exo Observer W"
                         }
                     }
                 },
                 {
-                    "name": "强攻光球-异度监测之眼P",
+                    "name": "Attack Orb-Exo ObserverP",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -506,12 +516,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "异度监测之眼P"
+                            "expected": "Exo Observer P"
                         }
                     }
                 },
                 {
-                    "name": "集中光球-空无R",
+                    "name": "Focus Orb-Nihil RectusR",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -520,12 +530,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "空无R"
+                            "expected": "Nihil Rectus R"
                         }
                     }
                 },
                 {
-                    "name": "填充光球-空无B",
+                    "name": "Fill Orb-Nihil RectusB",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -534,12 +544,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "空无B"
+                            "expected": "Nihil Rectus B"
                         }
                     }
                 },
                 {
-                    "name": "治愈光球-空无Y",
+                    "name": "Heal Orb-Nihil RectusY",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -548,12 +558,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "空无Y"
+                            "expected": "Nihil Rectus Y"
                         }
                     }
                 },
                 {
-                    "name": "软化光球-空无W",
+                    "name": "Soften Orb-Nihil RectusW",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -562,12 +572,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "空无W"
+                            "expected": "Nihil Rectus W"
                         }
                     }
                 },
                 {
-                    "name": "衰灭光球-空无P",
+                    "name": "Decay Orb-Nihil RectusP",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -576,12 +586,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "空无P"
+                            "expected": "Nihil Rectus P"
                         }
                     }
                 },
                 {
-                    "name": "阿蒙之门R",
+                    "name": "Amon R",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -590,12 +600,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "阿蒙之门R"
+                            "expected": "Amon R"
                         }
                     }
                 },
                 {
-                    "name": "阿蒙之门B",
+                    "name": "Amon B",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -604,12 +614,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "阿蒙之门B"
+                            "expected": "Amon B"
                         }
                     }
                 },
                 {
-                    "name": "阿蒙之门Y",
+                    "name": "Amon Y",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -618,12 +628,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "阿蒙之门Y"
+                            "expected": "Amon Y"
                         }
                     }
                 },
                 {
-                    "name": "阿蒙之门W",
+                    "name": "Amon W",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -632,12 +642,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "阿蒙之门W"
+                            "expected": "Amon W"
                         }
                     }
                 },
                 {
-                    "name": "阿蒙之门P",
+                    "name": "Amon P",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -646,12 +656,12 @@
                             ]
                         },
                         "SelectOrbBoss": {
-                            "expected": "阿蒙之门P"
+                            "expected": "Amon P"
                         }
                     }
                 },
                 {
-                    "name": "异度监测之眼Ω",
+                    "name": "Exo ObserverΩ",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -668,7 +678,7 @@
                     }
                 },
                 {
-                    "name": "空无Ω",
+                    "name": "Nihil RectusΩ",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -685,7 +695,7 @@
                     }
                 },
                 {
-                    "name": "阿蒙之门Ω",
+                    "name": "AmonΩ",
                     "pipeline_override": {
                         "SelectOrbBossType": {
                             "target": [
@@ -703,7 +713,7 @@
                 }
             ]
         },
-        "光球boss难度": {
+        "Orb Boss Level": {
             "type": "select",
             "cases": [
                 {
@@ -741,11 +751,11 @@
             ],
             "default_case": "Lv.4"
         },
-        "消耗数量": {
+        "Runs": {
             "type": "select",
             "cases": [
                 {
-                    "name": "清空剩余体力",
+                    "name": "Use All Remaining Stamina",
                     "pipeline_override": {
                         "AtConfirmConsumeRate": {
                             "next": [
@@ -812,7 +822,7 @@
                 }
             ]
         },
-        "选择队伍": {
+        "Squad": {
             "type": "select",
             "cases": [
                 {
@@ -1097,14 +1107,14 @@
                 }
             ]
         },
-        "选择剧情迷宫": {
+        "Story Maze Stage": {
             "type": "select",
             "cases": [
                 {
-                    "name": "主线第二章Day25 4:00",
+                    "name": "Main Story Chapter 2 Day 25 4:00",
                     "pipeline_override": {
                         "SelectStageType": {
-                            "expected": "追溯过去",
+                            "expected": "Flashback",
                             "next": [
                                 "SelectStory",
                                 "[JumpBack]PreviousStory",
@@ -1112,19 +1122,19 @@
                             ]
                         },
                         "SelectStory": {
-                            "expected": "第二章"
+                            "expected": "Chapter 2"
                         },
                         "PreviousStory": {
                             "expected": [
-                                "第三章",
-                                "第四章",
-                                "第五章"
+                                "Chapter 3",
+                                "Chapter 4",
+                                "Chapter 5"
                             ]
                         },
                         "NextStory": {
                             "expected": [
-                                "序章",
-                                "第一章"
+                                "Prologue",
+                                "Chapter 1"
                             ]
                         },
                         "SelectDay": {
@@ -1147,11 +1157,11 @@
                 }
             ]
         },
-        "消耗体力/入场券": {
+        "Stamina / Ticket": {
             "type": "select",
             "cases": [
                 {
-                    "name": "体力(不足时使用体力石)",
+                    "name": "Stamina (use stone if insufficient)",
                     "pipeline_override": {
                         "UseAPOrTickets": {
                             "template": [
@@ -1161,7 +1171,7 @@
                     }
                 },
                 {
-                    "name": "体力(不足时使用备用体力)",
+                    "name": "Stamina (use backup if insufficient)",
                     "pipeline_override": {
                         "UseAPOrTickets": {
                             "template": [
@@ -1169,12 +1179,12 @@
                             ]
                         },
                         "ConsumeAPStones": {
-                            "expected": "消耗备用体力"
+                            "expected": "Backup Stamina"
                         }
                     }
                 },
                 {
-                    "name": "备用体力",
+                    "name": "Backup Stamina",
                     "pipeline_override": {
                         "UseAPOrTickets": {
                             "template": [
@@ -1184,7 +1194,7 @@
                     }
                 },
                 {
-                    "name": "体力石",
+                    "name": "Stamina Stone",
                     "pipeline_override": {
                         "UseAPOrTickets": {
                             "template": [
@@ -1194,7 +1204,7 @@
                     }
                 },
                 {
-                    "name": "入场券",
+                    "name": "Ticket",
                     "pipeline_override": {
                         "UseAPOrTickets": {
                             "template": [
@@ -1207,7 +1217,7 @@
                 }
             ]
         },
-        "第几个精选活动": {
+        "Featured Event Index": {
             "type": "select",
             "cases": [
                 {
@@ -1251,219 +1261,219 @@
                 }
             ]
         },
-        "选择技术模拟战关卡": {
+        "Arts Battle Stage": {
             "type": "select",
             "cases": [
                 {
-                    "name": "31A 普通",
+                    "name": "31-A NORMAL",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31A\\]普通"
+                            "expected": "NORMAL \\[31-A\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31A 困难",
+                    "name": "31-A HARD",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31A\\]困难"
+                            "expected": "HARD \\[31-A\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31B 普通",
+                    "name": "31-B NORMAL",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31B\\]普通"
+                            "expected": "NORMAL \\[31-B\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31B 困难",
+                    "name": "31-B HARD",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31B\\]困难"
+                            "expected": "HARD \\[31-B\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31C 普通",
+                    "name": "31-C NORMAL",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31C\\]普通"
+                            "expected": "NORMAL \\[31-C\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31C 困难",
+                    "name": "31-C HARD",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31C\\]困难"
+                            "expected": "HARD \\[31-C\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31D 普通",
+                    "name": "31-D NORMAL",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31D\\]普通"
+                            "expected": "NORMAL \\[31-D\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31D 困难",
+                    "name": "31-D HARD",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31D\\]困难"
+                            "expected": "HARD \\[31-D\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31E 普通",
+                    "name": "31-E NORMAL",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31E\\]普通"
+                            "expected": "NORMAL \\[31-E\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31E 困难",
+                    "name": "31-E HARD",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31E\\]困难"
+                            "expected": "HARD \\[31-E\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31F 普通",
+                    "name": "31-F NORMAL",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31F\\]普通"
+                            "expected": "NORMAL \\[31-F\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31F 困难",
+                    "name": "31-F HARD",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31F\\]困难"
+                            "expected": "HARD \\[31-F\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31X 普通",
+                    "name": "31-X NORMAL",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31X\\]普通"
+                            "expected": "NORMAL \\[31-X\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "31X 困难",
+                    "name": "31-X HARD",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[31X\\]困难"
+                            "expected": "HARD \\[31-X\\] BATTLE"
                         }
                     }
                 },
                 {
-                    "name": "MIX 困难",
+                    "name": "MIX HARD",
                     "pipeline_override": {
                         "SelectArtsBattleLevel": {
-                            "expected": "\\[MIX\\]困难"
+                            "expected": "\\[MIX\\]"
                         }
                     }
                 },
                 {
-                    "name": "无尽模式",
+                    "name": "ENDLESS",
                     "pipeline_override": {
                         "SelectArtsBattleMode": {
                             "next": "SelectArtsBattleEndless"
                         },
                         "SelectArtsBattleLevel": {
-                            "expected": "无尽模式"
+                            "expected": "ENDLESS"
                         }
                     }
                 }
             ]
         },
-        "选择强化回廊关卡": {
+        "Cavern": {
             "type": "select",
             "cases": [
                 {
-                    "name": "炎之回廊",
+                    "name": "Caverns of Fire",
                     "pipeline_override": {
                         "SelectDungeonLevel": {
-                            "expected": "炎之回廊"
+                            "expected": "Caverns of Fire"
                         }
                     }
                 },
                 {
-                    "name": "冰之回廊",
+                    "name": "Caverns of Ice",
                     "pipeline_override": {
                         "SelectDungeonLevel": {
-                            "expected": "冰之回廊"
+                            "expected": "Caverns of Ice"
                         }
                     }
                 },
                 {
-                    "name": "雷之回廊",
+                    "name": "Caverns of Thunder",
                     "pipeline_override": {
                         "SelectDungeonLevel": {
-                            "expected": "雷之回廊"
+                            "expected": "Caverns of Thunder"
                         }
                     }
                 },
                 {
-                    "name": "光之回廊",
+                    "name": "Caverns of Light",
                     "pipeline_override": {
                         "SelectDungeonLevel": {
-                            "expected": "光之回廊"
+                            "expected": "Caverns of Light"
                         }
                     }
                 },
                 {
-                    "name": "暗之回廊",
+                    "name": "Caverns of Darkness",
                     "pipeline_override": {
                         "SelectDungeonLevel": {
-                            "expected": "暗之回廊"
+                            "expected": "Caverns of Darkness"
                         }
                     }
                 },
                 {
-                    "name": "黄金跳虫巢穴",
+                    "name": "Gold Skitterer Hive",
                     "pipeline_override": {
                         "SelectDungeonLevel": {
-                            "expected": "黄金跳虫巢穴"
+                            "expected": "Gold Skitterer Hive"
                         }
                     }
                 }
             ]
         },
-        "选择圣环之庭关卡": {
+        "Garden": {
             "type": "select",
             "cases": [
                 {
-                    "name": "雷鸣之庭",
+                    "name": "Garden of Thunderstrikes",
                     "pipeline_override": {
                         "SelectDungeonLevel": {
-                            "expected": "雷鸣之庭"
+                            "expected": "Garden of Thunderstrikes"
                         }
                     }
                 }
             ]
         },
-        "是否跳过战斗": {
+        "Skip Battle": {
             "type": "switch",
             "cases": [
                 {
                     "name": "Yes",
                     "pipeline_override": {
                         "StartFight": {
-                            "expected": "跳过"
+                            "expected": "Skip"
                         },
                         "Sally": {
-                            "expected": "跳过"
+                            "expected": "Skip"
                         }
                     }
                 },

@@ -1,0 +1,163 @@
+# CN -> EN string mapping (EN overlay)
+
+Evidence sources: UI = client's LoadLocalizeTextConfig.asset.json (extracted via hbrip from the local EN install);
+M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI (needs screenshot/debug loop).
+
+## Pipeline node patches
+
+- `General.json:EndGame` -> ['End Game']
+- `General.json:AcceptAgreement` -> ['Agree']
+- `General.json:Login` -> ['Tap to Start']
+- `General.json:LoginButton` -> ['Tap to Start']
+- `General.json:HomepageButton` -> ['HOME']
+- `General.json:ClickScreen` -> ['Tap screen to proceed', 'Tap to Start']
+- `General.json:Menu` -> ['Menu']
+- `General.json:UnitButton` -> ['Squads']
+- `General.json:ExitMenu` -> ['Squads', 'Character', 'Memorias', 'Inventory']
+- `General.json:Cancel` -> ['Cancel']
+- `General.json:SkipTimeLimitShop` -> ['Limited-Time Shop', 'Limited Shop', 'Shop']
+- `General.json:SkipBaseball` -> ['Bunt', 'Hit and Run']
+- `General.json:GetCommonReward` -> ['Claim']
+- `Gift.json:Gift` -> ['Gift']
+- `Gift.json:GiftBox` -> ['Gift Box']
+- `Gift.json:GetGift` -> ['Claim', 'Receive']
+- `Gift.json:GetConfirm` -> ['Claim']
+- `Gift.json:GetCancel` -> ['Cancel']
+- `Gift.json:HasWeeklyFreeGift` -> ['Free Gift']
+- `Gift.json:PurchaseWeeklyFreeGift` -> ['Weekly Free Gift']
+- `Gift.json:ConfirmPurchase` -> ['Purchase']
+- `Lottery.json:Lottery` -> ['Recruitment', 'Lottery', 'Recruit']
+- `Lottery.json:AtLottery1` -> ['Recruitment', 'Lottery', 'Recruit']
+- `Lottery.json:TraverseLottery` -> ['Remaining', 'Recruitment', 'Step', 'Recruit']
+- `Lottery.json:FreeLottery` -> ['Free', 'Recruit', 'Draw']
+- `Lottery.json:FreeLotteryTag` -> ['Free', '1 Free']
+- `Lottery.json:ConfirmLottery` -> ['Recruit x10']
+- `Mission.json:Mission` -> ['Missions']
+- `Mission.json:GetReward` -> ['Claim', 'Receive']
+- `Mission.json:MonthlyMission` -> ['Monthly Missions', 'Monthly']
+- `Mission.json:DailyMission` -> ['Pass', 'Light Pass', 'Premium Pass']
+- `Mission.json:ConfirmAtDailyMission` -> ['Missions']
+- `Mission.json:WeeklyMission` -> ['Daily']
+- `Mission.json:AccumulatedMission` -> ['Weekly']
+- `Mission.json:ChallengeMission` -> ['Total', 'Cumulative', 'Accumulated']
+- `Mission.json:EventMission` -> ['Challenge']
+- `Mission.json:LimitedTimeMission` -> ['Event']
+- `Mission.json:BackToHomepage` -> ['Limited-Time', 'Limited Time', 'Limited']
+- `Mission.json:EnterRewardMission` -> ['Reward Missions', 'Bonus Missions', 'Incentive Missions']
+- `Mission.json:GetReward1` -> ['Claim', 'Receive']
+- `Battle.json:MainStory` -> ['Story', 'Main Story']
+- `Battle.json:StrengthenAndCultivate` -> ['Enhance']
+- `Battle.json:Event` -> ['Event']
+- `Battle.json:SelectEvent` -> ['Open', 'Now Open', 'Available']
+- `Battle.json:EnterEventPrismBattle` -> ['Event Prism Battle']
+- `Battle.json:SelectOrbBossType` -> ['Orb Boss', 'OrbBoss']
+- `Battle.json:SelectDungeonType` -> ['Caverns of Cultivation', 'Cultivation']
+- `Battle.json:SelectDungeonLevel` -> ['Caverns of Fire']
+- `Battle.json:ArenaTraining` -> ['Arena Training', 'Hyperbolic Time Arena']
+- `Battle.json:StartFight` -> ['Fight', 'Squad Formation', 'Challenge']
+- `Battle.json:AtConfirmConsumeRate` -> ['Reward', 'Rate']
+- `Battle.json:ConsumeAPStones` -> ['Stamina Stone', 'Recovery Stone', 'Stamina Recovery']
+- `Battle.json:ApNotEnough` -> ['Insufficient Stamina', 'Not Enough Stamina', 'Out of Stamina']
+- `Battle.json:Sally` -> ['Sortie']
+- `Battle.json:EndFight` -> ['Rewards']
+- `Battle.json:GiveUp` -> ['Give Up']
+- `Battle.json:FightAgain` -> ['Fight Again']
+- `Battle.json:EndAutoSweep` -> ['Quit Automatic Battle Mode']
+- `Battle.json:EndAutoSweepButton` -> ['End Training']
+- `Battle.json:AutoSweepButton` -> ['Auto Battle', 'Auto']
+- `Casual.json:StartCasual` -> ['Casual']
+- `Casual.json:EnterArtsBattle` -> ['Arts Battles', 'Arts Battle']
+- `Casual.json:SelectArtsBattleMode` -> ['Arts Battles', 'Arts Battle']
+- `Casual.json:SelectArtsBattleNormal` -> ['Battle', 'Fight']
+- `Casual.json:SelectArtsBattleEndless` -> ['Endless']
+- `Casual.json:SwipeToTop` -> ['Season Pts.', 'Season Points']
+- `Casual.json:SelectUnitButton` -> ['Select Squad']
+- `Casual.json:StartArtsBattle` -> ['Challenge']
+- `Casual.json:EndArtsBattle` -> ['Rewards']
+- `Dungeon.json:StartFromTheMiddle` -> ['Flashback', 'Start from the Middle']
+- `Dungeon.json:SelectNormalStory` -> ['Flashback']
+- `Dungeon.json:NextTimePeriod` -> ['Next Period']
+- `Dungeon.json:RunRight` -> ['Proceed']
+- `Dungeon.json:RunLeft` -> ['Proceed']
+
+## interface.json overrides
+
+- `棱镜战` -> `Prism Battle`
+- `宝石棱镜战` -> `Jewel Prism Battle`
+- `光球BOSS` -> `Orb Boss`
+- `废域` -> `Garden of Memories`
+- `开放中` -> `['Open', 'Now Open']`
+- `精选` -> `Featured`
+- `跳过` -> `Skip`
+- `宝珠迷宫` -> `Oubliette of Tears`
+- `圣环之庭` -> `Gardens of Sacred Rings`
+- `B46-B50` -> `L46~L50`
+- `竞技场` -> `Hyperbolic Time Arena`
+- `出击` -> `Sortie`
+- `追溯过去` -> `Flashback`
+- `第二章` -> `Chapter 2`
+- `第三章` -> `Chapter 3`
+- `第四章` -> `Chapter 4`
+- `第五章` -> `Chapter 5`
+- `序章` -> `Prologue`
+- `第一章` -> `Chapter 1`
+- `消耗备用体力` -> `Backup Stamina`
+- `炎之回廊` -> `Caverns of Fire`
+- `冰之回廊` -> `Caverns of Ice`
+- `雷之回廊` -> `Caverns of Thunder`
+- `光之回廊` -> `Caverns of Light`
+- `暗之回廊` -> `Caverns of Darkness`
+- `黄金跳虫巢穴` -> `Gold Skitterer Hive`
+- `雷鸣之庭` -> `Garden of Thunderstrikes`
+- `无尽模式` -> `ENDLESS`
+- `深渊重锤` -> `Abyssal Crusher`
+- `钻石眼魔` -> `Chrysalis`
+- `针嘴鸟` -> `Razorwing`
+- `群山重锤` -> `Alloy Crusher`
+- `冰雹马` -> `Hail Gorgon`
+- `石柱像T` -> `Pyle Golem T`
+- `坚甲皓珠` -> `Gyrevault`
+- `掩面死神O` -> `Veiled Charon O`
+- `阿拉克尼巨蛛A` -> `Arachne A`
+- `异度监测之眼R` -> `Exo Observer R`
+- `异度监测之眼B` -> `Exo Observer B`
+- `异度监测之眼Y` -> `Exo Observer Y`
+- `异度监测之眼W` -> `Exo Observer W`
+- `异度监测之眼P` -> `Exo Observer P`
+- `空无R` -> `Nihil Rectus R`
+- `空无B` -> `Nihil Rectus B`
+- `空无Y` -> `Nihil Rectus Y`
+- `空无W` -> `Nihil Rectus W`
+- `空无P` -> `Nihil Rectus P`
+- `阿蒙之门R` -> `Amon R`
+- `阿蒙之门B` -> `Amon B`
+- `阿蒙之门Y` -> `Amon Y`
+- `阿蒙之门W` -> `Amon W`
+- `阿蒙之门P` -> `Amon P`
+- `\[31A\]普通` -> `NORMAL \[31-A\] BATTLE`
+- `\[31A\]困难` -> `HARD \[31-A\] BATTLE`
+- `\[31B\]普通` -> `NORMAL \[31-B\] BATTLE`
+- `\[31B\]困难` -> `HARD \[31-B\] BATTLE`
+- `\[31C\]普通` -> `NORMAL \[31-C\] BATTLE`
+- `\[31C\]困难` -> `HARD \[31-C\] BATTLE`
+- `\[31D\]普通` -> `NORMAL \[31-D\] BATTLE`
+- `\[31D\]困难` -> `HARD \[31-D\] BATTLE`
+- `\[31E\]普通` -> `NORMAL \[31-E\] BATTLE`
+- `\[31E\]困难` -> `HARD \[31-E\] BATTLE`
+- `\[31F\]普通` -> `NORMAL \[31-F\] BATTLE`
+- `\[31F\]困难` -> `HARD \[31-F\] BATTLE`
+- `\[31X\]普通` -> `NORMAL \[31-X\] BATTLE`
+- `\[31X\]困难` -> `HARD \[31-X\] BATTLE`
+- `\[MIX\]困难` -> `\[MIX\]`
+
+## Known-unverified (Phase 4 debug loop must confirm on live EN client)
+
+- Stage-type tabs: Prism Battle / Jewel Prism Battle / Orb Boss / Garden of Memories (废域)
+- Mission tabs: Total/Cumulative (累计）, Limited-Time tab name; Pass tab (通行证）
+- AP dialogs: AtConfirmConsumeRate title, ConsumeAPStones / ApNotEnough wording
+- Auto-sweep buttons: EndAutoSweep / AutoSweepButton wording
+- Arts Battles stage list format (`NORMAL [31-A] BATTLE` pattern) and MIX stage
+- Event status text (Open/Now Open), Featured tab, Event Prism Battle entry
+- Baseball node (SkipBaseball), ClickScreen second alternative, Challenge button
+- Template-retained nodes: AtHomepage/AtHomePage2, TopLevel crops, TimeTrainingArena icon, Consume* icons
+- EN boss names on select screens (core name without [Vision] prefix assumed)

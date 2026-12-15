@@ -1,0 +1,2611 @@
+{
+  "pipeline_files": {
+    "Battle.json": {
+      "node_count": 44,
+      "counts": {
+        "action-only": 5,
+        "ocr-cjk": 19,
+        "ocr-latin": 14,
+        "template": 6
+      },
+      "nodes": [
+        {
+          "node": "StartBattle",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "MainStory",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "主线剧情"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            481,
+            568,
+            157,
+            88
+          ]
+        },
+        {
+          "node": "StrengthenAndCultivate",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "强化/养成"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "Event",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "活动"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            657,
+            569,
+            54,
+            33
+          ]
+        },
+        {
+          "node": "SelectStageType",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            0,
+            220,
+            1280,
+            500
+          ]
+        },
+        {
+          "node": "EnterPastStoryEvent",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "STORY"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SelectEvent",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "开放中"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "EnterEventPrismBattle",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "活动棱镜战"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SelectOrbBossType",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "OrbBoss"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SelectBoss",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SelectOrbBoss",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "DungeonClickToFirstPage",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "ClickNextPage",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SelectDungeonType",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "强化回廊"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SelectDungeonLevel",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "炎之回廊"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "ArenaTraining",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "竞技场训练"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SelectLevel",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "TopLevel",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "SelectBossLevel1__932_514_164_39__882_464_264_139.png",
+            "SelectBossLevel2__1152_573_54_54__1102_523_154_154.png"
+          ],
+          "template_is_crop": [
+            true,
+            true
+          ],
+          "roi": null
+        },
+        {
+          "node": "AddOrbLevel",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "HasSelectedOrbLevel",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            801,
+            123,
+            107,
+            40
+          ]
+        },
+        {
+          "node": "StartFight",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "战斗",
+            "挑战",
+            "部队编队"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            277,
+            411,
+            1000,
+            265
+          ]
+        },
+        {
+          "node": "UseAPOrTickets",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            253,
+            297,
+            784,
+            98
+          ]
+        },
+        {
+          "node": "AtConfirmConsumeRate",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "奖励倍率"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            469,
+            457,
+            155,
+            83
+          ]
+        },
+        {
+          "node": "ClearAP",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "ClearAp.png"
+          ],
+          "template_is_crop": [
+            false
+          ],
+          "roi": [
+            898,
+            434,
+            156,
+            157
+          ]
+        },
+        {
+          "node": "AddAP",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "AddAp.png"
+          ],
+          "template_is_crop": [
+            false
+          ],
+          "roi": [
+            810,
+            432,
+            159,
+            160
+          ]
+        },
+        {
+          "node": "ConsumeNAPs",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "1"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            704,
+            446,
+            34,
+            96
+          ]
+        },
+        {
+          "node": "APOK",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "OK"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "ConsumeAPStones",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "消耗体力石"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "ApNotEnough",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "体力不足"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "HasSelectedUnit",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            256,
+            58,
+            833,
+            61
+          ]
+        },
+        {
+          "node": "UnitList",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "SelectUnit__1221_36_33_30__1171_0_109_116.png"
+          ],
+          "template_is_crop": [
+            true
+          ],
+          "roi": [
+            1171,
+            0,
+            109,
+            116
+          ]
+        },
+        {
+          "node": "SelectUnit",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "1"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            378,
+            54,
+            475,
+            668
+          ]
+        },
+        {
+          "node": "Sally",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "出击"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "Auto",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "AUTO OFF"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            166,
+            0,
+            476,
+            80
+          ]
+        },
+        {
+          "node": "Full",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "FULL"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            166,
+            0,
+            476,
+            80
+          ]
+        },
+        {
+          "node": "IsAutoOn",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "AUTO ON"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            166,
+            0,
+            476,
+            80
+          ]
+        },
+        {
+          "node": "EndFight",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "奖励"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            0,
+            0,
+            217,
+            112
+          ]
+        },
+        {
+          "node": "GiveUp",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "放弃"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "FightAgain",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "再次挑战"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "FightAgainLoop",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "EndAutoSweep",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "结束自动刷图"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "EnterTimeTrainingArena",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "TimeTrainingArena.png"
+          ],
+          "template_is_crop": [
+            false
+          ],
+          "roi": null
+        },
+        {
+          "node": "EndAutoSweepButton",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "修炼结束"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            408,
+            496,
+            485,
+            217
+          ]
+        },
+        {
+          "node": "AutoSweepButton",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "自动刷图"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            408,
+            496,
+            485,
+            217
+          ]
+        }
+      ]
+    },
+    "Casual.json": {
+      "node_count": 11,
+      "counts": {
+        "ocr-cjk": 9,
+        "ocr-latin": 2
+      },
+      "nodes": [
+        {
+          "node": "StartCasual",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "休闲"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            326,
+            558,
+            954,
+            162
+          ]
+        },
+        {
+          "node": "EnterArtsBattle",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "技术模拟战"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SelectArtsBattleMode",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "技术模拟战"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            77,
+            0,
+            214,
+            83
+          ]
+        },
+        {
+          "node": "SelectArtsBattleNormal",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "战斗"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            1102,
+            186,
+            178,
+            150
+          ]
+        },
+        {
+          "node": "SelectArtsBattleEndless",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "无尽模式"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            1029,
+            459,
+            177,
+            62
+          ]
+        },
+        {
+          "node": "SwipeToTop",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "赛季点数"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SelectArtsBattleLevel",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            131,
+            89,
+            1149,
+            631
+          ]
+        },
+        {
+          "node": "HasSelectedArtsBattleUnit",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            518,
+            299,
+            478,
+            62
+          ]
+        },
+        {
+          "node": "SelectUnitButton",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "选择队伍"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "StartArtsBattle",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "挑战"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            695,
+            561,
+            304,
+            72
+          ]
+        },
+        {
+          "node": "EndArtsBattle",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "奖励"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            21,
+            11,
+            117,
+            99
+          ]
+        }
+      ]
+    },
+    "Dungeon.json": {
+      "node_count": 15,
+      "counts": {
+        "ocr-latin": 8,
+        "action-only": 2,
+        "ocr-cjk": 5
+      },
+      "nodes": [
+        {
+          "node": "SelectStory",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            488,
+            405,
+            313,
+            137
+          ]
+        },
+        {
+          "node": "PreviousStory",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            488,
+            405,
+            313,
+            137
+          ]
+        },
+        {
+          "node": "NextStory",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            488,
+            405,
+            313,
+            137
+          ]
+        },
+        {
+          "node": "SelectDay",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            566,
+            163,
+            705,
+            380
+          ]
+        },
+        {
+          "node": "PreviousDay",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "NextDay",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "StartFromTheMiddle",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "从中途开始",
+            "追溯过去"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            639,
+            230,
+            354,
+            267
+          ]
+        },
+        {
+          "node": "SelectNormalStory",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "追溯过去"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            834,
+            15,
+            387,
+            73
+          ]
+        },
+        {
+          "node": "SelectTime",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            715,
+            330,
+            87,
+            61
+          ]
+        },
+        {
+          "node": "PreviousTime",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "NextTime",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "MainStoryDungeon",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "Day"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            61,
+            37,
+            172,
+            73
+          ]
+        },
+        {
+          "node": "NextTimePeriod",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "到下一时间段"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            973,
+            566,
+            143,
+            154
+          ]
+        },
+        {
+          "node": "RunRight",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "前进吧"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "RunLeft",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "前进吧"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        }
+      ]
+    },
+    "General.json": {
+      "node_count": 32,
+      "counts": {
+        "action-only": 11,
+        "ocr-cjk": 12,
+        "template": 7,
+        "ocr-latin": 2
+      },
+      "nodes": [
+        {
+          "node": "StartHBR",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "EndHBR",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "EndHBR_PC",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "EndGame",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "结束游戏"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "AcceptAgreement",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "同意"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            628,
+            442,
+            176,
+            90
+          ]
+        },
+        {
+          "node": "Login",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "点击开始"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "LoginButton",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "LoginButton.png"
+          ],
+          "template_is_crop": [
+            false
+          ],
+          "roi": [
+            455,
+            322,
+            356,
+            140
+          ]
+        },
+        {
+          "node": "EndHomepage",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "AtHomePage1__70_263_49_44__20_213_149_144.png"
+          ],
+          "template_is_crop": [
+            true
+          ],
+          "roi": [
+            20,
+            213,
+            149,
+            144
+          ]
+        },
+        {
+          "node": "AtHomepage",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "AtHomePage1__70_263_49_44__20_213_149_144.png",
+            "AtHomePage2__0_233_523_292__0_183_573_392.png"
+          ],
+          "template_is_crop": [
+            true,
+            true
+          ],
+          "roi": [
+            0,
+            183,
+            573,
+            392
+          ]
+        },
+        {
+          "node": "GoBack",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "GoBack__27_22_50_55__0_0_127_127.png"
+          ],
+          "template_is_crop": [
+            true
+          ],
+          "roi": [
+            0,
+            0,
+            1225,
+            190
+          ]
+        },
+        {
+          "node": "ExitWindow",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "TopRightGoBack__1121_103_69_67__1071_53_169_167.png"
+          ],
+          "template_is_crop": [
+            true
+          ],
+          "roi": [
+            0,
+            0,
+            1225,
+            190
+          ]
+        },
+        {
+          "node": "SkipHomepageDialogue",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "AtHomePage2__0_233_523_292__0_183_573_392.png"
+          ],
+          "template_is_crop": [
+            true
+          ],
+          "roi": [
+            0,
+            183,
+            573,
+            392
+          ]
+        },
+        {
+          "node": "GoBackHomepage",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "HomepageButton",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "主页"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            1058,
+            519,
+            222,
+            201
+          ]
+        },
+        {
+          "node": "ForceGoBackHomepage",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "ClickTopLeft",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            0,
+            0,
+            20,
+            20
+          ]
+        },
+        {
+          "node": "Click",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "ClickScreen",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "点击画面继续",
+            "上吧"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SkipStory",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "SkipStory__1106_46_52_49__1056_0_152_145.png"
+          ],
+          "template_is_crop": [
+            true
+          ],
+          "roi": [
+            1056,
+            0,
+            152,
+            145
+          ]
+        },
+        {
+          "node": "SwipeUp",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SwipeDown",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SwipeLeft",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SwipeRight",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SkipCutscene",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "SKIP"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            1097,
+            37,
+            128,
+            50
+          ]
+        },
+        {
+          "node": "Menu",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "菜单"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            56,
+            595,
+            97,
+            92
+          ]
+        },
+        {
+          "node": "UnitButton",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "队伍"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            362,
+            522,
+            130,
+            126
+          ]
+        },
+        {
+          "node": "ExitMenu",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "队伍",
+            "角色",
+            "风格",
+            "持有物"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            361,
+            547,
+            530,
+            156
+          ]
+        },
+        {
+          "node": "Cancel",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "取消"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            94,
+            461,
+            1126,
+            238
+          ]
+        },
+        {
+          "node": "OK",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "OK"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "SkipTimeLimitShop",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "限时商店"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            469,
+            80,
+            329,
+            113
+          ]
+        },
+        {
+          "node": "SkipBaseball",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "中路反击"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "GetCommonReward",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "领取"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            287,
+            337,
+            679,
+            383
+          ]
+        }
+      ]
+    },
+    "Gift.json": {
+      "node_count": 10,
+      "counts": {
+        "ocr-cjk": 7,
+        "template": 1,
+        "ocr-latin": 1,
+        "action-only": 1
+      },
+      "nodes": [
+        {
+          "node": "Gift",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "礼物"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            207,
+            557,
+            178,
+            163
+          ]
+        },
+        {
+          "node": "GiftBox",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "礼物箱"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            0,
+            0,
+            245,
+            110
+          ]
+        },
+        {
+          "node": "GetGift",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "GetGift__987_606_242_55__937_556_342_155.png"
+          ],
+          "template_is_crop": [
+            true
+          ],
+          "roi": [
+            987,
+            606,
+            242,
+            55
+          ]
+        },
+        {
+          "node": "GetConfirm",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "领取"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            737,
+            582,
+            130,
+            49
+          ]
+        },
+        {
+          "node": "GetOK",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "OK"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "GetCancel",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "取消"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "WeeklyFreeGift",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "HasWeeklyFreeGift",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "免费礼包"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            921,
+            34,
+            252,
+            83
+          ]
+        },
+        {
+          "node": "PurchaseWeeklyFreeGift",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "每周免费礼包"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "ConfirmPurchase",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "进行购买"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            295,
+            458,
+            726,
+            178
+          ]
+        }
+      ]
+    },
+    "Lottery.json": {
+      "node_count": 7,
+      "counts": {
+        "ocr-cjk": 5,
+        "ocr-latin": 1,
+        "template": 1
+      },
+      "nodes": [
+        {
+          "node": "Lottery",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "扭蛋"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            161,
+            644,
+            53,
+            39
+          ]
+        },
+        {
+          "node": "AtLottery",
+          "kind": "ocr-latin",
+          "recognition": "OCR",
+          "expected": [
+            "Lottery"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            86,
+            7,
+            112,
+            74
+          ]
+        },
+        {
+          "node": "AtLottery1",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "扭蛋"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            68,
+            673,
+            80,
+            24
+          ]
+        },
+        {
+          "node": "TraverseLottery",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "还剩",
+            "扭蛋",
+            "Step"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            760,
+            539,
+            504,
+            122
+          ]
+        },
+        {
+          "node": "FreeLottery",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "FreeLottery__845_410_198_67__795_360_298_167.png",
+            "FreeLottery2__846_405_190_75__796_355_290_175.png",
+            "FreeLottery3.png"
+          ],
+          "template_is_crop": [
+            true,
+            true,
+            false
+          ],
+          "roi": [
+            587,
+            316,
+            693,
+            229
+          ]
+        },
+        {
+          "node": "FreeLotteryTag",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "还有1次免费"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            627,
+            305,
+            653,
+            234
+          ]
+        },
+        {
+          "node": "ConfirmLottery",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "连抽"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            709,
+            516,
+            190,
+            64
+          ]
+        }
+      ]
+    },
+    "Mission.json": {
+      "node_count": 16,
+      "counts": {
+        "ocr-cjk": 5,
+        "template": 9,
+        "or-composite": 1,
+        "action-only": 1
+      },
+      "nodes": [
+        {
+          "node": "Mission",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "任务"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            294,
+            553,
+            199,
+            167
+          ]
+        },
+        {
+          "node": "GetReward",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "MissionGetReward__999_606_210_53__949_556_310_153.png"
+          ],
+          "template_is_crop": [
+            true
+          ],
+          "roi": null
+        },
+        {
+          "node": "MissionPopup",
+          "kind": "or-composite",
+          "recognition": "Or",
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "MonthlyMission",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "每月任务"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "DailyMission",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "通行证"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "ConfirmAtDailyMission",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "任务"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            77,
+            0,
+            109,
+            101
+          ]
+        },
+        {
+          "node": "WeeklyMission",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "AtDailyMission__28_117_1220_50__0_67_1280_150.png",
+            "AtDailyMission1.png"
+          ],
+          "template_is_crop": [
+            true,
+            false
+          ],
+          "roi": [
+            0,
+            67,
+            1280,
+            150
+          ]
+        },
+        {
+          "node": "AccumulatedMission",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "AtWeeklyMission__28_117_1220_50__0_67_1280_150.png",
+            "AtWeeklyMission1.png"
+          ],
+          "template_is_crop": [
+            true,
+            false
+          ],
+          "roi": [
+            0,
+            67,
+            1280,
+            150
+          ]
+        },
+        {
+          "node": "ChallengeMission",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "AtAccumulatedMission__28_117_1220_50__0_67_1280_150.png",
+            "AtAccumulatedMission1.png"
+          ],
+          "template_is_crop": [
+            true,
+            false
+          ],
+          "roi": [
+            0,
+            67,
+            1280,
+            150
+          ]
+        },
+        {
+          "node": "EventMission",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "AtChallengeMission__28_117_1220_50__0_67_1280_150.png",
+            "AtChallengeMission1.png"
+          ],
+          "template_is_crop": [
+            true,
+            false
+          ],
+          "roi": [
+            0,
+            67,
+            1280,
+            150
+          ]
+        },
+        {
+          "node": "LimitedTimeMission",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "AtEventMission__28_117_1220_50__0_67_1280_150.png",
+            "AtEventMission1.png"
+          ],
+          "template_is_crop": [
+            true,
+            false
+          ],
+          "roi": [
+            0,
+            67,
+            1280,
+            150
+          ]
+        },
+        {
+          "node": "BackToHomepage",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "AtLimitedTimeMission__28_117_1220_50__0_67_1280_150.png"
+          ],
+          "template_is_crop": [
+            true
+          ],
+          "roi": [
+            0,
+            67,
+            1280,
+            150
+          ]
+        },
+        {
+          "node": "RewardMission",
+          "kind": "action-only",
+          "recognition": null,
+          "expected": [],
+          "template": [],
+          "template_is_crop": [],
+          "roi": null
+        },
+        {
+          "node": "EnterRewardMission",
+          "kind": "ocr-cjk",
+          "recognition": "OCR",
+          "expected": [
+            "激励任务"
+          ],
+          "template": [],
+          "template_is_crop": [],
+          "roi": [
+            0,
+            0,
+            477,
+            457
+          ]
+        },
+        {
+          "node": "GetReward1",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "MissionGetReward__999_606_210_53__949_556_310_153.png"
+          ],
+          "template_is_crop": [
+            true
+          ],
+          "roi": [
+            948,
+            549,
+            328,
+            151
+          ]
+        },
+        {
+          "node": "NoReward",
+          "kind": "template",
+          "recognition": "TemplateMatch",
+          "expected": [],
+          "template": [
+            "NoReward.png"
+          ],
+          "template_is_crop": [
+            false
+          ],
+          "roi": [
+            948,
+            549,
+            328,
+            151
+          ]
+        }
+      ]
+    }
+  },
+  "totals": {
+    "action-only": 20,
+    "ocr-cjk": 62,
+    "ocr-latin": 28,
+    "template": 24,
+    "or-composite": 1,
+    "nodes": 135,
+    "templates_referenced": 29,
+    "unique_expected_in_pipeline": 69,
+    "unique_cjk_expected_in_pipeline": 58,
+    "iface_override_expected": 147
+  },
+  "interface": {
+    "resource_entries": [
+      {
+        "name": "Bilibili服",
+        "path": [
+          "{PROJECT_DIR}/resource"
+        ]
+      }
+    ],
+    "controllers": [
+      {
+        "name": "模拟器",
+        "type": "Adb"
+      },
+      {
+        "name": "PC端",
+        "type": "Win32",
+        "win32": {
+          "mouse": "Seize",
+          "screencap": "FramePool"
+        }
+      }
+    ],
+    "task_count": 21,
+    "tasks": [
+      "启动游戏",
+      "回到主页",
+      "棱镜战",
+      "宝石棱镜战",
+      "光球BOSS",
+      "当期活动棱镜战",
+      "精选活动棱镜战",
+      "强化回廊扫荡",
+      "宝珠迷宫扫荡",
+      "圣环之庭扫荡",
+      "每日免费扭蛋",
+      "领取每周免费礼包",
+      "领取礼物",
+      "领取任务奖励",
+      "领取激励任务奖励",
+      "时之修炼场",
+      "剧情迷宫挂机",
+      "竞技场挂机",
+      "技术模拟战",
+      "退出游戏(安卓端)",
+      "退出游戏(PC端)"
+    ],
+    "option_names": [
+      "棱镜战boss",
+      "宝石棱镜战boss",
+      "光球boss",
+      "光球boss难度",
+      "消耗数量",
+      "选择队伍",
+      "选择剧情迷宫",
+      "消耗体力/入场券",
+      "第几个精选活动",
+      "选择技术模拟战关卡",
+      "选择强化回廊关卡",
+      "选择圣环之庭关卡",
+      "是否跳过战斗"
+    ],
+    "override_expected": [
+      {
+        "path": "/task[2]/pipeline_override/SelectStageType",
+        "expected": "棱镜战"
+      },
+      {
+        "path": "/task[3]/pipeline_override/SelectStageType",
+        "expected": "宝石棱镜战"
+      },
+      {
+        "path": "/task[4]/pipeline_override/SelectStageType",
+        "expected": "光球BOSS"
+      },
+      {
+        "path": "/task[6]/pipeline_override/SelectEvent",
+        "expected": "开放中"
+      },
+      {
+        "path": "/task[6]/pipeline_override/SelectEvent",
+        "expected": "精选"
+      },
+      {
+        "path": "/task[7]/pipeline_override/SelectStageType",
+        "expected": "废域"
+      },
+      {
+        "path": "/task[7]/pipeline_override/StartFight",
+        "expected": "跳过"
+      },
+      {
+        "path": "/task[7]/pipeline_override/Sally",
+        "expected": "跳过"
+      },
+      {
+        "path": "/task[8]/pipeline_override/SelectStageType",
+        "expected": "废域"
+      },
+      {
+        "path": "/task[8]/pipeline_override/SelectDungeonType",
+        "expected": "宝珠迷宫"
+      },
+      {
+        "path": "/task[8]/pipeline_override/StartFight",
+        "expected": "跳过"
+      },
+      {
+        "path": "/task[8]/pipeline_override/Sally",
+        "expected": "跳过"
+      },
+      {
+        "path": "/task[8]/pipeline_override/SelectDungeonLevel",
+        "expected": "B46-B50"
+      },
+      {
+        "path": "/task[9]/pipeline_override/SelectStageType",
+        "expected": "废域"
+      },
+      {
+        "path": "/task[9]/pipeline_override/SelectDungeonType",
+        "expected": "圣环之庭"
+      },
+      {
+        "path": "/task[9]/pipeline_override/StartFight",
+        "expected": "跳过"
+      },
+      {
+        "path": "/task[9]/pipeline_override/Sally",
+        "expected": "跳过"
+      },
+      {
+        "path": "/task[17]/pipeline_override/SelectStageType",
+        "expected": "竞技场"
+      },
+      {
+        "path": "/task[17]/pipeline_override/StartFight",
+        "expected": "出击"
+      },
+      {
+        "path": "/option/棱镜战boss/cases[0]/pipeline_override/SelectBoss",
+        "expected": "深渊重锤"
+      },
+      {
+        "path": "/option/棱镜战boss/cases[1]/pipeline_override/SelectBoss",
+        "expected": "钻石眼魔"
+      },
+      {
+        "path": "/option/棱镜战boss/cases[2]/pipeline_override/SelectBoss",
+        "expected": "针嘴鸟"
+      },
+      {
+        "path": "/option/宝石棱镜战boss/cases[0]/pipeline_override/SelectBoss",
+        "expected": "群山重锤"
+      },
+      {
+        "path": "/option/宝石棱镜战boss/cases[1]/pipeline_override/SelectBoss",
+        "expected": "冰雹马"
+      },
+      {
+        "path": "/option/宝石棱镜战boss/cases[2]/pipeline_override/SelectBoss",
+        "expected": "石柱像T"
+      },
+      {
+        "path": "/option/宝石棱镜战boss/cases[3]/pipeline_override/SelectBoss",
+        "expected": "坚甲皓珠"
+      },
+      {
+        "path": "/option/宝石棱镜战boss/cases[4]/pipeline_override/SelectBoss",
+        "expected": "掩面死神O"
+      },
+      {
+        "path": "/option/宝石棱镜战boss/cases[5]/pipeline_override/SelectBoss",
+        "expected": "阿拉克尼巨蛛A"
+      },
+      {
+        "path": "/option/光球boss/cases[0]/pipeline_override/SelectOrbBoss",
+        "expected": "异度监测之眼R"
+      },
+      {
+        "path": "/option/光球boss/cases[1]/pipeline_override/SelectOrbBoss",
+        "expected": "异度监测之眼B"
+      },
+      {
+        "path": "/option/光球boss/cases[2]/pipeline_override/SelectOrbBoss",
+        "expected": "异度监测之眼Y"
+      },
+      {
+        "path": "/option/光球boss/cases[3]/pipeline_override/SelectOrbBoss",
+        "expected": "异度监测之眼W"
+      },
+      {
+        "path": "/option/光球boss/cases[4]/pipeline_override/SelectOrbBoss",
+        "expected": "异度监测之眼P"
+      },
+      {
+        "path": "/option/光球boss/cases[5]/pipeline_override/SelectOrbBoss",
+        "expected": "空无R"
+      },
+      {
+        "path": "/option/光球boss/cases[6]/pipeline_override/SelectOrbBoss",
+        "expected": "空无B"
+      },
+      {
+        "path": "/option/光球boss/cases[7]/pipeline_override/SelectOrbBoss",
+        "expected": "空无Y"
+      },
+      {
+        "path": "/option/光球boss/cases[8]/pipeline_override/SelectOrbBoss",
+        "expected": "空无W"
+      },
+      {
+        "path": "/option/光球boss/cases[9]/pipeline_override/SelectOrbBoss",
+        "expected": "空无P"
+      },
+      {
+        "path": "/option/光球boss/cases[10]/pipeline_override/SelectOrbBoss",
+        "expected": "阿蒙之门R"
+      },
+      {
+        "path": "/option/光球boss/cases[11]/pipeline_override/SelectOrbBoss",
+        "expected": "阿蒙之门B"
+      },
+      {
+        "path": "/option/光球boss/cases[12]/pipeline_override/SelectOrbBoss",
+        "expected": "阿蒙之门Y"
+      },
+      {
+        "path": "/option/光球boss/cases[13]/pipeline_override/SelectOrbBoss",
+        "expected": "阿蒙之门W"
+      },
+      {
+        "path": "/option/光球boss/cases[14]/pipeline_override/SelectOrbBoss",
+        "expected": "阿蒙之门P"
+      },
+      {
+        "path": "/option/光球boss难度/cases[0]/pipeline_override/HasSelectedOrbLevel",
+        "expected": "1"
+      },
+      {
+        "path": "/option/光球boss难度/cases[1]/pipeline_override/HasSelectedOrbLevel",
+        "expected": "2"
+      },
+      {
+        "path": "/option/光球boss难度/cases[2]/pipeline_override/HasSelectedOrbLevel",
+        "expected": "3"
+      },
+      {
+        "path": "/option/光球boss难度/cases[3]/pipeline_override/HasSelectedOrbLevel",
+        "expected": "4"
+      },
+      {
+        "path": "/option/消耗数量/cases[1]/pipeline_override/ConsumeNAPs",
+        "expected": "1"
+      },
+      {
+        "path": "/option/消耗数量/cases[2]/pipeline_override/ConsumeNAPs",
+        "expected": "2"
+      },
+      {
+        "path": "/option/消耗数量/cases[3]/pipeline_override/ConsumeNAPs",
+        "expected": "3"
+      },
+      {
+        "path": "/option/消耗数量/cases[4]/pipeline_override/ConsumeNAPs",
+        "expected": "4"
+      },
+      {
+        "path": "/option/消耗数量/cases[5]/pipeline_override/ConsumeNAPs",
+        "expected": "5"
+      },
+      {
+        "path": "/option/选择队伍/cases[0]/pipeline_override/HasSelectedUnit",
+        "expected": "01"
+      },
+      {
+        "path": "/option/选择队伍/cases[0]/pipeline_override/SelectUnit",
+        "expected": "01"
+      },
+      {
+        "path": "/option/选择队伍/cases[0]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "01"
+      },
+      {
+        "path": "/option/选择队伍/cases[1]/pipeline_override/HasSelectedUnit",
+        "expected": "02"
+      },
+      {
+        "path": "/option/选择队伍/cases[1]/pipeline_override/SelectUnit",
+        "expected": "02"
+      },
+      {
+        "path": "/option/选择队伍/cases[1]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "02"
+      },
+      {
+        "path": "/option/选择队伍/cases[2]/pipeline_override/HasSelectedUnit",
+        "expected": "03"
+      },
+      {
+        "path": "/option/选择队伍/cases[2]/pipeline_override/SelectUnit",
+        "expected": "03"
+      },
+      {
+        "path": "/option/选择队伍/cases[2]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "03"
+      },
+      {
+        "path": "/option/选择队伍/cases[3]/pipeline_override/HasSelectedUnit",
+        "expected": "04"
+      },
+      {
+        "path": "/option/选择队伍/cases[3]/pipeline_override/SelectUnit",
+        "expected": "04"
+      },
+      {
+        "path": "/option/选择队伍/cases[3]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "04"
+      },
+      {
+        "path": "/option/选择队伍/cases[4]/pipeline_override/HasSelectedUnit",
+        "expected": "05"
+      },
+      {
+        "path": "/option/选择队伍/cases[4]/pipeline_override/SelectUnit",
+        "expected": "05"
+      },
+      {
+        "path": "/option/选择队伍/cases[4]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "05"
+      },
+      {
+        "path": "/option/选择队伍/cases[5]/pipeline_override/HasSelectedUnit",
+        "expected": "06"
+      },
+      {
+        "path": "/option/选择队伍/cases[5]/pipeline_override/SelectUnit",
+        "expected": "06"
+      },
+      {
+        "path": "/option/选择队伍/cases[5]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "06"
+      },
+      {
+        "path": "/option/选择队伍/cases[6]/pipeline_override/HasSelectedUnit",
+        "expected": "07"
+      },
+      {
+        "path": "/option/选择队伍/cases[6]/pipeline_override/SelectUnit",
+        "expected": "07"
+      },
+      {
+        "path": "/option/选择队伍/cases[6]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "07"
+      },
+      {
+        "path": "/option/选择队伍/cases[7]/pipeline_override/HasSelectedUnit",
+        "expected": "08"
+      },
+      {
+        "path": "/option/选择队伍/cases[7]/pipeline_override/SelectUnit",
+        "expected": "08"
+      },
+      {
+        "path": "/option/选择队伍/cases[7]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "08"
+      },
+      {
+        "path": "/option/选择队伍/cases[8]/pipeline_override/HasSelectedUnit",
+        "expected": "09"
+      },
+      {
+        "path": "/option/选择队伍/cases[8]/pipeline_override/SelectUnit",
+        "expected": "09"
+      },
+      {
+        "path": "/option/选择队伍/cases[8]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "09"
+      },
+      {
+        "path": "/option/选择队伍/cases[9]/pipeline_override/HasSelectedUnit",
+        "expected": "10"
+      },
+      {
+        "path": "/option/选择队伍/cases[9]/pipeline_override/SelectUnit",
+        "expected": "10"
+      },
+      {
+        "path": "/option/选择队伍/cases[9]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "10"
+      },
+      {
+        "path": "/option/选择队伍/cases[10]/pipeline_override/HasSelectedUnit",
+        "expected": "11"
+      },
+      {
+        "path": "/option/选择队伍/cases[10]/pipeline_override/SelectUnit",
+        "expected": "11"
+      },
+      {
+        "path": "/option/选择队伍/cases[10]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "11"
+      },
+      {
+        "path": "/option/选择队伍/cases[11]/pipeline_override/HasSelectedUnit",
+        "expected": "12"
+      },
+      {
+        "path": "/option/选择队伍/cases[11]/pipeline_override/SelectUnit",
+        "expected": "12"
+      },
+      {
+        "path": "/option/选择队伍/cases[11]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "12"
+      },
+      {
+        "path": "/option/选择队伍/cases[12]/pipeline_override/HasSelectedUnit",
+        "expected": "13"
+      },
+      {
+        "path": "/option/选择队伍/cases[12]/pipeline_override/SelectUnit",
+        "expected": "13"
+      },
+      {
+        "path": "/option/选择队伍/cases[12]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "13"
+      },
+      {
+        "path": "/option/选择队伍/cases[13]/pipeline_override/HasSelectedUnit",
+        "expected": "14"
+      },
+      {
+        "path": "/option/选择队伍/cases[13]/pipeline_override/SelectUnit",
+        "expected": "14"
+      },
+      {
+        "path": "/option/选择队伍/cases[13]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "14"
+      },
+      {
+        "path": "/option/选择队伍/cases[14]/pipeline_override/HasSelectedUnit",
+        "expected": "15"
+      },
+      {
+        "path": "/option/选择队伍/cases[14]/pipeline_override/SelectUnit",
+        "expected": "15"
+      },
+      {
+        "path": "/option/选择队伍/cases[14]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "15"
+      },
+      {
+        "path": "/option/选择队伍/cases[15]/pipeline_override/HasSelectedUnit",
+        "expected": "16"
+      },
+      {
+        "path": "/option/选择队伍/cases[15]/pipeline_override/SelectUnit",
+        "expected": "16"
+      },
+      {
+        "path": "/option/选择队伍/cases[15]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "16"
+      },
+      {
+        "path": "/option/选择队伍/cases[16]/pipeline_override/HasSelectedUnit",
+        "expected": "17"
+      },
+      {
+        "path": "/option/选择队伍/cases[16]/pipeline_override/SelectUnit",
+        "expected": "17"
+      },
+      {
+        "path": "/option/选择队伍/cases[16]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "17"
+      },
+      {
+        "path": "/option/选择队伍/cases[17]/pipeline_override/HasSelectedUnit",
+        "expected": "18"
+      },
+      {
+        "path": "/option/选择队伍/cases[17]/pipeline_override/SelectUnit",
+        "expected": "18"
+      },
+      {
+        "path": "/option/选择队伍/cases[17]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "18"
+      },
+      {
+        "path": "/option/选择队伍/cases[18]/pipeline_override/HasSelectedUnit",
+        "expected": "19"
+      },
+      {
+        "path": "/option/选择队伍/cases[18]/pipeline_override/SelectUnit",
+        "expected": "19"
+      },
+      {
+        "path": "/option/选择队伍/cases[18]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "19"
+      },
+      {
+        "path": "/option/选择队伍/cases[19]/pipeline_override/HasSelectedUnit",
+        "expected": "20"
+      },
+      {
+        "path": "/option/选择队伍/cases[19]/pipeline_override/SelectUnit",
+        "expected": "20"
+      },
+      {
+        "path": "/option/选择队伍/cases[19]/pipeline_override/HasSelectedArtsBattleUnit",
+        "expected": "20"
+      },
+      {
+        "path": "/option/选择剧情迷宫/cases[0]/pipeline_override/SelectStageType",
+        "expected": "追溯过去"
+      },
+      {
+        "path": "/option/选择剧情迷宫/cases[0]/pipeline_override/SelectStory",
+        "expected": "第二章"
+      },
+      {
+        "path": "/option/选择剧情迷宫/cases[0]/pipeline_override/PreviousStory",
+        "expected": "第三章"
+      },
+      {
+        "path": "/option/选择剧情迷宫/cases[0]/pipeline_override/PreviousStory",
+        "expected": "第四章"
+      },
+      {
+        "path": "/option/选择剧情迷宫/cases[0]/pipeline_override/PreviousStory",
+        "expected": "第五章"
+      },
+      {
+        "path": "/option/选择剧情迷宫/cases[0]/pipeline_override/NextStory",
+        "expected": "序章"
+      },
+      {
+        "path": "/option/选择剧情迷宫/cases[0]/pipeline_override/NextStory",
+        "expected": "第一章"
+      },
+      {
+        "path": "/option/选择剧情迷宫/cases[0]/pipeline_override/SelectDay",
+        "expected": "25"
+      },
+      {
+        "path": "/option/选择剧情迷宫/cases[0]/pipeline_override/SelectTime",
+        "expected": "4:00"
+      },
+      {
+        "path": "/option/消耗体力/入场券/cases[1]/pipeline_override/ConsumeAPStones",
+        "expected": "消耗备用体力"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[0]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31A\\]普通"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[1]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31A\\]困难"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[2]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31B\\]普通"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[3]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31B\\]困难"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[4]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31C\\]普通"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[5]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31C\\]困难"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[6]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31D\\]普通"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[7]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31D\\]困难"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[8]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31E\\]普通"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[9]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31E\\]困难"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[10]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31F\\]普通"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[11]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31F\\]困难"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[12]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31X\\]普通"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[13]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[31X\\]困难"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[14]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "\\[MIX\\]困难"
+      },
+      {
+        "path": "/option/选择技术模拟战关卡/cases[15]/pipeline_override/SelectArtsBattleLevel",
+        "expected": "无尽模式"
+      },
+      {
+        "path": "/option/选择强化回廊关卡/cases[0]/pipeline_override/SelectDungeonLevel",
+        "expected": "炎之回廊"
+      },
+      {
+        "path": "/option/选择强化回廊关卡/cases[1]/pipeline_override/SelectDungeonLevel",
+        "expected": "冰之回廊"
+      },
+      {
+        "path": "/option/选择强化回廊关卡/cases[2]/pipeline_override/SelectDungeonLevel",
+        "expected": "雷之回廊"
+      },
+      {
+        "path": "/option/选择强化回廊关卡/cases[3]/pipeline_override/SelectDungeonLevel",
+        "expected": "光之回廊"
+      },
+      {
+        "path": "/option/选择强化回廊关卡/cases[4]/pipeline_override/SelectDungeonLevel",
+        "expected": "暗之回廊"
+      },
+      {
+        "path": "/option/选择强化回廊关卡/cases[5]/pipeline_override/SelectDungeonLevel",
+        "expected": "黄金跳虫巢穴"
+      },
+      {
+        "path": "/option/选择圣环之庭关卡/cases[0]/pipeline_override/SelectDungeonLevel",
+        "expected": "雷鸣之庭"
+      },
+      {
+        "path": "/option/是否跳过战斗/cases[0]/pipeline_override/StartFight",
+        "expected": "跳过"
+      },
+      {
+        "path": "/option/是否跳过战斗/cases[0]/pipeline_override/Sally",
+        "expected": "跳过"
+      }
+    ]
+  }
+}
