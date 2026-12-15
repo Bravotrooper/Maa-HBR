@@ -218,7 +218,7 @@ LABEL_MAP = {
     "31D 普通": "31-D NORMAL", "31D 困难": "31-D HARD", "31E 普通": "31-E NORMAL",
     "31E 困难": "31-E HARD", "31F 普通": "31-F NORMAL", "31F 困难": "31-F HARD",
     "31X 普通": "31-X NORMAL", "31X 困难": "31-X HARD", "MIX 困难": "MIX HARD",
-    "模拟器": "Emulator (ADB)", "PC端": "PC",
+    "模拟器": "Emulator (ADB)", "PC端": "PC", "Bilibili服": "Bilibili (CN)",
     "体力(不足时使用体力石)": "Stamina (use stone if insufficient)",
     "体力(不足时使用备用体力)": "Stamina (use backup if insufficient)",
 }
@@ -336,6 +336,26 @@ def patch_interface():
             for i in v:
                 walk(i)
     walk(iface)
+    # translate task descriptions (exact-name assignments + shared substrings)
+    TEAM_NOTE_CN = "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
+    TEAM_NOTE_EN = ("Squad names must contain the squad number (01-20); numbers under 10 need a "
+                    "leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.")
+    DESC_EXACT = {
+        "Start Game": "Start the game (if not already running).\nNote: PC HBR cannot be started by "
+                      "this task. To auto-start PC HBR, configure it in Settings > Startup Settings.",
+        "Back to Home": "Must return to the home screen after starting the game before other tasks can run normally.",
+        "Daily Free Recruitment": "Set this to no less than the number of recruitment pools that currently "
+                                  "have free pulls. E.g. if 2 pools have free pulls, set at least 2.",
+        "Story Maze Farming": "Farm the story maze for solution drops or skill-level training.",
+    }
+    for t in iface.get("task", []):
+        d = t.get("description")
+        if isinstance(d, str) and d:
+            d = d.replace("目前仅支持扫荡B46-B50。\n", "Currently only supports sweeping L46-L50.\n")
+            d = d.replace("目前仅会选择已解锁的最高难度(最新进度为特别训练II)。\n",
+                          "Currently selects the highest unlocked difficulty (latest progress: Special Training II).\n")
+            d = d.replace(TEAM_NOTE_CN, TEAM_NOTE_EN)
+            t["description"] = DESC_EXACT.get(t.get("name"), d)
     # option dict keys are label-like too (referenced by task option lists by name)
     opt = iface.get("option", {})
     new_opt = {}

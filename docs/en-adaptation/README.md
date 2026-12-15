@@ -9,7 +9,7 @@ tasks will not match with the translated interface overrides).
 ## How it works
 
 - `assets/interface.json` resource list now has two entries:
-  `Bilibili服` = `{PROJECT_DIR}/resource` (base), and
+  `Bilibili (CN)` = `{PROJECT_DIR}/resource` (base), and
   `English (Global)` = `[{PROJECT_DIR}/resource, {PROJECT_DIR}/resource_en`]`
   (EN pipeline/image/model files layered over the CN base).
 - `assets/resource_en/pipeline/*.json` — copies of the 7 CN pipeline files with:
@@ -61,5 +61,9 @@ screenshots of the real EN UI — do not guess.
 
 ## Cosmetic leftovers
 
-Task/option/boss label names are translated in the GUI; long task descriptions
-in `interface.json` remain Chinese (functional impact: none).
+Task/option/boss labels and task descriptions in `interface.json` are fully
+translated (applied by `tools/build_en_overlay.py`). The CN base pipelines under
+`assets/resource/` intentionally retain their Chinese source strings — they are
+the upstream fallback layer that the EN overlay overrides, not user-facing text.
+The original Chinese personalization doc remains at `docs/zh_cn/`; an English
+translation lives at `docs/en/personalization.md`.

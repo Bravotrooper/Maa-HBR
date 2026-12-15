@@ -24,7 +24,7 @@
     ],
     "resource": [
         {
-            "name": "Bilibili服",
+            "name": "Bilibili (CN)",
             "path": [
                 "{PROJECT_DIR}/resource"
             ]
@@ -42,13 +42,13 @@
             "name": "Start Game",
             "entry": "StartHBR",
             "default_check": true,
-            "description": "启动游戏(若原本未启动)。\n注：无法通过此任务启动PC端HBR。若需要启动PC端HBR请在设置-启动设置中进行相关设定"
+            "description": "Start the game (if not already running).\nNote: PC HBR cannot be started by this task. To auto-start PC HBR, configure it in Settings > Startup Settings."
         },
         {
             "name": "Back to Home",
             "entry": "GoBackHomepage",
             "default_check": true,
-            "description": "启动游戏后必须回到主页，才能正常执行其他任务。"
+            "description": "Must return to the home screen after starting the game before other tasks can run normally."
         },
         {
             "name": "Prism Battle",
@@ -74,7 +74,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
+            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Jewel Prism Battle",
@@ -94,7 +94,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
+            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Orb Boss",
@@ -115,7 +115,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
+            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Event Prism Battle",
@@ -134,7 +134,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
+            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Featured Event Prism Battle",
@@ -172,7 +172,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
+            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Caverns of Cultivation Sweep",
@@ -198,7 +198,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
+            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Oubliette of Tears Sweep",
@@ -229,7 +229,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "目前仅支持扫荡B46-B50。\n队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
+            "description": "Currently only supports sweeping L46-L50.\nSquad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Gardens of Sacred Rings Sweep",
@@ -258,7 +258,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
+            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Daily Free Recruitment",
@@ -266,7 +266,7 @@
             "default_check": true,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "需要设置为不小于当前存在免费扭蛋次数的卡池数。例如有2个卡池有免费扭蛋次数，则至少设置为2。"
+            "description": "Set this to no less than the number of recruitment pools that currently have free pulls. E.g. if 2 pools have free pulls, set at least 2."
         },
         {
             "name": "Claim Weekly Free Gift",
@@ -306,7 +306,7 @@
                 }
             },
             "default_check": false,
-            "description": "迷宫挂机刷取溶液或提升技能等级"
+            "description": "Farm the story maze for solution drops or skill-level training."
         },
         {
             "name": "Arena Training Farming",
@@ -330,7 +330,7 @@
                 }
             },
             "default_check": false,
-            "description": "目前仅会选择已解锁的最高难度(最新进度为特别训练II)。\n队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
+            "description": "Currently selects the highest unlocked difficulty (latest progress: Special Training II).\nSquad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Arts Battles",
