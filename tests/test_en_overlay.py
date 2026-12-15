@@ -1,0 +1,124 @@
+"""Characterization tests for the EN overlay (tools/build_en_overlay.py output).
+
+Stdlib-only so they run anywhere: python -m pytest tests/ -q
+"""
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CJK = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
+
+
+def load(p):
+    return json.loads(Path(p).read_text(encoding="utf-8"))
+
+
+def strings_of(v):
+    if isinstance(v, str):
+        return [v]
+    if isinstance(v, list):
+        out = []
+        for x in v:
+            out += strings_of(x)
+        return out
+    return []
+
+
+def en_pipeline(fname):
+    return load(ROOT / "assets/resource_en/pipeline" / fname)
+
+
+def test_node_parity_with_cn():
+    for pf in sorted((ROOT / "assets/resource_en/pipeline").glob("*.json")):
+        cn = load(ROOT / "assets/resource/pipeline" / pf.name)
+        en = load(pf)
+        assert set(en) == set(cn), pf.name
+
+
+def test_no_cjk_expected_in_en_pipelines():
+    for pf in sorted((ROOT / "assets/resource_en/pipeline").glob("*.json")):
+        for node_name, node in load(pf).items():
+            for s in strings_of(node.get("expected", [])):
+                assert not CJK.search(s), f"{pf.name}:{node_name} -> {s!r}"
+
+
+def test_key_node_translations():
+    assert "End Game" in en_pipeline("General.json")["EndGame"]["expected"]
+    assert "Sortie" in en_pipeline("Battle.json")["Sally"]["expected"]
+    assert "Recruit x10" in en_pipeline("Lottery.json")["ConfirmLottery"]["expected"]
+    assert "Missions" in en_pipeline("Mission.json")["Mission"]["expected"]
+    assert "Gift Box" in en_pipeline("Gift.json")["GiftBox"]["expected"]
+    assert "Hyperbolic Time Arena" in en_pipeline("Battle.json")["ArenaTraining"]["expected"]
+
+
+def test_space_normalization_replace_pairs():
+    gift_box = en_pipeline("Gift.json")["GiftBox"]
+    assert ["GiftBox", "Gift Box"] in gift_box.get("replace", [])
+    select_boss = en_pipeline("Battle.json")["SelectBoss"]
+    assert ["AbyssalCrusher", "Abyssal Crusher"] in select_boss.get("replace", [])
+    orb = en_pipeline("Battle.json")["SelectOrbBoss"]
+    assert ["ExoObserverR", "Exo Observer R"] in orb.get("replace", [])
+    assert ["NihilRectusB", "Nihil Rectus B"] in orb.get("replace", [])
+
+
+def test_text_templates_converted_to_ocr():
+    assert en_pipeline("Mission.json")["WeeklyMission"]["recognition"] == "OCR"
+    assert "template" not in en_pipeline("Mission.json")["WeeklyMission"]
+    assert en_pipeline("Gift.json")["GetGift"]["recognition"] == "OCR"
+    assert en_pipeline("General.json")["LoginButton"]["recognition"] == "OCR"
+    assert en_pipeline("Lottery.json")["FreeLottery"]["recognition"] == "OCR"
+
+
+def test_all_referenced_templates_exist():
+    imgs = {p.name for p in (ROOT / "assets/resource_en/image").iterdir() if p.is_file()}
+    for pf in sorted((ROOT / "assets/resource_en/pipeline").glob("*.json")):
+        for node in load(pf).values():
+            for t in strings_of(node.get("template", [])):
+                assert t in imgs, f"{pf.name}: missing template {t}"
+
+
+def test_interface_en_resource_and_no_cjk_expected():
+    iface = load(ROOT / "assets/interface.json")
+    names = [r.get("name") for r in iface.get("resource", [])]
+    assert names == ["Bilibili (CN)", "English (Global)"]
+    bad = []
+
+    def walk(v):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k == "expected":
+                    bad.extend(s for s in strings_of(x) if CJK.search(s))
+                else:
+                    walk(x)
+        elif isinstance(v, list):
+            for i in v:
+                walk(i)
+
+    walk(iface)
+    assert bad == []
+
+
+def test_interface_descriptions_translated():
+    iface = load(ROOT / "assets/interface.json")
+    for t in iface.get("task", []):
+        d = t.get("description") or ""
+        assert not CJK.search(d), f"{t.get('name')}: {d!r}"
+
+
+def test_interface_option_refs_resolve():
+    iface = load(ROOT / "assets/interface.json")
+    opt_keys = set(iface.get("option", {}).keys())
+    for t in iface.get("task", []):
+        for o in t.get("option", []) or []:
+            assert o in opt_keys, f"{t.get('name')} -> missing option {o}"
+
+
+def test_validate_script_passes():
+    r = subprocess.run(
+        [sys.executable, str(ROOT / "tools/validate_en_overlay.py")],
+        cwd=ROOT, capture_output=True, text=True, timeout=120,
+    )
+    assert r.returncode == 0, r.stdout + r.stderr
