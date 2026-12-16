@@ -16,13 +16,14 @@
         "action": "Click",
         "expected": [
             "Story",
-            "Main Story"
+            "Main Story",
+            "Scenario"
         ],
         "roi": [
             481,
-            568,
-            157,
-            88
+            530,
+            240,
+            115
         ],
         "post_wait_freezes": 500,
         "next": [
@@ -102,6 +103,10 @@
             [
                 "HyperbolicTimeArena",
                 "Hyperbolic Time Arena"
+            ],
+            [
+                "ReliveMemories",
+                "Relive Memories"
             ]
         ]
     },
@@ -585,30 +590,47 @@
         ]
     },
     "ConsumeAPStones": {
-        "recognition": "OCR",
+        "recognition": "And",
         "action": "Click",
-        "expected": [
-            "Stamina Stone",
-            "Recovery Stone",
-            "Stamina Recovery"
-        ],
         "next": [
             "APOK"
         ],
-        "replace": [
-            [
-                "StaminaStone",
-                "Stamina Stone"
-            ],
-            [
-                "RecoveryStone",
-                "Recovery Stone"
-            ],
-            [
-                "StaminaRecovery",
-                "Stamina Recovery"
-            ]
-        ]
+        "all_of": [
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "Use Lifestones"
+                ],
+                "roi": [
+                    810,
+                    565,
+                    320,
+                    85
+                ]
+            },
+            {
+                "recognition": "ColorMatch",
+                "method": 40,
+                "roi": [
+                    810,
+                    565,
+                    320,
+                    85
+                ],
+                "lower": [
+                    0,
+                    100,
+                    100
+                ],
+                "upper": [
+                    179,
+                    255,
+                    255
+                ],
+                "count": 400
+            }
+        ],
+        "box_index": 0
     },
     "ApNotEnough": {
         "recognition": "OCR",

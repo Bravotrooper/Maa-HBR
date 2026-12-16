@@ -1114,7 +1114,7 @@
                     "name": "Main Story Chapter 2 Day 25 4:00",
                     "pipeline_override": {
                         "SelectStageType": {
-                            "expected": "Flashback",
+                            "expected": "Relive Memories",
                             "next": [
                                 "SelectStory",
                                 "[JumpBack]PreviousStory",
@@ -1179,7 +1179,41 @@
                             ]
                         },
                         "ConsumeAPStones": {
-                            "expected": "Backup Stamina"
+                            "all_of": [
+                                {
+                                    "recognition": "OCR",
+                                    "expected": [
+                                        "Use Reserve Life Points"
+                                    ],
+                                    "roi": [
+                                        480,
+                                        565,
+                                        340,
+                                        85
+                                    ]
+                                },
+                                {
+                                    "recognition": "ColorMatch",
+                                    "method": 40,
+                                    "roi": [
+                                        480,
+                                        565,
+                                        340,
+                                        85
+                                    ],
+                                    "lower": [
+                                        0,
+                                        100,
+                                        100
+                                    ],
+                                    "upper": [
+                                        179,
+                                        255,
+                                        255
+                                    ],
+                                    "count": 400
+                                }
+                            ]
                         }
                     }
                 },

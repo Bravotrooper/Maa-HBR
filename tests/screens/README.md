@@ -16,3 +16,8 @@ To add one:
 with nothing to claim still draws `Claim All` (grey), OCR still reads the label, and
 the node must refuse it anyway — otherwise it clicks a dead pill forever.
 `giftbox_full.png` is its positive twin: same node, same roi, enabled pink pill, hits.
+The same disabled/enabled pair exists for `GetReward` (`missions_milestones.png` vs
+`missions_claimable.png`) and `ConsumeAPStones` (`recover_lp.png`, restore amount 0 vs
+an enabled prompt). `battle_tutorial.png` / `battle.png` pin the in-battle `Auto` read
+and the nodes that must stay off on the battle HUD; `main_scenario_radial.png` pins
+the EN Main Scenario radial menu and `settings.png` the Settings overlay.

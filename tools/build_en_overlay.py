@@ -134,7 +134,11 @@ NODE_PATCHES = {
         "GetReward1": {"recognition": "OCR", "expected": ["Claim", "Receive"], "template": None},
     },
     "Battle.json": {
-        "MainStory": {"expected": ["Story", "Main Story"]},
+        # EN hubs show the entry as a "Main Scenario / Chapter N / Day N" card
+        # bottom-centre (OCR splits it into "Main" + "Scenario" at 536,563 and
+        # 577,559) instead of CN's "Main Story" label. Clicking the card opens
+        # the radial menu, whose header also reads "Main Scenario" (528,555).
+        "MainStory": {"expected": ["Story", "Main Story", "Scenario"], "roi": [481, 530, 240, 115]},
         "StrengthenAndCultivate": {"expected": ["Enhance"]},
         "Event": {"expected": ["Event"]},
         "SelectEvent": {"expected": ["Open", "Now Open", "Available"]},
@@ -146,7 +150,26 @@ NODE_PATCHES = {
         "ArenaTraining": {"expected": ["Arena Training", "Hyperbolic Time Arena"]},
         "StartFight": {"expected": ["Fight", "Squad Formation", "Challenge"]},
         "AtConfirmConsumeRate": {"expected": ["Reward", "Rate"]},
-        "ConsumeAPStones": {"expected": ["Stamina Stone", "Recovery Stone", "Stamina Recovery"]},
+        # EN "Recover Life Point(s)" modal: button "Use Lifestones" (CN
+        # "消耗体力石"), drawn grey while Life Points to Restore is 0. Disabled
+        # buttons have zero S>=100 pixels; enabled pills are pink (Claim All
+        # S~133), so gate on saturation like Gift/GetReward.
+        "ConsumeAPStones": {
+            "recognition": "And",
+            "action": "Click",
+            "template": None,
+            "expected": None,
+            "all_of": [
+                {"recognition": "OCR", "expected": ["Use Lifestones"],
+                 "roi": [810, 565, 320, 85]},
+                {"recognition": "ColorMatch", "method": 40,
+                 "roi": [810, 565, 320, 85],
+                 "lower": [0, 100, 100], "upper": [179, 255, 255],
+                 "count": 400},
+            ],
+            "box_index": 0,
+            "next": ["APOK"],
+        },
         "ApNotEnough": {"expected": ["Insufficient Stamina", "Not Enough Stamina", "Out of Stamina"]},
         "Sally": {"expected": ["Sortie"]},
         "EndFight": {"expected": ["Rewards"]},
@@ -180,7 +203,8 @@ NODE_PATCHES = {
 EXTRA_REPLACE = {
     "SelectBoss": ["Abyssal Crusher", "Alloy Crusher", "Hail Gorgon", "Pyle Golem T", "Veiled Charon O"],
     "SelectOrbBoss": [f"Exo Observer {c}" for c in "RBYWP"] + [f"Nihil Rectus {c}" for c in "RBYWP"] + [f"Amon {c}" for c in "RBYWP"],
-    "SelectStageType": ["Prism Battle", "Jewel Prism Battle", "Garden of Memories", "Hyperbolic Time Arena"],
+    "SelectStageType": ["Prism Battle", "Jewel Prism Battle", "Garden of Memories", "Hyperbolic Time Arena",
+                        "Relive Memories"],
     "SelectDungeonType": ["Oubliette of Tears", "Gardens of Sacred Rings"],
     "SelectDungeonLevel": ["Caverns of Ice", "Caverns of Thunder", "Caverns of Light", "Caverns of Darkness", "Gold Skitterer Hive", "Garden of Thunderstrikes"],
     "SelectEvent": ["Now Open"],
@@ -394,6 +418,23 @@ def patch_interface():
             for i in v:
                 walk(i)
     walk(iface)
+    # EN-specific option overrides that depend on a concrete EN screen.
+    for case in iface.get("option", {}).get("Stamina / Ticket", {}).get("cases", []):
+        if case.get("name") == "Stamina (use backup if insufficient)":
+            case["pipeline_override"]["ConsumeAPStones"] = {"all_of": [
+                {"recognition": "OCR", "expected": ["Use Reserve Life Points"],
+                 "roi": [480, 565, 340, 85]},
+                {"recognition": "ColorMatch", "method": 40,
+                 "roi": [480, 565, 340, 85],
+                 "lower": [0, 100, 100], "upper": [179, 255, 255],
+                 "count": 400},
+            ]}
+    for case in iface.get("option", {}).get("Story Maze Stage", {}).get("cases", []):
+        stage = case.get("pipeline_override", {}).get("SelectStageType")
+        if isinstance(stage, dict) and stage.get("expected") == "Flashback":
+            # EN opens a radial menu from the hub card; past story lives under
+            # "Relive Memories", not a "Flashback" tab.
+            stage["expected"] = "Relive Memories"
     # translate task descriptions (exact-name assignments + shared substrings)
     TEAM_NOTE_CN = "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
     TEAM_NOTE_EN = ("Squad names must contain the squad number (01-20); numbers under 10 need a "
@@ -442,15 +483,19 @@ def write_mapping_doc():
     lines += ["", "## interface.json overrides", ""]
     for cn, en in IFACE_EXPECTED.items():
         lines.append(f"- `{cn}` -> `{en}`")
-    lines += ["", "## Known-unverified (Phase 4 debug loop must confirm on live EN client)", "",
+    lines += ["- `Story Maze Stage / SelectStageType` (option override): `Flashback` -> `Relive Memories` (EN radial menu)",
+              "- `Stamina / Ticket / Stamina (use backup if insufficient)` (option override): `ConsumeAPStones` -> And gate on `Use Reserve Life Points`",
+              "", "## Known-unverified (Phase 4 debug loop must confirm on live EN client)", "",
               "- Stage-type tabs: Prism Battle / Jewel Prism Battle / Orb Boss / Garden of Memories (废域)",
-              "- Mission tabs: Total/Cumulative (累计）, Limited-Time tab name; Pass tab (通行证）",
-              "- AP dialogs: AtConfirmConsumeRate title, ConsumeAPStones / ApNotEnough wording",
+              "- Mission tabs: Total/Cumulative (累计) wording",
+              "- AP dialogs: AtConfirmConsumeRate title, ApNotEnough wording; UseAPOrTickets/AddAP/ClearAP templates and the insufficient-stamina prompt shown before the Recover Life Point(s) modal",
+              "- Story Maze after `Relive Memories`: SelectStory/PreviousStory/NextStory/SelectDay/SelectTime/SelectUnit on the EN past-story picker",
               "- Auto-sweep buttons: EndAutoSweep / AutoSweepButton wording",
               "- Arts Battles stage list format (`NORMAL [31-A] BATTLE` pattern) and MIX stage",
               "- Event status text (Open/Now Open), Featured tab, Event Prism Battle entry",
               "- Baseball node (SkipBaseball), ClickScreen second alternative, Challenge button",
-              "- Template-retained nodes: AtHomepage/AtHomePage2, TopLevel crops, TimeTrainingArena icon, Consume* icons",
+              "- Battle tutorial tips: no ClickScreen string on the EN tip; dismissal unhandled",
+              "- Template-retained nodes: AtHomePage2/TopLevel crops, TimeTrainingArena icon, Consume*/AddAp/ClearAp icons",
               "- EN boss names on select screens (core name without [Vision] prefix assumed)",
               "",
               "## EN layout changes (verified on the live client, 2026-12-15)", "",
@@ -474,7 +519,36 @@ def write_mapping_doc():
               "  clicking it through is untested (destructive to story).",
               "- Dialogue cluster in 1280x720: `<` 957,69 | pause 1035,69 | `>|` 1123,69 | `>>` 1226,69;",
               "  the hub/Garden dialogue row has 8 buttons (back, cat/home, frame, log, gear, pause,",
-              "  skip, fast-forward)."]
+              "  skip, fast-forward).",
+              "- Missions, enabled Claim All (capture 20-59): Milestones tab selected, GetReward And",
+              "  hits (OCR `C...` at 1034,601, ColorMatch count 10655). All tab nodes match as on",
+              "  the disabled live frame; the capture is shifted ~15 px up so ConfirmAtDailyMission",
+              "  (roi y=0) reads `Missior` there only because the title is cropped.",
+              "- Main Scenario radial (capture 21-01): reached from the hub entry card. Hub card OCR",
+              "  is `Main` (536,563) + `Scenario` (577,559); radial header is `Main Scenario`",
+              "  (528,555), so MainStory's roi/expected cover both (clicks card at ~609,568).",
+              "  Radial labels: Continue 518,432 (icon ~557,378); Socializations & Recollections",
+              "  333,498; Relive Memories 609,498 (icon ~668,458); locked Latest Munitions Store",
+              "  226,389 and Latest Free Time 160,498; GoBack hits the back arrow (34,9,50,55).",
+              "  Story Maze Stage override now targets `Relive Memories` (was CN `Flashback`); the",
+              "  base target_offset lands at ~660,462 = icon. Screen after clicking it unverified.",
+              "  Base SelectStageType/SelectStory/SelectDay/SelectUnit without option overrides",
+              "  still false-hit radial labels (hazard if used outside Story Maze Farming).",
+              "- Recover Life Point(s) modal (capture 21-04): buttons Spend Quartz / Use Reserve",
+              "  Life Points / Use Lifestones, grey (S<100, 0 px) when Life Points to Restore=0.",
+              "  ConsumeAPStones is now And(OCR `Use Lifestones`, ColorMatch S>=100 count 400) on",
+              "  roi [810,565,320,85]; Stamina/Ticket backup case uses the same gate on",
+              "  `Use Reserve Life Points` roi [480,565,340,85]. ExitWindow's CN template hits",
+              "  the modal X (1100,81,69,67). UseAPOrTickets/AddAP/ClearAP templates and",
+              "  AtConfirmConsumeRate do not match this frame; HasSelectedUnit false-hits",
+              "  `Usage History` at 303,99 (roi 256,58,833,61) on this modal.",
+              "- Settings panel (capture 21-05): no pipeline node; ExitWindow hits its X",
+              "  (1111,30,69,67).",
+              "- Battle (captures 21-09 tutorial tip, 21-09_1 ready screen): Auto hits AUTO OFF",
+              "  (208,23 / 220,24); IsAutoOn/Full/EndFight/Sally/ClickScreen/SkipStory/GiveUp all",
+              "  miss. `Withdraw` is only the keyboard hint at (650,678), so GiveUp does not",
+              "  take it. The tutorial tip has no ClickScreen string; dismissing it is unhandled.",
+              ""]
     out = ROOT / "docs" / "en-adaptation" / "string-mapping.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")

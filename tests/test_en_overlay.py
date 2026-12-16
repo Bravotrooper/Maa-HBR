@@ -56,6 +56,23 @@ def test_key_node_translations():
     assert "Hyperbolic Time Arena" in en_pipeline("Battle.json")["ArenaTraining"]["expected"]
 
 
+def test_en_screen_wiring():
+    battle = en_pipeline("Battle.json")
+    main_story = battle["MainStory"]
+    assert "Scenario" in main_story["expected"]
+    assert main_story["roi"] == [481, 530, 240, 115]
+    stones = battle["ConsumeAPStones"]
+    assert stones["recognition"] == "And"
+    assert any(s.get("recognition") == "OCR" and s.get("expected") == ["Use Lifestones"]
+               for s in stones["all_of"])
+    assert any(s.get("recognition") == "ColorMatch" for s in stones["all_of"])
+    iface = load(ROOT / "assets/interface.json")
+    maze = iface["option"]["Story Maze Stage"]["cases"][0]["pipeline_override"]["SelectStageType"]
+    assert maze["expected"] == "Relive Memories"
+    backup = iface["option"]["Stamina / Ticket"]["cases"][1]["pipeline_override"]["ConsumeAPStones"]
+    assert backup["all_of"][0]["expected"] == ["Use Reserve Life Points"]
+
+
 def test_space_normalization_replace_pairs():
     gift_box = en_pipeline("Gift.json")["GiftBox"]
     assert ["GiftBox", "Gift Box"] in gift_box.get("replace", [])

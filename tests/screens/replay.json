@@ -1,88 +1,167 @@
 [
-    {
-        "image": "tests/screens/home.png",
-        "expect": {
-            "AtHomepage": true,
-            "EndHomepage": true,
-            "Mission": true,
-            "Gift": false
-        }
-    },
-    {
-        "image": "tests/screens/hub_early.png",
-        "expect": {
-            "AtHomepage": true,
-            "EndHomepage": true,
-            "Gift": true,
-            "Mission": true,
-            "GiftBox": false,
-            "GetGift": false,
-            "HasWeeklyFreeGift": false
-        }
-    },
-    {
-        "image": "tests/screens/menu_dial.png",
-        "expect": {
-            "AtHomepage": false,
-            "Gift": false,
-            "GiftBox": false
-        }
-    },
-    {
-        "image": "tests/screens/giftbox_empty.png",
-        "expect": {
-            "GiftBox": true,
-            "GetGift": false,
-            "Gift": false,
-            "AtHomepage": false
-        }
-    },
-    {
-        "image": "tests/screens/giftbox_full.png",
-        "expect": {
-            "GiftBox": true,
-            "GetGift": true,
-            "Gift": false,
-            "AtHomepage": false
-        }
-    },
-    {
-        "image": "tests/screens/acquired.png",
-        "expect": {
-            "ClickScreen": true,
-            "AtHomepage": false,
-            "GiftBox": false,
-            "GetGift": false
-        }
-    },
-    {
-        "image": "tests/screens/missions_daily.png",
-        "expect": {
-            "Mission": false,
-            "ConfirmAtDailyMission": true,
-            "WeeklyMission": true,
-            "ChallengeMission": true,
-            "EventMission": true,
-            "LimitedTimeMission": true,
-            "GetReward": false,
-            "AtHomepage": false
-        }
-    },
-    {
-        "image": "tests/screens/missions_monthly.png",
-        "expect": {
-            "DailyMission": true,
-            "Mission": false,
-            "GetReward": false,
-            "AtHomepage": false
-        }
-    },
-    {
-        "image": "tests/screens/missions_milestones.png",
-        "expect": {
-            "ConfirmAtDailyMission": true,
-            "ChallengeMission": true,
-            "GetReward": false
-        }
+  {
+    "image": "tests/screens/home.png",
+    "expect": {
+      "AtHomepage": true,
+      "EndHomepage": true,
+      "Mission": true,
+      "Gift": false,
+      "MainStory": false
     }
+  },
+  {
+    "image": "tests/screens/hub_early.png",
+    "expect": {
+      "AtHomepage": true,
+      "EndHomepage": true,
+      "Gift": true,
+      "Mission": true,
+      "GiftBox": false,
+      "GetGift": false,
+      "HasWeeklyFreeGift": false,
+      "MainStory": true
+    }
+  },
+  {
+    "image": "tests/screens/menu_dial.png",
+    "expect": {
+      "AtHomepage": false,
+      "Gift": false,
+      "GiftBox": false
+    }
+  },
+  {
+    "image": "tests/screens/giftbox_empty.png",
+    "expect": {
+      "GiftBox": true,
+      "GetGift": false,
+      "Gift": false,
+      "AtHomepage": false
+    }
+  },
+  {
+    "image": "tests/screens/giftbox_full.png",
+    "expect": {
+      "GiftBox": true,
+      "GetGift": true,
+      "Gift": false,
+      "AtHomepage": false
+    }
+  },
+  {
+    "image": "tests/screens/acquired.png",
+    "expect": {
+      "ClickScreen": true,
+      "AtHomepage": false,
+      "GiftBox": false,
+      "GetGift": false
+    }
+  },
+  {
+    "image": "tests/screens/missions_daily.png",
+    "expect": {
+      "Mission": false,
+      "ConfirmAtDailyMission": true,
+      "WeeklyMission": true,
+      "ChallengeMission": true,
+      "EventMission": true,
+      "LimitedTimeMission": true,
+      "GetReward": false,
+      "AtHomepage": false
+    }
+  },
+  {
+    "image": "tests/screens/missions_monthly.png",
+    "expect": {
+      "DailyMission": true,
+      "Mission": false,
+      "GetReward": false,
+      "AtHomepage": false
+    }
+  },
+  {
+    "image": "tests/screens/missions_milestones.png",
+    "expect": {
+      "ConfirmAtDailyMission": true,
+      "ChallengeMission": true,
+      "GetReward": false
+    }
+  },
+  {
+    "image": "tests/screens/missions_claimable.png",
+    "expect": {
+      "GetReward": true,
+      "MonthlyMission": true,
+      "WeeklyMission": true,
+      "AccumulatedMission": true,
+      "ChallengeMission": true,
+      "EventMission": true,
+      "LimitedTimeMission": true,
+      "DailyMission": false,
+      "Mission": false,
+      "AtHomepage": false
+    }
+  },
+  {
+    "image": "tests/screens/main_scenario_radial.png",
+    "expect": {
+      "MainStory": true,
+      "GoBack": true,
+      "Gift": false,
+      "Mission": false,
+      "AtHomepage": false,
+      "EndHomepage": false,
+      "ClickScreen": false
+    }
+  },
+  {
+    "image": "tests/screens/recover_lp.png",
+    "expect": {
+      "ExitWindow": true,
+      "ConsumeAPStones": false,
+      "AtConfirmConsumeRate": false,
+      "ApNotEnough": false,
+      "AtHomepage": false,
+      "Mission": false
+    }
+  },
+  {
+    "image": "tests/screens/settings.png",
+    "expect": {
+      "ExitWindow": true,
+      "GoBack": false,
+      "SkipStory": false,
+      "Auto": false,
+      "ClickScreen": false,
+      "AtHomepage": false,
+      "Mission": false
+    }
+  },
+  {
+    "image": "tests/screens/battle_tutorial.png",
+    "expect": {
+      "Auto": true,
+      "Sally": false,
+      "EndFight": false,
+      "GiveUp": false,
+      "ClickScreen": false,
+      "SkipStory": false,
+      "AtHomepage": false
+    }
+  },
+  {
+    "image": "tests/screens/battle.png",
+    "expect": {
+      "Auto": true,
+      "IsAutoOn": false,
+      "Full": false,
+      "Sally": false,
+      "EndFight": false,
+      "GiveUp": false,
+      "ClickScreen": false,
+      "HomepageButton": false,
+      "MainStory": false,
+      "AtHomepage": false
+    }
+  }
 ]

@@ -45,7 +45,7 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - `Mission.json:BackToHomepage` -> ['Limited-Time', 'Limited Time', 'Limited']
 - `Mission.json:EnterRewardMission` -> ['Reward Missions', 'Bonus Missions', 'Incentive Missions']
 - `Mission.json:GetReward1` -> ['Claim', 'Receive']
-- `Battle.json:MainStory` -> ['Story', 'Main Story']
+- `Battle.json:MainStory` -> ['Story', 'Main Story', 'Scenario']
 - `Battle.json:StrengthenAndCultivate` -> ['Enhance']
 - `Battle.json:Event` -> ['Event']
 - `Battle.json:SelectEvent` -> ['Open', 'Now Open', 'Available']
@@ -56,7 +56,6 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - `Battle.json:ArenaTraining` -> ['Arena Training', 'Hyperbolic Time Arena']
 - `Battle.json:StartFight` -> ['Fight', 'Squad Formation', 'Challenge']
 - `Battle.json:AtConfirmConsumeRate` -> ['Reward', 'Rate']
-- `Battle.json:ConsumeAPStones` -> ['Stamina Stone', 'Recovery Stone', 'Stamina Recovery']
 - `Battle.json:ApNotEnough` -> ['Insufficient Stamina', 'Not Enough Stamina', 'Out of Stamina']
 - `Battle.json:Sally` -> ['Sortie']
 - `Battle.json:EndFight` -> ['Rewards']
@@ -149,17 +148,21 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - `\[31X\]普通` -> `NORMAL \[31-X\] BATTLE`
 - `\[31X\]困难` -> `HARD \[31-X\] BATTLE`
 - `\[MIX\]困难` -> `\[MIX\]`
+- `Story Maze Stage / SelectStageType` (option override): `Flashback` -> `Relive Memories` (EN radial menu)
+- `Stamina / Ticket / Stamina (use backup if insufficient)` (option override): `ConsumeAPStones` -> And gate on `Use Reserve Life Points`
 
 ## Known-unverified (Phase 4 debug loop must confirm on live EN client)
 
 - Stage-type tabs: Prism Battle / Jewel Prism Battle / Orb Boss / Garden of Memories (废域)
-- Mission tabs: Total/Cumulative (累计）, Limited-Time tab name; Pass tab (通行证）
-- AP dialogs: AtConfirmConsumeRate title, ConsumeAPStones / ApNotEnough wording
+- Mission tabs: Total/Cumulative (累计) wording
+- AP dialogs: AtConfirmConsumeRate title, ApNotEnough wording; UseAPOrTickets/AddAP/ClearAP templates and the insufficient-stamina prompt shown before the Recover Life Point(s) modal
+- Story Maze after `Relive Memories`: SelectStory/PreviousStory/NextStory/SelectDay/SelectTime/SelectUnit on the EN past-story picker
 - Auto-sweep buttons: EndAutoSweep / AutoSweepButton wording
 - Arts Battles stage list format (`NORMAL [31-A] BATTLE` pattern) and MIX stage
 - Event status text (Open/Now Open), Featured tab, Event Prism Battle entry
 - Baseball node (SkipBaseball), ClickScreen second alternative, Challenge button
-- Template-retained nodes: AtHomepage/AtHomePage2, TopLevel crops, TimeTrainingArena icon, Consume* icons
+- Battle tutorial tips: no ClickScreen string on the EN tip; dismissal unhandled
+- Template-retained nodes: AtHomePage2/TopLevel crops, TimeTrainingArena icon, Consume*/AddAp/ClearAp icons
 - EN boss names on select screens (core name without [Vision] prefix assumed)
 
 ## EN layout changes (verified on the live client, 2026-12-15)
@@ -185,3 +188,32 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - Dialogue cluster in 1280x720: `<` 957,69 | pause 1035,69 | `>|` 1123,69 | `>>` 1226,69;
   the hub/Garden dialogue row has 8 buttons (back, cat/home, frame, log, gear, pause,
   skip, fast-forward).
+- Missions, enabled Claim All (capture 20-59): Milestones tab selected, GetReward And
+  hits (OCR `C...` at 1034,601, ColorMatch count 10655). All tab nodes match as on
+  the disabled live frame; the capture is shifted ~15 px up so ConfirmAtDailyMission
+  (roi y=0) reads `Missior` there only because the title is cropped.
+- Main Scenario radial (capture 21-01): reached from the hub entry card. Hub card OCR
+  is `Main` (536,563) + `Scenario` (577,559); radial header is `Main Scenario`
+  (528,555), so MainStory's roi/expected cover both (clicks card at ~609,568).
+  Radial labels: Continue 518,432 (icon ~557,378); Socializations & Recollections
+  333,498; Relive Memories 609,498 (icon ~668,458); locked Latest Munitions Store
+  226,389 and Latest Free Time 160,498; GoBack hits the back arrow (34,9,50,55).
+  Story Maze Stage override now targets `Relive Memories` (was CN `Flashback`); the
+  base target_offset lands at ~660,462 = icon. Screen after clicking it unverified.
+  Base SelectStageType/SelectStory/SelectDay/SelectUnit without option overrides
+  still false-hit radial labels (hazard if used outside Story Maze Farming).
+- Recover Life Point(s) modal (capture 21-04): buttons Spend Quartz / Use Reserve
+  Life Points / Use Lifestones, grey (S<100, 0 px) when Life Points to Restore=0.
+  ConsumeAPStones is now And(OCR `Use Lifestones`, ColorMatch S>=100 count 400) on
+  roi [810,565,320,85]; Stamina/Ticket backup case uses the same gate on
+  `Use Reserve Life Points` roi [480,565,340,85]. ExitWindow's CN template hits
+  the modal X (1100,81,69,67). UseAPOrTickets/AddAP/ClearAP templates and
+  AtConfirmConsumeRate do not match this frame; HasSelectedUnit false-hits
+  `Usage History` at 303,99 (roi 256,58,833,61) on this modal.
+- Settings panel (capture 21-05): no pipeline node; ExitWindow hits its X
+  (1111,30,69,67).
+- Battle (captures 21-09 tutorial tip, 21-09_1 ready screen): Auto hits AUTO OFF
+  (208,23 / 220,24); IsAutoOn/Full/EndFight/Sally/ClickScreen/SkipStory/GiveUp all
+  miss. `Withdraw` is only the keyboard hint at (650,678), so GiveUp does not
+  take it. The tutorial tip has no ClickScreen string; dismissing it is unhandled.
+
