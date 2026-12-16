@@ -3,13 +3,13 @@
         "recognition": "OCR",
         "action": "Click",
         "roi": [
-            294,
+            270,
             553,
-            199,
+            223,
             167
         ],
         "expected": [
-            "Missions"
+            "Mission"
         ],
         "next": [
             "MonthlyMission",
@@ -18,19 +18,46 @@
         "post_wait_freezes": 500
     },
     "GetReward": {
-        "recognition": "OCR",
+        "recognition": "And",
         "action": "Click",
         "post_wait_freezes": 2000,
-        "expected": [
-            "Claim",
-            "Receive"
+        "all_of": [
+            {
+                "recognition": "OCR",
+                "expected": [
+                    "Claim",
+                    "Receive"
+                ],
+                "roi": [
+                    949,
+                    556,
+                    310,
+                    153
+                ]
+            },
+            {
+                "recognition": "ColorMatch",
+                "method": 40,
+                "roi": [
+                    949,
+                    556,
+                    310,
+                    153
+                ],
+                "lower": [
+                    0,
+                    80,
+                    60
+                ],
+                "upper": [
+                    179,
+                    255,
+                    255
+                ],
+                "count": 400
+            }
         ],
-        "roi": [
-            949,
-            556,
-            310,
-            153
-        ]
+        "box_index": 0
     },
     "MissionPopup": {
         "recognition": "Or",
@@ -97,7 +124,7 @@
             101
         ],
         "expected": [
-            "Missions"
+            "Mission"
         ],
         "action": "Click",
         "target": [
@@ -179,9 +206,8 @@
             "EventMission"
         ],
         "expected": [
-            "Total",
-            "Cumulative",
-            "Accumulated"
+            "Milestones",
+            "Challenges"
         ]
     },
     "EventMission": {
@@ -194,8 +220,10 @@
         ],
         "action": "Click",
         "target": [
-            1017,
-            130
+            944,
+            140,
+            12,
+            12
         ],
         "post_delay": 500,
         "next": [

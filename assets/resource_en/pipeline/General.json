@@ -49,7 +49,9 @@
     "Login": {
         "recognition": "OCR",
         "expected": [
-            "Tap to Start"
+            "Tap to Start",
+            "BURNS",
+            "HEAVEN"
         ],
         "action": "Click",
         "replace": [
@@ -69,7 +71,9 @@
         ],
         "action": "Click",
         "expected": [
-            "Tap to Start"
+            "Tap to Start",
+            "BURNS",
+            "HEAVEN"
         ],
         "replace": [
             [
@@ -79,36 +83,33 @@
         ]
     },
     "EndHomepage": {
-        "recognition": "TemplateMatch",
+        "recognition": "OCR",
         "roi": [
-            20,
-            213,
-            149,
-            144
+            1040,
+            600,
+            230,
+            110
         ],
-        "template": "AtHomePage1__70_263_49_44__20_213_149_144.png"
+        "expected": [
+            "HOME"
+        ]
     },
     "AtHomepage": {
-        "recognition": "TemplateMatch",
+        "recognition": "OCR",
         "roi": [
-            0,
-            183,
-            573,
-            392
-        ],
-        "template": [
-            "AtHomePage1__70_263_49_44__20_213_149_144.png",
-            "AtHomePage2__0_233_523_292__0_183_573_392.png"
-        ],
-        "threshold": [
-            0.7,
-            0.8
+            1040,
+            600,
+            230,
+            110
         ],
         "next": [
             "SkipHomepageDialogue",
             "EndHomepage",
             "[JumpBack]ExitWindow",
             "[JumpBack]GoBack"
+        ],
+        "expected": [
+            "HOME"
         ]
     },
     "GoBack": {

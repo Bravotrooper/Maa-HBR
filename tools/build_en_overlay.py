@@ -30,8 +30,19 @@ NODE_PATCHES = {
     "General.json": {
         "EndGame": {"expected": ["End Game"]},
         "AcceptAgreement": {"expected": ["Agree"]},
-        "Login": {"expected": ["Tap to Start"]},
-        "LoginButton": {"recognition": "OCR", "expected": ["Tap to Start"], "template": None, "threshold": None},
+        # The EN title art spaces its letters out and fades them, so OCR reads
+        # "TAP" alone (verified live 2026-12-15). Key off the logo words instead:
+        # "IHEAVEN"/"BURNS"/"RED" read at 0.90-0.99.
+        "Login": {"expected": ["Tap to Start", "BURNS", "HEAVEN"]},
+        "LoginButton": {"recognition": "OCR", "expected": ["Tap to Start", "BURNS", "HEAVEN"], "template": None, "threshold": None},
+        # CN detects the homepage with templates of its day-panel/left area, which
+        # do not exist on the EN layout. The HOME button (bottom right) is present
+        # on the EN homepage and reads cleanly as "HOME".
+        "AtHomepage": {"recognition": "OCR", "roi": [1040, 600, 230, 110], "expected": ["HOME"], "template": None, "threshold": None},
+        # EndHomepage was the terminal state (homepage with the idle dialogue
+        # dismissed) via a CN template crop; it never matches the EN layout, so
+        # AtHomepage retried until recognition_timeout. Same EN marker instead.
+        "EndHomepage": {"recognition": "OCR", "roi": [1040, 600, 230, 110], "expected": ["HOME"], "template": None, "threshold": None},
         "HomepageButton": {"expected": ["HOME"]},
         "ClickScreen": {"expected": ["Tap screen to proceed", "Tap to Start"]},
         "Menu": {"expected": ["Menu"]},
@@ -61,15 +72,38 @@ NODE_PATCHES = {
         "ConfirmLottery": {"expected": ["Recruit x10"]},
     },
     "Mission.json": {
-        "Mission": {"expected": ["Missions"]},
-        "GetReward": {"recognition": "OCR", "expected": ["Claim", "Receive"], "roi": [949, 556, 310, 153], "template": None},
+        # EN puts the "Missions" label a few px left of the CN ROI, which clipped
+        # the M and made OCR read "lissions" (verified live 2026-12-15).
+        # EN breadcrumb/label "Missions" crops as "Mission" in OCR (s dropped,
+        # verified live 2026-12-15); "Mission" is a substring so it matches both.
+        "Mission": {"expected": ["Mission"], "roi": [270, 553, 223, 167]},
+        # "Claim All" stays on screen when every mission is incomplete, so OCR alone
+        # matched the disabled (grey) button and MissionPopup looped forever. The CN
+        # node matched a template of the *enabled* pink button; EN re-adds that check
+        # as ColorMatch on saturation (disabled pill is grey: S<=52, enabled is S~133).
+        "GetReward": {
+            "recognition": "And",
+            "roi": None,
+            "all_of": [
+                {"recognition": "OCR", "expected": ["Claim", "Receive"],
+                 "roi": [949, 556, 310, 153]},
+                {"recognition": "ColorMatch", "method": 40,
+                 "roi": [949, 556, 310, 153],
+                 "lower": [0, 80, 60], "upper": [179, 255, 255], "count": 400},
+            ],
+            "box_index": 0,
+            "template": None,
+        },
         "MonthlyMission": {"expected": ["Monthly Missions", "Monthly"]},
         "DailyMission": {"expected": ["Pass", "Light Pass", "Premium Pass"]},
-        "ConfirmAtDailyMission": {"expected": ["Missions"]},
+        "ConfirmAtDailyMission": {"expected": ["Mission"]},
         "WeeklyMission": {"recognition": "OCR", "expected": ["Daily"], "template": None, "threshold": None},
         "AccumulatedMission": {"recognition": "OCR", "expected": ["Weekly"], "template": None, "threshold": None},
-        "ChallengeMission": {"recognition": "OCR", "expected": ["Total", "Cumulative", "Accumulated"], "template": None, "threshold": None},
-        "EventMission": {"recognition": "OCR", "expected": ["Challenge"], "template": None, "threshold": None},
+        "ChallengeMission": {"recognition": "OCR", "expected": ["Milestones", "Challenges"], "template": None, "threshold": None},
+        # CN clicks x=1017 (inside its Event tab); on the EN strip that is the gap
+        # between Event and Limited Time, so aim at the EN Event tab centre.
+        "EventMission": {"recognition": "OCR", "expected": ["Challenge"], "template": None, "threshold": None,
+                         "target": [944, 140, 12, 12]},
         "LimitedTimeMission": {"recognition": "OCR", "expected": ["Event"], "template": None, "threshold": None},
         "BackToHomepage": {"recognition": "OCR", "expected": ["Limited-Time", "Limited Time", "Limited"], "template": None, "threshold": None},
         "EnterRewardMission": {"expected": ["Reward Missions", "Bonus Missions", "Incentive Missions"]},
