@@ -74,7 +74,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Jewel Prism Battle",
@@ -94,7 +94,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Orb Boss",
@@ -115,7 +115,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Event Prism Battle",
@@ -134,7 +134,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Featured Event Prism Battle",
@@ -172,7 +172,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Caverns of Cultivation Sweep",
@@ -198,7 +198,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Oubliette of Tears Sweep",
@@ -229,7 +229,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Currently only supports sweeping L46-L50.\nSquad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Currently only supports sweeping L46-L50.\nSquad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Gardens of Sacred Rings Sweep",
@@ -258,7 +258,7 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Daily Free Recruitment",
@@ -330,7 +330,7 @@
                 }
             },
             "default_check": false,
-            "description": "Currently selects the highest unlocked difficulty (latest progress: Special Training II).\nSquad names must contain the squad number (01-20); numbers under 10 need a leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Currently selects the highest unlocked difficulty (latest progress: Special Training II).\nSquad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
         },
         {
             "name": "Arts Battles",
@@ -829,13 +829,13 @@
                     "name": "1",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "01"
+                            "expected": "(?<!\\d)(?:Squad )?0?1(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "01"
+                            "expected": "(?<!\\d)(?:Squad )?0?1(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "01"
+                            "expected": "(?<!\\d)(?:Squad )?0?1(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -843,13 +843,13 @@
                     "name": "2",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "02"
+                            "expected": "(?<!\\d)(?:Squad )?0?2(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "02"
+                            "expected": "(?<!\\d)(?:Squad )?0?2(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "02"
+                            "expected": "(?<!\\d)(?:Squad )?0?2(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -857,13 +857,13 @@
                     "name": "3",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "03"
+                            "expected": "(?<!\\d)(?:Squad )?0?3(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "03"
+                            "expected": "(?<!\\d)(?:Squad )?0?3(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "03"
+                            "expected": "(?<!\\d)(?:Squad )?0?3(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -871,13 +871,13 @@
                     "name": "4",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "04"
+                            "expected": "(?<!\\d)(?:Squad )?0?4(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "04"
+                            "expected": "(?<!\\d)(?:Squad )?0?4(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "04"
+                            "expected": "(?<!\\d)(?:Squad )?0?4(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -885,13 +885,13 @@
                     "name": "5",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "05"
+                            "expected": "(?<!\\d)(?:Squad )?0?5(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "05"
+                            "expected": "(?<!\\d)(?:Squad )?0?5(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "05"
+                            "expected": "(?<!\\d)(?:Squad )?0?5(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -899,13 +899,13 @@
                     "name": "6",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "06"
+                            "expected": "(?<!\\d)(?:Squad )?0?6(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "06"
+                            "expected": "(?<!\\d)(?:Squad )?0?6(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "06"
+                            "expected": "(?<!\\d)(?:Squad )?0?6(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -913,13 +913,13 @@
                     "name": "7",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "07"
+                            "expected": "(?<!\\d)(?:Squad )?0?7(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "07"
+                            "expected": "(?<!\\d)(?:Squad )?0?7(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "07"
+                            "expected": "(?<!\\d)(?:Squad )?0?7(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -927,13 +927,13 @@
                     "name": "8",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "08"
+                            "expected": "(?<!\\d)(?:Squad )?0?8(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "08"
+                            "expected": "(?<!\\d)(?:Squad )?0?8(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "08"
+                            "expected": "(?<!\\d)(?:Squad )?0?8(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -941,13 +941,13 @@
                     "name": "9",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "09"
+                            "expected": "(?<!\\d)(?:Squad )?0?9(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "09"
+                            "expected": "(?<!\\d)(?:Squad )?0?9(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "09"
+                            "expected": "(?<!\\d)(?:Squad )?0?9(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -955,13 +955,13 @@
                     "name": "10",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "10"
+                            "expected": "(?<!\\d)(?:Squad )?0?10(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "10"
+                            "expected": "(?<!\\d)(?:Squad )?0?10(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "10"
+                            "expected": "(?<!\\d)(?:Squad )?0?10(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -969,13 +969,13 @@
                     "name": "11",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "11"
+                            "expected": "(?<!\\d)(?:Squad )?0?11(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "11"
+                            "expected": "(?<!\\d)(?:Squad )?0?11(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "11"
+                            "expected": "(?<!\\d)(?:Squad )?0?11(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -983,13 +983,13 @@
                     "name": "12",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "12"
+                            "expected": "(?<!\\d)(?:Squad )?0?12(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "12"
+                            "expected": "(?<!\\d)(?:Squad )?0?12(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "12"
+                            "expected": "(?<!\\d)(?:Squad )?0?12(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -997,13 +997,13 @@
                     "name": "13",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "13"
+                            "expected": "(?<!\\d)(?:Squad )?0?13(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "13"
+                            "expected": "(?<!\\d)(?:Squad )?0?13(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "13"
+                            "expected": "(?<!\\d)(?:Squad )?0?13(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -1011,13 +1011,13 @@
                     "name": "14",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "14"
+                            "expected": "(?<!\\d)(?:Squad )?0?14(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "14"
+                            "expected": "(?<!\\d)(?:Squad )?0?14(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "14"
+                            "expected": "(?<!\\d)(?:Squad )?0?14(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -1025,13 +1025,13 @@
                     "name": "15",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "15"
+                            "expected": "(?<!\\d)(?:Squad )?0?15(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "15"
+                            "expected": "(?<!\\d)(?:Squad )?0?15(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "15"
+                            "expected": "(?<!\\d)(?:Squad )?0?15(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -1039,13 +1039,13 @@
                     "name": "16",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "16"
+                            "expected": "(?<!\\d)(?:Squad )?0?16(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "16"
+                            "expected": "(?<!\\d)(?:Squad )?0?16(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "16"
+                            "expected": "(?<!\\d)(?:Squad )?0?16(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -1053,13 +1053,13 @@
                     "name": "17",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "17"
+                            "expected": "(?<!\\d)(?:Squad )?0?17(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "17"
+                            "expected": "(?<!\\d)(?:Squad )?0?17(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "17"
+                            "expected": "(?<!\\d)(?:Squad )?0?17(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -1067,13 +1067,13 @@
                     "name": "18",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "18"
+                            "expected": "(?<!\\d)(?:Squad )?0?18(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "18"
+                            "expected": "(?<!\\d)(?:Squad )?0?18(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "18"
+                            "expected": "(?<!\\d)(?:Squad )?0?18(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -1081,13 +1081,13 @@
                     "name": "19",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "19"
+                            "expected": "(?<!\\d)(?:Squad )?0?19(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "19"
+                            "expected": "(?<!\\d)(?:Squad )?0?19(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "19"
+                            "expected": "(?<!\\d)(?:Squad )?0?19(?!\\d)(?! \\d)"
                         }
                     }
                 },
@@ -1095,13 +1095,13 @@
                     "name": "20",
                     "pipeline_override": {
                         "HasSelectedUnit": {
-                            "expected": "20"
+                            "expected": "(?<!\\d)(?:Squad )?0?20(?!\\d)(?! \\d)"
                         },
                         "SelectUnit": {
-                            "expected": "20"
+                            "expected": "(?<!\\d)(?:Squad )?0?20(?!\\d)(?! \\d)"
                         },
                         "HasSelectedArtsBattleUnit": {
-                            "expected": "20"
+                            "expected": "(?<!\\d)(?:Squad )?0?20(?!\\d)(?! \\d)"
                         }
                     }
                 }

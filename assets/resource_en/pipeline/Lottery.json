@@ -135,10 +135,10 @@
     "FreeLottery": {
         "recognition": "OCR",
         "roi": [
-            700,
-            405,
-            270,
-            40
+            820,
+            360,
+            260,
+            50
         ],
         "action": "Click",
         "post_wait_freezes": 500,
@@ -147,9 +147,7 @@
             "FreeLottery",
             "[JumpBack]OK"
         ],
-        "expected": [
-            "Free"
-        ],
+        "expected": "(?<!\\d)[1-9]\\d* *free *recruit",
         "target": [
             700,
             405,
@@ -159,14 +157,12 @@
     },
     "FreeLotteryTag": {
         "recognition": "OCR",
-        "expected": [
-            "Free"
-        ],
+        "expected": "(?<!\\d)[1-9]\\d* *free *recruit",
         "roi": [
-            700,
-            405,
-            270,
-            40
+            820,
+            360,
+            260,
+            50
         ],
         "target_offset": [
             0,

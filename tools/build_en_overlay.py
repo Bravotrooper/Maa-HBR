@@ -154,16 +154,20 @@ NODE_PATCHES = {
         # EN bottom-left tab strip reads "Ordinary Recruitment" / "Ticket
         # Recruitment" instead of a single 扭蛋 label.
         "AtLottery1": {"expected": ["Recruitment"], "roi": [20, 665, 400, 40]},
-        # No EN banner offered a free daily pull on 2026-12-15 (v4.0.3: every
-        # Ordinary banner costs 300/3,000 quartz or paid quartz, the Ticket
-        # banner needs 10 tickets). FreeLottery/FreeLotteryTag stay wired in case
-        # one appears: the price line above the pull buttons is the only place
-        # "Free" can read, and the pull button sits just below it.
-        "FreeLottery": {"recognition": "OCR", "roi": [700, 405, 270, 40],
-                        "expected": ["Free"], "target": [700, 405, 380, 70],
+        # The 2nd Anniversary "Daily Free Ten-Roll Recruitment" banner (a
+        # carousel slide, resets daily at 0:00 UTC-7) keeps the "Free once per
+        # day!" label after the pull is used, only greying the button out, so
+        # matching that label clicked a dead button forever. Match the
+        # availability line instead ("N free recruitment(s) available"): only a
+        # nonzero count means the pull works. Spaces are optional because the
+        # rec model drops them ("Ofreerecruitment(s)available" for zero).
+        "FreeLottery": {"recognition": "OCR", "roi": [820, 360, 260, 50],
+                        "expected": "(?<!\\d)[1-9]\\d* *free *recruit",
+                        "target": [700, 405, 380, 70],
                         "template": None, "threshold": None,
                         "next": ["ConfirmLottery", "FreeLottery", "[JumpBack]OK"]},
-        "FreeLotteryTag": {"expected": ["Free"], "roi": [700, 405, 270, 40],
+        "FreeLotteryTag": {"expected": "(?<!\\d)[1-9]\\d* *free *recruit",
+                           "roi": [820, 360, 260, 50],
                            "target": [700, 405, 380, 70]},
         # CN uses this to nudge a 3-step banner's pity counter. EN has no such
         # counter, so the same node reads the pull-button row instead: a banner
@@ -569,10 +573,25 @@ def patch_interface():
             # EN opens a radial menu from the hub card; past story lives under
             # "Relive Memories", not a "Flashback" tab.
             stage["expected"] = "Relive Memories"
+    for case in iface.get("option", {}).get("Squad", {}).get("cases", []):
+        n = case.get("name", "")
+        if not n.isdigit():
+            continue
+        # EN names squads "Squad N" by default; CN names carry the number with a
+        # leading zero ("01"). Accept both, but never read 1 out of 10-19, nor
+        # out of an OCR-split "Squad 1 6".
+        pat = f"(?<!\\d)(?:Squad )?0?{int(n)}(?!\\d)(?! \\d)"
+        for node in ("HasSelectedUnit", "SelectUnit", "HasSelectedArtsBattleUnit"):
+            ov = case.get("pipeline_override", {}).get(node)
+            if isinstance(ov, dict):
+                ov["expected"] = pat
     # translate task descriptions (exact-name assignments + shared substrings)
     TEAM_NOTE_CN = "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
-    TEAM_NOTE_EN = ("Squad names must contain the squad number (01-20); numbers under 10 need a "
-                    "leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.")
+    TEAM_NOTE_OLD_EN = ("Squad names must contain the squad number (01-20); numbers under 10 need a "
+                        "leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.")
+    TEAM_NOTE_EN = ("Squad names only need to contain the squad number: EN's default "
+                    "`Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, "
+                    "12 Jewel Prism Battle.")
     DESC_EXACT = {
         "Start Game": "Start the game (if not already running).\nNote: PC HBR cannot be started by "
                       "this task. To auto-start PC HBR, configure it in Settings > Startup Settings.",
@@ -588,6 +607,7 @@ def patch_interface():
             d = d.replace("目前仅会选择已解锁的最高难度(最新进度为特别训练II)。\n",
                           "Currently selects the highest unlocked difficulty (latest progress: Special Training II).\n")
             d = d.replace(TEAM_NOTE_CN, TEAM_NOTE_EN)
+            d = d.replace(TEAM_NOTE_OLD_EN, TEAM_NOTE_EN)
             t["description"] = DESC_EXACT.get(t.get("name"), d)
     # option dict keys are label-like too (referenced by task option lists by name)
     opt = iface.get("option", {})
@@ -692,7 +712,8 @@ def write_mapping_doc():
               "  does NOT match this screen's back arrow. Base SelectStageType/SelectBoss/",
               "  SelectOrbBoss/SelectLevel (no expected) and HasSelectedUnit/SelectUnit/",
               "  HasSelectedArtsBattleUnit (no expected) false-hit here without their task/",
-              "  option overrides; with Squad=1, HasSelectedUnit expects 01 and misses.",
+              "  option overrides; the Squad option now matches EN's default `Squad N` names as",
+              "  well as CN-style `01` (so HasSelectedUnit no longer misses with Squad=1).",
               "  The screen after Sortie and the list containing the `Arena` entry are unseen.",
               ""]
     out = ROOT / "docs" / "en-adaptation" / "string-mapping.md"

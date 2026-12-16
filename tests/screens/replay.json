@@ -317,5 +317,16 @@
       "TraverseLottery": true,
       "AtHomepage": false
     }
+  },
+  {
+    "image": "tests/screens/recruit_free_used.png",
+    "expect": {
+      "Lottery": true,
+      "AtLottery": true,
+      "FreeLottery": false,
+      "FreeLotteryTag": false,
+      "TraverseLottery": true,
+      "AtHomepage": false
+    }
   }
 ]

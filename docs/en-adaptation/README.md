@@ -37,8 +37,8 @@ See `string-mapping.md` for every CN->EN decision and its evidence;
 - `validate_en_overlay.py`: node-name parity CN vs EN (135/135), all referenced
   templates present, zero CJK `expected` left in EN pipelines or interface
   overrides, interface option references resolve.
-- `pytest tests/ -q`: 11 characterization tests on the generated overlay.
-- `en_replay.py --table tests/screens/replay.json`: 24 saved EN screens, 0 drift.
+- `pytest tests/ -q`: 12 characterization tests on the generated overlay.
+- `en_replay.py --table tests/screens/replay.json`: 30 saved EN screens, 0 drift.
 - OCR spike (ONNX, en_us rec): all test phrases read correctly modulo spaces
   (9/18 exact, 9/18 only missing space glyphs — handled by `replace` pairs).
 - Not run: MaaFramework `check_resource.py` (needs the `deps/` binding download).
@@ -63,15 +63,25 @@ Confirmed end to end and wired back into `tools/build_en_overlay.py`:
 - **Memo/story select**: `Memory Selection` -> chapter cards -> time list.
 - **Recruit**: hub label sits at y630 or y657 depending on hub layout (`Lottery`
   is an Or of two ROIs); landing title is `Recruit`, bottom tabs are
-  `Ordinary/Ticket Recruitment`. No EN banner has a free daily pull in v4.0.3
-  (300/3,000 quartz or 10 tickets), so `TraverseLottery` instead backs out to
-  the hub; "Daily Free Recruitment" now ends cleanly at home.
+  `Ordinary/Ticket Recruitment`. The 2nd Anniversary "Daily Free Ten-Roll
+  Recruitment" banner is a carousel slide (the top-right arrow cycles banners)
+  and resets daily at 0:00 UTC-7. `FreeLottery` keys off its "N free
+  recruitment(s) available" line, not the "Free once per day!" label that stays
+  after the pull is used, so a used-up banner is never clicked; with no free
+  pull `TraverseLottery` backs out to the hub.
+- **Arena**: reached from the hub's Power Training ring (`Arena`), titled
+  `Basic Training`. `ArenaTraining` matches the stage list, `StartFight` the
+  `Sortie` button, `EndFight` the results titles (`Battle Result`; `Rewards` is
+  clipped in its ROI) and `Fight Again` the retry dialog. The `Squad` option
+  accepts EN's default `Squad N` names as well as CN-style `01`.
 - **Story dungeon**: `MainStoryDungeon` (`Day` panel), `Menu`, `UnitButton`
   (`Squads` in the pause dial). The exploration phase has no `Sortie`, so the
   CN `Sally` step is unreachable there; Esc closes the pause dial.
 
-Still unverified live: Arena beyond Basic Training, Reward Missions, the
-`StartFight`/AP/ticket dialog on EN wording, and a full Story Maze farm cycle.
+Still unverified live: Reward Missions, the `StartFight`/AP/ticket dialog on EN
+wording, a full Story Maze farm cycle, and the end-of-battle results/Fight Again
+loop driven by the Arena task itself (both screens are pinned in the replay
+table).
 
 ## Phase 4: live debug loop (needs the EN client on screen)
 

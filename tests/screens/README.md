@@ -29,9 +29,12 @@ Screens added from the 2026-12-15/16 live run:
 
 - `recruit_banner.png` / `recruit_ordinary.png` / `recruit_ticket.png` — the three
   Recruit views an EN player can land on. All three must match `AtLottery`,
-  `AtLottery1` and `TraverseLottery` (which backs out instead of pulling: EN has
-  no free daily banner) and must not match `Lottery`, `FreeLottery`,
-  `ConfirmLottery` or `AtHomepage`.
+  `AtLottery1` and `TraverseLottery` (which backs out instead of pulling) and
+  must not match `Lottery`, `FreeLottery`, `ConfirmLottery` or `AtHomepage`.
+- `recruit_free_banner.png` / `recruit_free_used.png` — the anniversary free
+  ten-roll banner before and after the daily pull is used. `FreeLottery` matches
+  only the first (the availability line reads `1 free …` vs `0 free …`); both
+  still match `TraverseLottery`, neither is the hub.
 - `memory_select.png` — Relive Memories chapter list; blind-OCR story nodes match,
   `SkipStory`/`ExitWindow` do not.
 - `story_dialogue.png` — a story line with no "Tap screen to proceed" hint. Pins
@@ -41,3 +44,7 @@ Screens added from the 2026-12-15/16 live run:
 - `story_dungeon.png` — story maze exploration (`Day` panel + bottom-left `Menu`,
   no `Sortie` yet).
 - `confirm_dialog.png` — EN uses `Confirm` where CN says OK.
+- `hub_ring_closed.png` / `power_training.png` — the hub ring menu closed and the
+  Power Training ring opened; `StrengthenAndCultivate` matches both.
+- `arena_results.png` / `arena_again_dialog.png` — the Arena battle results and
+  the "Attempt the training again?" dialog; `EndFight` and `FightAgain`.

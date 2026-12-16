@@ -30,8 +30,8 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - `Gift.json:ConfirmPurchase` -> ['Purchase']
 - `Lottery.json:AtLottery` -> ['Recruit', 'Recruitment', 'Rec']
 - `Lottery.json:AtLottery1` -> ['Recruitment']
-- `Lottery.json:FreeLottery` -> ['Free']
-- `Lottery.json:FreeLotteryTag` -> ['Free']
+- `Lottery.json:FreeLottery` -> (?<!\d)[1-9]\d* *free *recruit
+- `Lottery.json:FreeLotteryTag` -> (?<!\d)[1-9]\d* *free *recruit
 - `Lottery.json:TraverseLottery` -> Recruit x
 - `Lottery.json:ConfirmLottery` -> ['Recruit x 10', 'Recruit x10', 'Recruit x 1']
 - `Mission.json:Mission` -> ['Mission']
@@ -226,6 +226,7 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
   does NOT match this screen's back arrow. Base SelectStageType/SelectBoss/
   SelectOrbBoss/SelectLevel (no expected) and HasSelectedUnit/SelectUnit/
   HasSelectedArtsBattleUnit (no expected) false-hit here without their task/
-  option overrides; with Squad=1, HasSelectedUnit expects 01 and misses.
+  option overrides; the Squad option now matches EN's default `Squad N` names as
+  well as CN-style `01` (so HasSelectedUnit no longer misses with Squad=1).
   The screen after Sortie and the list containing the `Arena` entry are unseen.
 
