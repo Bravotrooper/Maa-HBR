@@ -120,6 +120,10 @@ NODE_PATCHES = {
         # missed the first outright and clipped the second to "Recrui". Two OCrs
         # cover both, and neither reads a matching word on the Recruit landing
         # screen (its bottom tabs crop as "nt"/"nent").
+        # The game opens the anniversary "Daily Free Ten-Roll Recruitment" banner
+        # by itself on login when a free pull is waiting, so the entry must also
+        # fire on that screen's "Recruit" title (reads "Rec" in this roi; a
+        # click on the title itself is a no-op) and AtLottery then takes over.
         "Lottery": {
             "recognition": "Or",
             "any_of": [
@@ -127,6 +131,13 @@ NODE_PATCHES = {
                  "expected": ["Recruit", "Recrui"]},
                 {"recognition": "OCR", "roi": [150, 644, 80, 40],
                  "expected": ["Recruit", "Recrui"]},
+                {"recognition": "OCR", "roi": [40, 0, 300, 140],
+                 "expected": ["Recruit", "Rec"]},
+                # With the idle cat dialogue up the hub hides the bottom bar;
+                # clicking its "???" name tag dismisses the line (as in
+                # AtHomepage/SkipHomepageDialogue), then the Recruit label shows.
+                {"recognition": "OCR", "roi": [40, 430, 300, 60],
+                 "expected": ["\\?\\?\\?"]},
             ],
             "roi": None,
             "expected": None,
@@ -135,7 +146,11 @@ NODE_PATCHES = {
         # banner view and shifts it to y29 only while the tab strip is drawn, so
         # the CN roi (86,7,112,74) clips it to "Rec" there. The wider roi holds
         # both, and the same roi on the hub only sees the clock ("Rank", "3").
-        "AtLottery": {"expected": ["Recruit", "Recruitment"], "roi": [40, 0, 300, 140]},
+        # The anniversary "Daily Free Ten-Roll Recruitment" banner opens on the
+        # same layout with a free pull; in this roi the title only reads "Rec".
+        # Read "Rec" rather than widening the roi (widening makes the landing
+        # screens read "Recrui" and fail).
+        "AtLottery": {"expected": ["Recruit", "Recruitment", "Rec"], "roi": [40, 0, 300, 140]},
         # EN bottom-left tab strip reads "Ordinary Recruitment" / "Ticket
         # Recruitment" instead of a single 扭蛋 label.
         "AtLottery1": {"expected": ["Recruitment"], "roi": [20, 665, 400, 40]},
@@ -210,10 +225,21 @@ NODE_PATCHES = {
         # CN 强化/养成 is the hub's bottom-right button; EN labels it
         # "Power Training" (828,656) and keeps the same label, pink-highlighted,
         # on the ring menu it opens (verified live 2026-12-16). The roi stops
-        # short of "Battles" next to it.
-        "StrengthenAndCultivate": {"expected": ["Power Training", "Enhance"],
-                                   "roi": [800, 640, 160, 50],
-                                   "replace": [["PowerTraining", "Power Training"]]},
+        # short of "Battles" next to it. With the idle cat dialogue up the hub
+        # hides the whole bottom bar and only its "???" name tag (84,453) reads;
+        # a click on the tag dismisses the line, so the next run sees the label.
+        "StrengthenAndCultivate": {
+            "recognition": "Or",
+            "any_of": [
+                {"recognition": "OCR", "roi": [800, 640, 160, 50],
+                 "expected": ["Power Training", "Enhance"],
+                 "replace": [["PowerTraining", "Power Training"]]},
+                {"recognition": "OCR", "roi": [40, 430, 300, 60],
+                 "expected": ["\\?\\?\\?"]},
+            ],
+            "roi": None,
+            "expected": None,
+        },
         "Event": {"expected": ["Event"]},
         "SelectEvent": {"expected": ["Open", "Now Open", "Available"]},
         "EnterEventPrismBattle": {"expected": ["Event Prism Battle"]},
@@ -249,7 +275,7 @@ NODE_PATCHES = {
         },
         "ApNotEnough": {"expected": ["Insufficient Stamina", "Not Enough Stamina", "Out of Stamina"]},
         "Sally": {"expected": ["Sortie"]},
-        "EndFight": {"expected": ["Rewards"]},
+        "EndFight": {"expected": ["Battle Result", "Rewards"]},
         "GiveUp": {"expected": ["Give Up"]},
         "FightAgain": {"expected": ["Fight Again"]},
         "EndAutoSweep": {"expected": ["Quit Automatic Battle Mode"]},

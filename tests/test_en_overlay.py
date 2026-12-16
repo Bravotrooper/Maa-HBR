@@ -99,11 +99,20 @@ def test_en_story_and_recruit_wiring():
         for name in names:
             assert pipe[name]["next"][-1] == click, f"{fname}:{name}"
     # Recruit: the hub label moves with the hub layout, and EN reads "Recruit".
+    # The idle cat dialogue hides the bottom bar, so both hub entries also
+    # accept (and click away) its "???" name tag.
     lot = en_pipeline("Lottery.json")
     assert lot["Lottery"]["recognition"] == "Or"
-    assert len(lot["Lottery"]["any_of"]) == 2
+    assert len(lot["Lottery"]["any_of"]) == 4  # hub x2 + Recruit title + idle dialogue
+    assert any(n.get("expected") == ["\\?\\?\\?"] for n in lot["Lottery"]["any_of"])
     assert "Recruit" in lot["AtLottery"]["expected"]
     assert "Recruitment" in lot["AtLottery1"]["expected"]
+    s_c = en_pipeline("Battle.json")["StrengthenAndCultivate"]
+    assert s_c["recognition"] == "Or"
+    assert any(n.get("expected") == ["\\?\\?\\?"] for n in s_c["any_of"])
+    # EN Arena results screen title is "Battle Results" (OCR clips it to
+    # "Battle Result" in the [0,0,217,112] roi), not CN's 奖励/Rewards.
+    assert "Battle Result" in en_pipeline("Battle.json")["EndFight"]["expected"]
 
 
 def test_space_normalization_replace_pairs():

@@ -40,28 +40,45 @@
         ]
     },
     "StrengthenAndCultivate": {
-        "recognition": "OCR",
+        "recognition": "Or",
         "action": "Click",
-        "expected": [
-            "Power Training",
-            "Enhance"
-        ],
         "post_wait_freezes": 500,
         "next": [
             "SelectStageType",
             "StrengthenAndCultivate"
         ],
-        "roi": [
-            800,
-            640,
-            160,
-            50
-        ],
-        "replace": [
-            [
-                "PowerTraining",
-                "Power Training"
-            ]
+        "any_of": [
+            {
+                "recognition": "OCR",
+                "roi": [
+                    800,
+                    640,
+                    160,
+                    50
+                ],
+                "expected": [
+                    "Power Training",
+                    "Enhance"
+                ],
+                "replace": [
+                    [
+                        "PowerTraining",
+                        "Power Training"
+                    ]
+                ]
+            },
+            {
+                "recognition": "OCR",
+                "roi": [
+                    40,
+                    430,
+                    300,
+                    60
+                ],
+                "expected": [
+                    "\\?\\?\\?"
+                ]
+            }
         ]
     },
     "Event": {
@@ -802,7 +819,14 @@
             112
         ],
         "expected": [
+            "Battle Result",
             "Rewards"
+        ],
+        "replace": [
+            [
+                "BattleResult",
+                "Battle Result"
+            ]
         ]
     },
     "GiveUp": {

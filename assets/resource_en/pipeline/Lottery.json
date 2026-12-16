@@ -35,6 +35,31 @@
                     "Recruit",
                     "Recrui"
                 ]
+            },
+            {
+                "recognition": "OCR",
+                "roi": [
+                    40,
+                    0,
+                    300,
+                    140
+                ],
+                "expected": [
+                    "Recruit",
+                    "Rec"
+                ]
+            },
+            {
+                "recognition": "OCR",
+                "roi": [
+                    40,
+                    430,
+                    300,
+                    60
+                ],
+                "expected": [
+                    "\\?\\?\\?"
+                ]
             }
         ]
     },
@@ -48,7 +73,8 @@
         ],
         "expected": [
             "Recruit",
-            "Recruitment"
+            "Recruitment",
+            "Rec"
         ],
         "post_wait_freezes": 500,
         "next": [

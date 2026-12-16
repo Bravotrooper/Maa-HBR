@@ -186,9 +186,31 @@
     }
   },
   {
+    "image": "tests/screens/arena_results.png",
+    "expect": {
+      "EndFight": true,
+      "FightAgain": false,
+      "Auto": false,
+      "AtHomepage": false,
+      "MainStory": false,
+      "Sally": false
+    }
+  },
+  {
+    "image": "tests/screens/arena_again_dialog.png",
+    "expect": {
+      "FightAgain": true,
+      "EndFight": false,
+      "Auto": false,
+      "AtHomepage": false,
+      "MainStory": false,
+      "Sally": false
+    }
+  },
+  {
     "image": "tests/screens/recruit_banner.png",
     "expect": {
-      "Lottery": false,
+      "Lottery": true,
       "AtLottery": true,
       "AtLottery1": true,
       "FreeLottery": false,
@@ -200,7 +222,7 @@
   {
     "image": "tests/screens/recruit_ordinary.png",
     "expect": {
-      "Lottery": false,
+      "Lottery": true,
       "AtLottery": true,
       "AtLottery1": true,
       "FreeLottery": false,
@@ -212,7 +234,7 @@
   {
     "image": "tests/screens/recruit_ticket.png",
     "expect": {
-      "Lottery": false,
+      "Lottery": true,
       "AtLottery": true,
       "AtLottery1": true,
       "FreeLottery": false,
@@ -248,7 +270,9 @@
     "expect": {
       "AtHomepage": true,
       "SkipHomepageDialogue": true,
-      "EndHomepage": false
+      "EndHomepage": false,
+      "Lottery": true,
+      "StrengthenAndCultivate": true
     }
   },
   {
@@ -281,6 +305,16 @@
     "expect": {
       "StrengthenAndCultivate": true,
       "MainStory": false,
+      "AtHomepage": false
+    }
+  },
+  {
+    "image": "tests/screens/recruit_free_banner.png",
+    "expect": {
+      "Lottery": true,
+      "AtLottery": true,
+      "FreeLottery": true,
+      "TraverseLottery": true,
       "AtHomepage": false
     }
   }
