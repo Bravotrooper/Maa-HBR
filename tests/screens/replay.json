@@ -268,5 +268,20 @@
       "Cancel": true,
       "AtHomepage": false
     }
+  },
+  {
+    "image": "tests/screens/hub_ring_closed.png",
+    "expect": {
+      "StrengthenAndCultivate": true,
+      "MainStory": true
+    }
+  },
+  {
+    "image": "tests/screens/power_training.png",
+    "expect": {
+      "StrengthenAndCultivate": true,
+      "MainStory": false,
+      "AtHomepage": false
+    }
   }
 ]

@@ -47,7 +47,7 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - `Mission.json:EnterRewardMission` -> ['Reward Missions', 'Bonus Missions', 'Incentive Missions']
 - `Mission.json:GetReward1` -> ['Claim', 'Receive']
 - `Battle.json:MainStory` -> ['Story', 'Main Story', 'Scenario', 'Scenari']
-- `Battle.json:StrengthenAndCultivate` -> ['Enhance']
+- `Battle.json:StrengthenAndCultivate` -> ['Power Training', 'Enhance']
 - `Battle.json:Event` -> ['Event']
 - `Battle.json:SelectEvent` -> ['Open', 'Now Open', 'Available']
 - `Battle.json:EnterEventPrismBattle` -> ['Event Prism Battle']

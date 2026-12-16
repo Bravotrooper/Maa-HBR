@@ -43,12 +43,25 @@
         "recognition": "OCR",
         "action": "Click",
         "expected": [
+            "Power Training",
             "Enhance"
         ],
         "post_wait_freezes": 500,
         "next": [
             "SelectStageType",
             "StrengthenAndCultivate"
+        ],
+        "roi": [
+            800,
+            640,
+            160,
+            50
+        ],
+        "replace": [
+            [
+                "PowerTraining",
+                "Power Training"
+            ]
         ]
     },
     "Event": {

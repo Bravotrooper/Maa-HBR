@@ -207,7 +207,13 @@ NODE_PATCHES = {
         # live 2026-12-15), so "Scenari" is in the list too.
         "MainStory": {"expected": ["Story", "Main Story", "Scenario", "Scenari"],
                       "roi": [481, 530, 240, 115]},
-        "StrengthenAndCultivate": {"expected": ["Enhance"]},
+        # CN 强化/养成 is the hub's bottom-right button; EN labels it
+        # "Power Training" (828,656) and keeps the same label, pink-highlighted,
+        # on the ring menu it opens (verified live 2026-12-16). The roi stops
+        # short of "Battles" next to it.
+        "StrengthenAndCultivate": {"expected": ["Power Training", "Enhance"],
+                                   "roi": [800, 640, 160, 50],
+                                   "replace": [["PowerTraining", "Power Training"]]},
         "Event": {"expected": ["Event"]},
         "SelectEvent": {"expected": ["Open", "Now Open", "Available"]},
         "EnterEventPrismBattle": {"expected": ["Event Prism Battle"]},
