@@ -49,7 +49,9 @@ def test_key_node_translations():
     assert "End Game" in en_pipeline("General.json")["EndGame"]["expected"]
     assert "Sortie" in en_pipeline("Battle.json")["Sally"]["expected"]
     assert "Recruit x10" in en_pipeline("Lottery.json")["ConfirmLottery"]["expected"]
-    assert "Missions" in en_pipeline("Mission.json")["Mission"]["expected"]
+    # EN crops the plural: OCR reads "Mission" for the "Missions" label, and the
+    # shorter string still matches the longer one, so this is the LIVE value.
+    assert "Mission" in en_pipeline("Mission.json")["Mission"]["expected"]
     assert "Gift Box" in en_pipeline("Gift.json")["GiftBox"]["expected"]
     assert "Hyperbolic Time Arena" in en_pipeline("Battle.json")["ArenaTraining"]["expected"]
 
