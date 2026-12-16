@@ -24,3 +24,20 @@ the EN Main Scenario radial menu and `settings.png` the Settings overlay.
 `basic_training.png` pins the EN Arena training stage list; its entry also names
 `task` + `options` so the replay merges the task/option `pipeline_override` exactly
 as the runtime does (`Arena Training Farming` + `Squad: 1`).
+
+Screens added from the 2026-12-15/16 live run:
+
+- `recruit_banner.png` / `recruit_ordinary.png` / `recruit_ticket.png` — the three
+  Recruit views an EN player can land on. All three must match `AtLottery`,
+  `AtLottery1` and `TraverseLottery` (which backs out instead of pulling: EN has
+  no free daily banner) and must not match `Lottery`, `FreeLottery`,
+  `ConfirmLottery` or `AtHomepage`.
+- `memory_select.png` — Relive Memories chapter list; blind-OCR story nodes match,
+  `SkipStory`/`ExitWindow` do not.
+- `story_dialogue.png` — a story line with no "Tap screen to proceed" hint. Pins
+  the fact that only the blind `Click` fallback advances it.
+- `hub_dialogue.png` — hub with the idle dialogue up: `AtHomepage` true through
+  the `???` name tag, `EndHomepage` false.
+- `story_dungeon.png` — story maze exploration (`Day` panel + bottom-left `Menu`,
+  no `Sortie` yet).
+- `confirm_dialog.png` — EN uses `Confirm` where CN says OK.

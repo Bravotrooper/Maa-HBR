@@ -177,7 +177,8 @@
             "SelectTime",
             "MainStoryDungeon",
             "[JumpBack]OK",
-            "[JumpBack]SkipStory"
+            "[JumpBack]SkipStory",
+            "[JumpBack]Click"
         ]
     },
     "PreviousTime": {
@@ -212,7 +213,8 @@
         ],
         "expected": "Day",
         "next": [
-            "Menu"
+            "Menu",
+            "[JumpBack]Click"
         ]
     },
     "NextTimePeriod": {
@@ -233,7 +235,8 @@
             "RunRight",
             "NextTimePeriod",
             "[JumpBack]OK",
-            "[JumpBack]SkipStory"
+            "[JumpBack]SkipStory",
+            "[JumpBack]Click"
         ],
         "replace": [
             [
@@ -262,7 +265,8 @@
             "[JumpBack]Auto",
             "[JumpBack]EndFight",
             "[JumpBack]SkipStory",
-            "[JumpBack]SkipCutscene"
+            "[JumpBack]SkipCutscene",
+            "[JumpBack]Click"
         ]
     },
     "RunLeft": {
@@ -286,7 +290,8 @@
             "[JumpBack]Auto",
             "[JumpBack]EndFight",
             "[JumpBack]SkipStory",
-            "[JumpBack]SkipCutscene"
+            "[JumpBack]SkipCutscene",
+            "[JumpBack]Click"
         ]
     }
 }

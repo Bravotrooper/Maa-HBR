@@ -77,6 +77,35 @@ def test_en_screen_wiring():
     assert arena["pipeline_override"]["StartFight"]["expected"] == "Sortie"
 
 
+def test_en_story_and_recruit_wiring():
+    gen = en_pipeline("General.json")
+    # EN confirmation dialogs say "Confirm"; every [JumpBack]OK expects that too.
+    assert "Confirm" in gen["OK"]["expected"]
+    # The hub hides its bottom bar behind the idle dialogue; AtHomepage accepts
+    # the cat's "???" name tag and SkipHomepageDialogue dismisses it.
+    home = gen["AtHomepage"]
+    assert home["recognition"] == "Or"
+    assert any(n.get("expected") == ["\\?\\?\\?"] for n in home["any_of"])
+    assert gen["SkipHomepageDialogue"]["expected"] == ["\\?\\?\\?"]
+    # EN drops the "Tap screen to proceed" hint, so the story chains end with a
+    # blind click instead of relying on the OCR fallback alone.
+    click = "[JumpBack]Click"
+    for fname, names in {
+        "Dungeon.json": ["SelectTime", "MainStoryDungeon", "NextTimePeriod",
+                         "RunRight", "RunLeft"],
+        "Battle.json": ["StartBattle", "Sally"],
+    }.items():
+        pipe = en_pipeline(fname)
+        for name in names:
+            assert pipe[name]["next"][-1] == click, f"{fname}:{name}"
+    # Recruit: the hub label moves with the hub layout, and EN reads "Recruit".
+    lot = en_pipeline("Lottery.json")
+    assert lot["Lottery"]["recognition"] == "Or"
+    assert len(lot["Lottery"]["any_of"]) == 2
+    assert "Recruit" in lot["AtLottery"]["expected"]
+    assert "Recruitment" in lot["AtLottery1"]["expected"]
+
+
 def test_space_normalization_replace_pairs():
     gift_box = en_pipeline("Gift.json")["GiftBox"]
     assert ["GiftBox", "Gift Box"] in gift_box.get("replace", [])

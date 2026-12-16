@@ -184,5 +184,89 @@
       "Mission": false,
       "ExitWindow": false
     }
+  },
+  {
+    "image": "tests/screens/recruit_banner.png",
+    "expect": {
+      "Lottery": false,
+      "AtLottery": true,
+      "AtLottery1": true,
+      "FreeLottery": false,
+      "TraverseLottery": true,
+      "ConfirmLottery": false,
+      "AtHomepage": false
+    }
+  },
+  {
+    "image": "tests/screens/recruit_ordinary.png",
+    "expect": {
+      "Lottery": false,
+      "AtLottery": true,
+      "AtLottery1": true,
+      "FreeLottery": false,
+      "TraverseLottery": true,
+      "ConfirmLottery": false,
+      "AtHomepage": false
+    }
+  },
+  {
+    "image": "tests/screens/recruit_ticket.png",
+    "expect": {
+      "Lottery": false,
+      "AtLottery": true,
+      "AtLottery1": true,
+      "FreeLottery": false,
+      "TraverseLottery": true,
+      "ConfirmLottery": false,
+      "AtHomepage": false
+    }
+  },
+  {
+    "image": "tests/screens/memory_select.png",
+    "expect": {
+      "SelectStory": true,
+      "PreviousStory": true,
+      "NextStory": true,
+      "GoBack": true,
+      "SkipStory": false,
+      "AtHomepage": false,
+      "ExitWindow": false
+    }
+  },
+  {
+    "image": "tests/screens/story_dialogue.png",
+    "expect": {
+      "ClickScreen": false,
+      "SkipStory": false,
+      "OK": false,
+      "AtHomepage": false,
+      "SkipHomepageDialogue": false
+    }
+  },
+  {
+    "image": "tests/screens/hub_dialogue.png",
+    "expect": {
+      "AtHomepage": true,
+      "SkipHomepageDialogue": true,
+      "EndHomepage": false
+    }
+  },
+  {
+    "image": "tests/screens/story_dungeon.png",
+    "expect": {
+      "MainStoryDungeon": true,
+      "Menu": true,
+      "Sally": false,
+      "NextTimePeriod": false,
+      "AtHomepage": true
+    }
+  },
+  {
+    "image": "tests/screens/confirm_dialog.png",
+    "expect": {
+      "OK": true,
+      "Cancel": true,
+      "AtHomepage": false
+    }
   }
 ]

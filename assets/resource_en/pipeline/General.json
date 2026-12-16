@@ -95,12 +95,14 @@
         ]
     },
     "AtHomepage": {
-        "recognition": "OCR",
-        "roi": [
-            40,
-            600,
-            140,
-            100
+        "recognition": "Or",
+        "template": [
+            "AtHomePage1__70_263_49_44__20_213_149_144.png",
+            "AtHomePage2__0_233_523_292__0_183_573_392.png"
+        ],
+        "threshold": [
+            0.7,
+            0.8
         ],
         "next": [
             "SkipHomepageDialogue",
@@ -108,8 +110,31 @@
             "[JumpBack]ExitWindow",
             "[JumpBack]GoBack"
         ],
-        "expected": [
-            "Menu"
+        "any_of": [
+            {
+                "recognition": "OCR",
+                "roi": [
+                    40,
+                    600,
+                    140,
+                    100
+                ],
+                "expected": [
+                    "Menu"
+                ]
+            },
+            {
+                "recognition": "OCR",
+                "roi": [
+                    40,
+                    430,
+                    300,
+                    60
+                ],
+                "expected": [
+                    "\\?\\?\\?"
+                ]
+            }
         ]
     },
     "GoBack": {
@@ -141,19 +166,21 @@
         "post_wait_freezes": 2000
     },
     "SkipHomepageDialogue": {
-        "recognition": "TemplateMatch",
+        "recognition": "OCR",
         "roi": [
-            0,
-            183,
-            573,
-            392
+            40,
+            430,
+            300,
+            60
         ],
-        "template": "AtHomePage2__0_233_523_292__0_183_573_392.png",
         "action": "Click",
         "post_wait_freezes": 500,
         "next": [
             "SkipHomepageDialogue",
             "EndHomepage"
+        ],
+        "expected": [
+            "\\?\\?\\?"
         ]
     },
     "GoBackHomepage": {
@@ -389,7 +416,10 @@
     "OK": {
         "recognition": "OCR",
         "action": "Click",
-        "expected": "OK",
+        "expected": [
+            "OK",
+            "Confirm"
+        ],
         "pre_wait_freezes": 500,
         "post_wait_freezes": 500
     },

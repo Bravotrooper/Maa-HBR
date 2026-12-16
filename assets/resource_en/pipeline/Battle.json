@@ -8,7 +8,8 @@
             "[JumpBack]Auto",
             "[JumpBack]EndFight",
             "[JumpBack]ClickScreen",
-            "[JumpBack]SkipStory"
+            "[JumpBack]SkipStory",
+            "[JumpBack]Click"
         ]
     },
     "MainStory": {
@@ -17,7 +18,8 @@
         "expected": [
             "Story",
             "Main Story",
-            "Scenario"
+            "Scenario",
+            "Scenari"
         ],
         "roi": [
             481,
@@ -727,7 +729,8 @@
             "[JumpBack]ExitWindow",
             "[JumpBack]GoBack",
             "[JumpBack]HomepageButton",
-            "[JumpBack]SkipTimeLimitShop"
+            "[JumpBack]SkipTimeLimitShop",
+            "[JumpBack]Click"
         ],
         "timeout": 1200000
     },

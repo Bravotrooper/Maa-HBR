@@ -1,17 +1,6 @@
 {
     "Lottery": {
-        "recognition": "OCR",
-        "roi": [
-            161,
-            644,
-            53,
-            39
-        ],
-        "expected": [
-            "Recruitment",
-            "Lottery",
-            "Recruit"
-        ],
+        "recognition": "Or",
         "action": "Click",
         "post_wait_freezes": 500,
         "next": [
@@ -19,17 +8,48 @@
             "AtLottery1",
             "Lottery",
             "[JumpBack]OK"
+        ],
+        "any_of": [
+            {
+                "recognition": "OCR",
+                "roi": [
+                    130,
+                    620,
+                    120,
+                    42
+                ],
+                "expected": [
+                    "Recruit",
+                    "Recrui"
+                ]
+            },
+            {
+                "recognition": "OCR",
+                "roi": [
+                    150,
+                    644,
+                    80,
+                    40
+                ],
+                "expected": [
+                    "Recruit",
+                    "Recrui"
+                ]
+            }
         ]
     },
     "AtLottery": {
         "recognition": "OCR",
         "roi": [
-            86,
-            7,
-            112,
-            74
+            40,
+            0,
+            300,
+            140
         ],
-        "expected": "Lottery",
+        "expected": [
+            "Recruit",
+            "Recruitment"
+        ],
         "post_wait_freezes": 500,
         "next": [
             "FreeLottery",
@@ -41,15 +61,13 @@
     "AtLottery1": {
         "recognition": "OCR",
         "roi": [
-            68,
-            673,
-            80,
-            24
+            20,
+            665,
+            400,
+            40
         ],
         "expected": [
-            "Recruitment",
-            "Lottery",
-            "Recruit"
+            "Recruitment"
         ],
         "post_wait_freezes": 500,
         "next": [
@@ -62,41 +80,39 @@
     "TraverseLottery": {
         "recognition": "OCR",
         "roi": [
-            760,
-            539,
-            504,
-            122
+            720,
+            435,
+            430,
+            45
         ],
-        "expected": [
-            "Remaining",
-            "Recruitment",
-            "Step",
-            "Recruit"
-        ],
+        "expected": "Recruit x",
         "target": [
-            809,
-            582,
-            129,
-            37
+            10,
+            10,
+            70,
+            70
         ],
         "action": "Click",
         "rate_limit": 2000,
         "post_delay": 500,
         "next": [
-            "FreeLottery",
-            "FreeLotteryTag",
-            "TraverseLottery",
-            "GoBackHomepage",
-            "[JumpBack]OK"
+            "AtHomepage",
+            "[JumpBack]GoBack"
+        ],
+        "replace": [
+            [
+                "Recruitx",
+                "Recruit x"
+            ]
         ]
     },
     "FreeLottery": {
         "recognition": "OCR",
         "roi": [
-            587,
-            316,
-            693,
-            229
+            700,
+            405,
+            270,
+            40
         ],
         "action": "Click",
         "post_wait_freezes": 500,
@@ -106,22 +122,25 @@
             "[JumpBack]OK"
         ],
         "expected": [
-            "Free",
-            "Recruit",
-            "Draw"
+            "Free"
+        ],
+        "target": [
+            700,
+            405,
+            380,
+            70
         ]
     },
     "FreeLotteryTag": {
         "recognition": "OCR",
         "expected": [
-            "Free",
-            "1 Free"
+            "Free"
         ],
         "roi": [
-            627,
-            305,
-            653,
-            234
+            700,
+            405,
+            270,
+            40
         ],
         "target_offset": [
             0,
@@ -137,23 +156,25 @@
             "FreeLotteryTag",
             "[JumpBack]OK"
         ],
-        "replace": [
-            [
-                "1Free",
-                "1 Free"
-            ]
+        "target": [
+            700,
+            405,
+            380,
+            70
         ]
     },
     "ConfirmLottery": {
         "recognition": "OCR",
         "roi": [
-            709,
-            516,
-            190,
-            64
+            600,
+            480,
+            560,
+            180
         ],
         "expected": [
-            "Recruit x10"
+            "Recruit x 10",
+            "Recruit x10",
+            "Recruit x 1"
         ],
         "action": "Click",
         "rate_limit": 2000,
@@ -170,7 +191,15 @@
         "replace": [
             [
                 "Recruitx10",
+                "Recruit x 10"
+            ],
+            [
+                "Recruitx10",
                 "Recruit x10"
+            ],
+            [
+                "Recruitx1",
+                "Recruit x 1"
             ]
         ]
     }

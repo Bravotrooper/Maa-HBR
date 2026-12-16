@@ -40,17 +40,44 @@ NODE_PATCHES = {
         # early Chapter 1 Day 4 hub (no HOME button, Extras bottom-right) and
         # the later hub (HOME bottom-right). Both carry the bottom-left Menu
         # button, and the Menu dial itself does not read "Menu", so key on that.
-        "AtHomepage": {"recognition": "OCR", "roi": [40, 600, 140, 100], "expected": ["Menu"], "template": None, "threshold": None},
+        # With its idle dialogue up the hub hides the whole bottom bar and only
+        # the cat's "???" name tag at 84,453 is readable, so accept that too;
+        # AtHomepage -> SkipHomepageDialogue then dismisses the line. (The story
+        # dungeon also has a bottom-left Menu, which cannot be told apart from
+        # the early hub by any marker that survives both layouts; there Maa
+        # reporting "home" is harmless because the dungeon only ever hands back
+        # to the hub.)
+        "AtHomepage": {
+            "recognition": "Or",
+            "roi": None,
+            "expected": None,
+            "any_of": [
+                {"recognition": "OCR", "roi": [40, 600, 140, 100], "expected": ["Menu"]},
+                {"recognition": "OCR", "roi": [40, 430, 300, 60], "expected": ["\\?\\?\\?"]},
+            ],
+        },
         # EndHomepage was the terminal state (homepage with the idle dialogue
         # dismissed) via a CN template crop; it never matches the EN layout, so
         # AtHomepage retried until recognition_timeout. Same EN marker instead.
         "EndHomepage": {"recognition": "OCR", "roi": [40, 600, 140, 100], "expected": ["Menu"], "template": None, "threshold": None},
+        # CN clicks a template crop of the homepage dialogue box. EN keeps that
+        # overlay transparent to OCR except the name tag, which reads "???" for
+        # the idle cat (verified live 2026-12-15 on h3.png); a click anywhere
+        # advances the line.
+        "SkipHomepageDialogue": {"recognition": "OCR", "roi": [40, 430, 300, 60],
+                                 "expected": ["\\?\\?\\?"], "template": None,
+                                 "threshold": None},
         "HomepageButton": {"expected": ["HOME"]},
         "ClickScreen": {"expected": ["Tap screen to proceed", "Tap to Start"]},
         "Menu": {"expected": ["Menu"]},
         "UnitButton": {"expected": ["Squads"]},
         "ExitMenu": {"expected": ["Squads", "Character", "Memorias", "Inventory"]},
         "Cancel": {"expected": ["Cancel"]},
+        # EN confirmation dialogs say "Confirm" where CN says OK (verified live
+        # 2026-12-15 on "Resume play from Chapter 1, Day 6?" and "Return to the
+        # Home screen?"). Every [JumpBack]OK in the CN chains means "accept the
+        # dialog in front of me", so both words belong here.
+        "OK": {"expected": ["OK", "Confirm"]},
         "SkipTimeLimitShop": {"expected": ["Limited-Time Shop", "Limited Shop", "Shop"]},
         "SkipBaseball": {"expected": ["Bunt", "Hit and Run"]},
         "GetCommonReward": {"expected": ["Claim"]},
@@ -88,12 +115,50 @@ NODE_PATCHES = {
         "ConfirmPurchase": {"expected": ["Purchase"]},
     },
     "Lottery.json": {
-        "Lottery": {"expected": ["Recruitment", "Lottery", "Recruit"]},
-        "AtLottery1": {"expected": ["Recruitment", "Lottery", "Recruit"]},
-        "TraverseLottery": {"expected": ["Remaining", "Recruitment", "Step", "Recruit"]},
-        "FreeLottery": {"recognition": "OCR", "expected": ["Free", "Recruit", "Draw"], "template": None, "threshold": None},
-        "FreeLotteryTag": {"expected": ["Free", "1 Free"]},
-        "ConfirmLottery": {"expected": ["Recruit x10"]},
+        # The hub bottom-bar Recruit label sits at y630 on one hub layout and
+        # y657 on the other; the CN roi starts at y644 and is 53 px wide, so it
+        # missed the first outright and clipped the second to "Recrui". Two OCrs
+        # cover both, and neither reads a matching word on the Recruit landing
+        # screen (its bottom tabs crop as "nt"/"nent").
+        "Lottery": {
+            "recognition": "Or",
+            "any_of": [
+                {"recognition": "OCR", "roi": [130, 620, 120, 42],
+                 "expected": ["Recruit", "Recrui"]},
+                {"recognition": "OCR", "roi": [150, 644, 80, 40],
+                 "expected": ["Recruit", "Recrui"]},
+            ],
+            "roi": None,
+            "expected": None,
+        },
+        # The Recruit landing screen keeps its "Recruit" title at y16 on the
+        # banner view and shifts it to y29 only while the tab strip is drawn, so
+        # the CN roi (86,7,112,74) clips it to "Rec" there. The wider roi holds
+        # both, and the same roi on the hub only sees the clock ("Rank", "3").
+        "AtLottery": {"expected": ["Recruit", "Recruitment"], "roi": [40, 0, 300, 140]},
+        # EN bottom-left tab strip reads "Ordinary Recruitment" / "Ticket
+        # Recruitment" instead of a single 扭蛋 label.
+        "AtLottery1": {"expected": ["Recruitment"], "roi": [20, 665, 400, 40]},
+        # No EN banner offered a free daily pull on 2026-12-15 (v4.0.3: every
+        # Ordinary banner costs 300/3,000 quartz or paid quartz, the Ticket
+        # banner needs 10 tickets). FreeLottery/FreeLotteryTag stay wired in case
+        # one appears: the price line above the pull buttons is the only place
+        # "Free" can read, and the pull button sits just below it.
+        "FreeLottery": {"recognition": "OCR", "roi": [700, 405, 270, 40],
+                        "expected": ["Free"], "target": [700, 405, 380, 70],
+                        "template": None, "threshold": None,
+                        "next": ["ConfirmLottery", "FreeLottery", "[JumpBack]OK"]},
+        "FreeLotteryTag": {"expected": ["Free"], "roi": [700, 405, 270, 40],
+                           "target": [700, 405, 380, 70]},
+        # CN uses this to nudge a 3-step banner's pity counter. EN has no such
+        # counter, so the same node reads the pull-button row instead: a banner
+        # with pull buttons and no free pull means nothing to claim here, so
+        # press back out to the hub rather than time the task out on Recruit.
+        "TraverseLottery": {"recognition": "OCR", "roi": [720, 435, 430, 45],
+                            "expected": "Recruit x", "action": "Click",
+                            "target": [10, 10, 70, 70],
+                            "next": ["AtHomepage", "[JumpBack]GoBack"]},
+        "ConfirmLottery": {"expected": ["Recruit x 10", "Recruit x10", "Recruit x 1"], "roi": [600, 480, 560, 180]},
     },
     "Mission.json": {
         # EN puts the "Missions" label a few px left of the CN ROI, which clipped
@@ -138,7 +203,10 @@ NODE_PATCHES = {
         # bottom-centre (OCR splits it into "Main" + "Scenario" at 536,563 and
         # 577,559) instead of CN's "Main Story" label. Clicking the card opens
         # the radial menu, whose header also reads "Main Scenario" (528,555).
-        "MainStory": {"expected": ["Story", "Main Story", "Scenario"], "roi": [481, 530, 240, 115]},
+        # The dimmed card behind the radial crops as "MainScenarie" (verified
+        # live 2026-12-15), so "Scenari" is in the list too.
+        "MainStory": {"expected": ["Story", "Main Story", "Scenario", "Scenari"],
+                      "roi": [481, 530, 240, 115]},
         "StrengthenAndCultivate": {"expected": ["Enhance"]},
         "Event": {"expected": ["Event"]},
         "SelectEvent": {"expected": ["Open", "Now Open", "Available"]},
@@ -335,6 +403,17 @@ for _cn, _en in IFACE_EXPECTED.items():
     if isinstance(_en, str) and _cn not in LABEL_MAP and not _cn.startswith("\\"):
         LABEL_MAP[_cn] = _en
 
+# Chains that can open a story scene. Once a scene has been watched the EN
+# client drops the "Tap screen to proceed" hint, so the text-keyed ClickScreen
+# fallback misses and the chain sits on the dialogue box until it times out.
+# Click is CN's blind click at (475,320); appended to these nodes' `next` as the
+# last fallback (verified live 2026-12-15: a click on the dialogue advances it).
+STORY_CLICK_CHAINS = {
+    "Dungeon.json": ["SelectTime", "MainStoryDungeon", "NextTimePeriod",
+                     "RunRight", "RunLeft"],
+    "Battle.json": ["StartBattle", "Sally"],
+}
+
 def build_pipelines():
     EN_PIPE.mkdir(parents=True, exist_ok=True)
     changed = 0
@@ -379,6 +458,16 @@ def build_pipelines():
                     node["replace"] = existing + pairs
                 elif not existing:
                     node["replace"] = pairs
+        for node_name in STORY_CLICK_CHAINS.get(pf.name, []):
+            if node_name not in data:
+                raise SystemExit(f"story click target missing: {pf.name}:{node_name}")
+            nxt = data[node_name].get("next")
+            if isinstance(nxt, str):
+                nxt = [nxt]
+            nxt = (nxt or []) + ["[JumpBack]Click"]
+            if nxt != data[node_name].get("next"):
+                data[node_name]["next"] = nxt
+                changed += 1
         (EN_PIPE / pf.name).write_text(json.dumps(data, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
     print(f"pipelines: {changed} node patches applied (+space-normalization replace pairs)")
 

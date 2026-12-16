@@ -13,7 +13,7 @@ tasks will not match with the translated interface overrides).
   `English (Global)` = `[{PROJECT_DIR}/resource, {PROJECT_DIR}/resource_en`]`
   (EN pipeline/image/model files layered over the CN base).
 - `assets/resource_en/pipeline/*.json` — copies of the 7 CN pipeline files with:
-  EN OCR `expected` strings (75 node patches), text-bearing templates converted
+  EN OCR `expected` strings (87 node patches), text-bearing templates converted
   to OCR (mission tabs, gift/lottery buttons, login button), and space-
   normalization `replace` pairs (the en PP-OCR rec model has no space glyph,
   so `Gift Box` OCRs as `GiftBox`; same trick the CN pipeline uses for `AUTO OFF`).
@@ -37,16 +37,48 @@ See `string-mapping.md` for every CN->EN decision and its evidence;
 - `validate_en_overlay.py`: node-name parity CN vs EN (135/135), all referenced
   templates present, zero CJK `expected` left in EN pipelines or interface
   overrides, interface option references resolve.
+- `pytest tests/ -q`: 11 characterization tests on the generated overlay.
+- `en_replay.py --table tests/screens/replay.json`: 24 saved EN screens, 0 drift.
 - OCR spike (ONNX, en_us rec): all test phrases read correctly modulo spaces
   (9/18 exact, 9/18 only missing space glyphs — handled by `replace` pairs).
-- Not run: MaaFramework resource check (`check_resource.py` needs the MaaFramework
-  Python binding from a `deps/` download, not PyPI) and any live-game task run.
+- Not run: MaaFramework `check_resource.py` (needs the `deps/` binding download).
+
+## Live verification (EN client v4.0.3, 2026-12-15/16)
+
+Run against the real Yostar client at 1280x720 windowed (Maa captures that size).
+Confirmed end to end and wired back into `tools/build_en_overlay.py`:
+
+- **Hub / login / back to home**: `AtHomepage` also accepts the hub's idle
+  dialogue (bottom bar hidden, only the cat's `???` name tag readable) and
+  `SkipHomepageDialogue` dismisses it, so "Back to Home" leaves the hub clean.
+- **Main Scenario radial**: `MainStory` reads the dimmed card as `MainScenarie`,
+  `SelectStageType` overrides (`Relive Memories`, `Arena`) click on target.
+- **Dialogue advance**: EN drops the "Tap screen to proceed" hint after the
+  first viewing, so `ClickScreen` misses; `[JumpBack]Click` (blind click at
+  475,320) is appended to the story chains (`SelectTime`, `MainStoryDungeon`,
+  `NextTimePeriod`, `RunRight/Left`, `StartBattle`, `Sally`). Verified: a click
+  advances an EN dialogue box and a story scene runs through to the dungeon.
+- **Confirm dialogs**: EN says `Confirm`, CN says OK — `OK` now matches both
+  ("Resume play from Chapter 1, Day 6?", "Return to the Home screen?").
+- **Memo/story select**: `Memory Selection` -> chapter cards -> time list.
+- **Recruit**: hub label sits at y630 or y657 depending on hub layout (`Lottery`
+  is an Or of two ROIs); landing title is `Recruit`, bottom tabs are
+  `Ordinary/Ticket Recruitment`. No EN banner has a free daily pull in v4.0.3
+  (300/3,000 quartz or 10 tickets), so `TraverseLottery` instead backs out to
+  the hub; "Daily Free Recruitment" now ends cleanly at home.
+- **Story dungeon**: `MainStoryDungeon` (`Day` panel), `Menu`, `UnitButton`
+  (`Squads` in the pause dial). The exploration phase has no `Sortie`, so the
+  CN `Sally` step is unreachable there; Esc closes the pause dial.
+
+Still unverified live: Arena beyond Basic Training, Reward Missions, the
+`StartFight`/AP/ticket dialog on EN wording, and a full Story Maze farm cycle.
 
 ## Phase 4: live debug loop (needs the EN client on screen)
 
 Run Maa-HBR.exe, select resource `English (Global)`, controller `PC`
 (Win32, `Seize` mouse + `DXGI_DesktopDup` capture per upstream README), game
-fullscreen 16:9. Enable MFA debug output; for each task in this order, run it,
+windowed 1280x720 (a 2560x1600 fullscreen client captures as 16:10 and misses
+every ROI). Enable MFA debug output; for each task in this order, run it,
 then fix using `debug/maa.log` + debug screenshots:
 
 1. Back to Home (incl. `Tap to Start` / `Agree` login flow)
