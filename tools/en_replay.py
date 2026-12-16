@@ -52,11 +52,16 @@ def build(node):
 def make_tasker():
     # The framework insists on a bound controller; this one has no input methods
     # configured, so replaying can read the window but never send it a click.
+    # (No game window: MaaFramework's DbgController would need MaaDbgControlUnit.dll,
+    # which the Python wheel does not ship, so open the game to run the table.)
     from maa.controller import Win32Controller, MaaWin32ScreencapMethodEnum
     from maa.toolkit import Toolkit
     Toolkit.init_option(str(ROOT.parent))
-    win = next(w for w in Toolkit.find_desktop_windows()
-               if getattr(w, "class_name", "") == "UnityWndClass")
+    win = next((w for w in Toolkit.find_desktop_windows()
+                if getattr(w, "class_name", "") == "UnityWndClass"
+                and "HeavenBurnsRed" in (getattr(w, "window_name", "") or "")), None)
+    if win is None:
+        raise SystemExit("en_replay needs the HBR window open (no game window found)")
     ctrl = Win32Controller(hWnd=win.hwnd,
                            screencap_method=MaaWin32ScreencapMethodEnum.FramePool)
     ctrl.post_connection().wait()

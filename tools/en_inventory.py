@@ -78,13 +78,15 @@ def main():
         elif isinstance(v, list):
             for i, x in enumerate(v):
                 walk(x, f"{trail}[{i}]")
-    walk(iface)
+    walk({"task": [t for t in iface.get("task", []) if "Global" in (t.get("resource") or [])],
+          "option": {k: v for k, v in iface.get("option", {}).items() if "Global" in (v.get("resource") or [])}})
+    global_tasks = [t for t in iface.get("task", []) if "Global" in (t.get("resource") or [])]
     inventory["interface"] = {
         "resource_entries": iface.get("resource"),
         "controllers": iface.get("controller"),
-        "task_count": len(iface.get("task", [])),
-        "tasks": [t.get("name") for t in iface.get("task", [])],
-        "option_names": list(iface.get("option", {}).keys()),
+        "task_count": len(global_tasks),
+        "tasks": [t.get("name") for t in global_tasks],
+        "option_names": [k for k, v in iface.get("option", {}).items() if "Global" in (v.get("resource") or [])],
         "override_expected": iface_expected,
     }
     totals = {}

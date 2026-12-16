@@ -25,12 +25,14 @@
     "resource": [
         {
             "name": "Bilibili (CN)",
+            "label": "Bilibili (CN)",
             "path": [
                 "{PROJECT_DIR}/resource"
             ]
         },
         {
-            "name": "English (Global)",
+            "name": "Global",
+            "label": "Global (EN)",
             "path": [
                 "{PROJECT_DIR}/resource",
                 "{PROJECT_DIR}/resource_en"
@@ -39,16 +41,407 @@
     ],
     "task": [
         {
+            "name": "启动游戏",
+            "entry": "StartHBR",
+            "default_check": true,
+            "description": "启动游戏(若原本未启动)。\n注：无法通过此任务启动PC端HBR。若需要启动PC端HBR请在设置-启动设置中进行相关设定",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "回到主页",
+            "entry": "GoBackHomepage",
+            "default_check": true,
+            "description": "启动游戏后必须回到主页，才能正常执行其他任务。",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "棱镜战",
+            "entry": "StartBattle",
+            "option": [
+                "棱镜战boss",
+                "消耗体力/入场券",
+                "消耗数量",
+                "选择队伍",
+                "是否跳过战斗"
+            ],
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "棱镜战",
+                    "roi": [
+                        724,
+                        517,
+                        103,
+                        45
+                    ]
+                }
+            },
+            "default_check": false,
+            "repeatable": true,
+            "repeat_count": 1,
+            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "宝石棱镜战",
+            "entry": "StartBattle",
+            "option": [
+                "宝石棱镜战boss",
+                "消耗体力/入场券",
+                "消耗数量",
+                "选择队伍",
+                "是否跳过战斗"
+            ],
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "宝石棱镜战"
+                }
+            },
+            "default_check": false,
+            "repeatable": true,
+            "repeat_count": 1,
+            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "光球BOSS",
+            "entry": "StartBattle",
+            "option": [
+                "光球boss",
+                "光球boss难度",
+                "消耗体力/入场券",
+                "消耗数量",
+                "选择队伍"
+            ],
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "光球BOSS",
+                    "next": "SelectOrbBossType"
+                }
+            },
+            "default_check": false,
+            "repeatable": true,
+            "repeat_count": 1,
+            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "当期活动棱镜战",
+            "entry": "StartBattle",
+            "option": [
+                "消耗体力/入场券",
+                "消耗数量",
+                "选择队伍",
+                "是否跳过战斗"
+            ],
+            "pipeline_override": {
+                "StartBattle": {
+                    "next": "Event"
+                }
+            },
+            "default_check": false,
+            "repeatable": true,
+            "repeat_count": 1,
+            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "精选活动棱镜战",
+            "entry": "StartBattle",
+            "option": [
+                "第几个精选活动",
+                "消耗体力/入场券",
+                "消耗数量",
+                "选择队伍",
+                "是否跳过战斗"
+            ],
+            "pipeline_override": {
+                "StartBattle": {
+                    "next": "Event"
+                },
+                "Event": {
+                    "next": "EnterPastStoryEvent"
+                },
+                "SelectEvent": {
+                    "roi": [
+                        451,
+                        57,
+                        331,
+                        86
+                    ],
+                    "expected": [
+                        "开放中",
+                        "精选"
+                    ]
+                }
+            },
+            "default_check": false,
+            "repeatable": true,
+            "repeat_count": 1,
+            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "强化回廊扫荡",
+            "entry": "StartBattle",
+            "option": [
+                "选择强化回廊关卡",
+                "消耗体力/入场券",
+                "消耗数量",
+                "选择队伍"
+            ],
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "废域",
+                    "next": "DungeonClickToFirstPage"
+                },
+                "StartFight": {
+                    "expected": "跳过"
+                },
+                "Sally": {
+                    "expected": "跳过"
+                }
+            },
+            "default_check": false,
+            "repeatable": true,
+            "repeat_count": 1,
+            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "宝珠迷宫扫荡",
+            "entry": "StartBattle",
+            "option": [
+                "消耗体力/入场券",
+                "消耗数量",
+                "选择队伍"
+            ],
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "废域",
+                    "next": "DungeonClickToFirstPage"
+                },
+                "SelectDungeonType": {
+                    "expected": "宝珠迷宫"
+                },
+                "StartFight": {
+                    "expected": "跳过"
+                },
+                "Sally": {
+                    "expected": "跳过"
+                },
+                "SelectDungeonLevel": {
+                    "expected": "B46-B50"
+                }
+            },
+            "default_check": false,
+            "repeatable": true,
+            "repeat_count": 1,
+            "description": "目前仅支持扫荡B46-B50。\n队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "圣环之庭扫荡",
+            "entry": "StartBattle",
+            "option": [
+                "选择圣环之庭关卡",
+                "消耗体力/入场券",
+                "消耗数量",
+                "选择队伍"
+            ],
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "废域",
+                    "next": "DungeonClickToFirstPage"
+                },
+                "SelectDungeonType": {
+                    "expected": "圣环之庭"
+                },
+                "StartFight": {
+                    "expected": "跳过"
+                },
+                "Sally": {
+                    "expected": "跳过"
+                }
+            },
+            "default_check": false,
+            "repeatable": true,
+            "repeat_count": 1,
+            "description": "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "每日免费扭蛋",
+            "entry": "Lottery",
+            "default_check": true,
+            "repeatable": true,
+            "repeat_count": 1,
+            "description": "需要设置为不小于当前存在免费扭蛋次数的卡池数。例如有2个卡池有免费扭蛋次数，则至少设置为2。",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "领取每周免费礼包",
+            "entry": "WeeklyFreeGift",
+            "default_check": true,
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "领取礼物",
+            "entry": "Gift",
+            "default_check": true,
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "领取任务奖励",
+            "entry": "Mission",
+            "default_check": true,
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "领取激励任务奖励",
+            "entry": "RewardMission",
+            "default_check": true,
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "时之修炼场",
+            "entry": "EnterTimeTrainingArena",
+            "default_check": true,
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "剧情迷宫挂机",
+            "entry": "MainStory",
+            "option": [
+                "选择队伍",
+                "选择剧情迷宫"
+            ],
+            "pipeline_override": {
+                "Menu": {
+                    "next": "UnitButton"
+                }
+            },
+            "default_check": false,
+            "description": "迷宫挂机刷取溶液或提升技能等级",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "竞技场挂机",
+            "entry": "StrengthenAndCultivate",
+            "option": [
+                "选择队伍"
+            ],
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "竞技场",
+                    "next": [
+                        "ArenaTraining",
+                        "[JumpBack]SkipStory"
+                    ]
+                },
+                "StartFight": {
+                    "expected": "出击"
+                },
+                "EndFight": {
+                    "next": "FightAgainLoop"
+                }
+            },
+            "default_check": false,
+            "description": "目前仅会选择已解锁的最高难度(最新进度为特别训练II)。\n队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "技术模拟战",
+            "entry": "StartCasual",
+            "option": [
+                "选择队伍",
+                "选择技术模拟战关卡"
+            ],
+            "pipeline_override": {
+                "HasSelectedUnit": {
+                    "next": [
+                        "StartArtsBattle",
+                        "[JumpBack]GoBack"
+                    ]
+                },
+                "SelectUnit": {
+                    "post_wait_freezes": 1000,
+                    "next": [
+                        "StartArtsBattle",
+                        "[JumpBack]GoBack"
+                    ]
+                }
+            },
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "退出游戏(安卓端)",
+            "entry": "EndHBR",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
+            "name": "退出游戏(PC端)",
+            "entry": "EndHBR_PC",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        {
             "name": "Start Game",
             "entry": "StartHBR",
             "default_check": true,
-            "description": "Start the game (if not already running).\nNote: PC HBR cannot be started by this task. To auto-start PC HBR, configure it in Settings > Startup Settings."
+            "description": "Start the game (if not already running).\nNote: PC HBR cannot be started by this task. To auto-start PC HBR, configure it in Settings > Startup Settings.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Back to Home",
             "entry": "GoBackHomepage",
             "default_check": true,
-            "description": "Must return to the home screen after starting the game before other tasks can run normally."
+            "description": "Must return to the home screen after starting the game before other tasks can run normally.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Prism Battle",
@@ -74,7 +467,10 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Jewel Prism Battle",
@@ -94,7 +490,10 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Orb Boss",
@@ -115,7 +514,10 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Event Prism Battle",
@@ -134,7 +536,10 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Featured Event Prism Battle",
@@ -172,7 +577,10 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Caverns of Cultivation Sweep",
@@ -198,7 +606,10 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Oubliette of Tears Sweep",
@@ -229,7 +640,10 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Currently only supports sweeping L46-L50.\nSquad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Currently only supports sweeping L46-L50.\nSquad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Gardens of Sacred Rings Sweep",
@@ -258,7 +672,10 @@
             "default_check": false,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Squad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Daily Free Recruitment",
@@ -266,32 +683,50 @@
             "default_check": true,
             "repeatable": true,
             "repeat_count": 1,
-            "description": "Set this to no less than the number of recruitment pools that currently have free pulls. E.g. if 2 pools have free pulls, set at least 2."
+            "description": "Set this to no less than the number of recruitment pools that currently have free pulls. E.g. if 2 pools have free pulls, set at least 2.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Claim Weekly Free Gift",
             "entry": "WeeklyFreeGift",
-            "default_check": true
+            "default_check": true,
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Claim Gifts",
             "entry": "Gift",
-            "default_check": true
+            "default_check": true,
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Claim Mission Rewards",
             "entry": "Mission",
-            "default_check": true
+            "default_check": true,
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Claim Reward Mission Rewards",
             "entry": "RewardMission",
-            "default_check": true
+            "default_check": true,
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Hyperbolic Time Arena",
             "entry": "EnterTimeTrainingArena",
-            "default_check": true
+            "default_check": true,
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Story Maze Farming",
@@ -306,7 +741,10 @@
                 }
             },
             "default_check": false,
-            "description": "Farm the story maze for solution drops or skill-level training."
+            "description": "Farm the story maze for solution drops or skill-level training.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Arena Training Farming",
@@ -330,7 +768,10 @@
                 }
             },
             "default_check": false,
-            "description": "Currently selects the highest unlocked difficulty (latest progress: Special Training II).\nSquad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle."
+            "description": "Currently selects the highest unlocked difficulty (latest progress: Special Training II).\nSquad names only need to contain the squad number: EN's default `Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Arts Battles",
@@ -353,18 +794,1183 @@
                         "[JumpBack]GoBack"
                     ]
                 }
-            }
+            },
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Exit Game (Android)",
-            "entry": "EndHBR"
+            "entry": "EndHBR",
+            "resource": [
+                "Global"
+            ]
         },
         {
             "name": "Exit Game (PC)",
-            "entry": "EndHBR_PC"
+            "entry": "EndHBR_PC",
+            "resource": [
+                "Global"
+            ]
         }
     ],
     "option": {
+        "棱镜战boss": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "深渊重锤",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "深渊重锤"
+                        }
+                    }
+                },
+                {
+                    "name": "钻石眼魔",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "钻石眼魔"
+                        }
+                    }
+                },
+                {
+                    "name": "针嘴鸟",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "针嘴鸟"
+                        }
+                    }
+                }
+            ],
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        "宝石棱镜战boss": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "群山重锤",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "群山重锤"
+                        }
+                    }
+                },
+                {
+                    "name": "冰雹马",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "冰雹马"
+                        }
+                    }
+                },
+                {
+                    "name": "石柱像T",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "石柱像T"
+                        }
+                    }
+                },
+                {
+                    "name": "坚甲皓珠",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "坚甲皓珠"
+                        }
+                    }
+                },
+                {
+                    "name": "掩面死神O",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "掩面死神O"
+                        }
+                    }
+                },
+                {
+                    "name": "阿拉克尼巨蛛A",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "阿拉克尼巨蛛A"
+                        }
+                    }
+                }
+            ],
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        "光球boss": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "暴击光球-异度监测之眼R",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                201,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "异度监测之眼R"
+                        }
+                    }
+                },
+                {
+                    "name": "复活光球-异度监测之眼B",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                201,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "异度监测之眼B"
+                        }
+                    }
+                },
+                {
+                    "name": "驱动光球-异度监测之眼Y",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                201,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "异度监测之眼Y"
+                        }
+                    }
+                },
+                {
+                    "name": "防护光球-异度监测之眼W",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                201,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "异度监测之眼W"
+                        }
+                    }
+                },
+                {
+                    "name": "强攻光球-异度监测之眼P",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                201,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "异度监测之眼P"
+                        }
+                    }
+                },
+                {
+                    "name": "集中光球-空无R",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                490,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "空无R"
+                        }
+                    }
+                },
+                {
+                    "name": "填充光球-空无B",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                490,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "空无B"
+                        }
+                    }
+                },
+                {
+                    "name": "治愈光球-空无Y",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                490,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "空无Y"
+                        }
+                    }
+                },
+                {
+                    "name": "软化光球-空无W",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                490,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "空无W"
+                        }
+                    }
+                },
+                {
+                    "name": "衰灭光球-空无P",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                490,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "空无P"
+                        }
+                    }
+                },
+                {
+                    "name": "阿蒙之门R",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                778,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "阿蒙之门R"
+                        }
+                    }
+                },
+                {
+                    "name": "阿蒙之门B",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                778,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "阿蒙之门B"
+                        }
+                    }
+                },
+                {
+                    "name": "阿蒙之门Y",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                778,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "阿蒙之门Y"
+                        }
+                    }
+                },
+                {
+                    "name": "阿蒙之门W",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                778,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "阿蒙之门W"
+                        }
+                    }
+                },
+                {
+                    "name": "阿蒙之门P",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                778,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "阿蒙之门P"
+                        }
+                    }
+                },
+                {
+                    "name": "异度监测之眼Ω",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                1074,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "recognition": "TemplateMatch",
+                            "template": [
+                                "OrbBossOmega1.png"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "空无Ω",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                1074,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "recognition": "TemplateMatch",
+                            "template": [
+                                "OrbBossOmega2.png"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "阿蒙之门Ω",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                1074,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "recognition": "TemplateMatch",
+                            "template": [
+                                "OrbBossOmega3.png"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        "光球boss难度": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "Lv.1",
+                    "pipeline_override": {
+                        "HasSelectedOrbLevel": {
+                            "expected": "1"
+                        }
+                    }
+                },
+                {
+                    "name": "Lv.2",
+                    "pipeline_override": {
+                        "HasSelectedOrbLevel": {
+                            "expected": "2"
+                        }
+                    }
+                },
+                {
+                    "name": "Lv.3",
+                    "pipeline_override": {
+                        "HasSelectedOrbLevel": {
+                            "expected": "3"
+                        }
+                    }
+                },
+                {
+                    "name": "Lv.4",
+                    "pipeline_override": {
+                        "HasSelectedOrbLevel": {
+                            "expected": "4"
+                        }
+                    }
+                }
+            ],
+            "default_case": "Lv.4",
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        "消耗数量": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "清空剩余体力",
+                    "pipeline_override": {
+                        "AtConfirmConsumeRate": {
+                            "next": [
+                                "ClearAP",
+                                "APOK"
+                            ]
+                        },
+                        "APOK": {
+                            "next": [
+                                "APOK",
+                                "HasSelectedUnit",
+                                "UnitList",
+                                "StartFight",
+                                "ApNotEnough"
+                            ]
+                        },
+                        "ApNotEnough": {
+                            "next": "ForceGoBackHomepage"
+                        }
+                    }
+                },
+                {
+                    "name": "1",
+                    "pipeline_override": {
+                        "AtConfirmConsumeRate": {
+                            "next": "APOK"
+                        },
+                        "ConsumeNAPs": {
+                            "expected": "1"
+                        }
+                    }
+                },
+                {
+                    "name": "2",
+                    "pipeline_override": {
+                        "ConsumeNAPs": {
+                            "expected": "2"
+                        }
+                    }
+                },
+                {
+                    "name": "3",
+                    "pipeline_override": {
+                        "ConsumeNAPs": {
+                            "expected": "3"
+                        }
+                    }
+                },
+                {
+                    "name": "4",
+                    "pipeline_override": {
+                        "ConsumeNAPs": {
+                            "expected": "4"
+                        }
+                    }
+                },
+                {
+                    "name": "5",
+                    "pipeline_override": {
+                        "ConsumeNAPs": {
+                            "expected": "5"
+                        }
+                    }
+                }
+            ],
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        "选择队伍": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "1",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "01"
+                        },
+                        "SelectUnit": {
+                            "expected": "01"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "01"
+                        }
+                    }
+                },
+                {
+                    "name": "2",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "02"
+                        },
+                        "SelectUnit": {
+                            "expected": "02"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "02"
+                        }
+                    }
+                },
+                {
+                    "name": "3",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "03"
+                        },
+                        "SelectUnit": {
+                            "expected": "03"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "03"
+                        }
+                    }
+                },
+                {
+                    "name": "4",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "04"
+                        },
+                        "SelectUnit": {
+                            "expected": "04"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "04"
+                        }
+                    }
+                },
+                {
+                    "name": "5",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "05"
+                        },
+                        "SelectUnit": {
+                            "expected": "05"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "05"
+                        }
+                    }
+                },
+                {
+                    "name": "6",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "06"
+                        },
+                        "SelectUnit": {
+                            "expected": "06"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "06"
+                        }
+                    }
+                },
+                {
+                    "name": "7",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "07"
+                        },
+                        "SelectUnit": {
+                            "expected": "07"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "07"
+                        }
+                    }
+                },
+                {
+                    "name": "8",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "08"
+                        },
+                        "SelectUnit": {
+                            "expected": "08"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "08"
+                        }
+                    }
+                },
+                {
+                    "name": "9",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "09"
+                        },
+                        "SelectUnit": {
+                            "expected": "09"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "09"
+                        }
+                    }
+                },
+                {
+                    "name": "10",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "10"
+                        },
+                        "SelectUnit": {
+                            "expected": "10"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "10"
+                        }
+                    }
+                },
+                {
+                    "name": "11",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "11"
+                        },
+                        "SelectUnit": {
+                            "expected": "11"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "11"
+                        }
+                    }
+                },
+                {
+                    "name": "12",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "12"
+                        },
+                        "SelectUnit": {
+                            "expected": "12"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "12"
+                        }
+                    }
+                },
+                {
+                    "name": "13",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "13"
+                        },
+                        "SelectUnit": {
+                            "expected": "13"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "13"
+                        }
+                    }
+                },
+                {
+                    "name": "14",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "14"
+                        },
+                        "SelectUnit": {
+                            "expected": "14"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "14"
+                        }
+                    }
+                },
+                {
+                    "name": "15",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "15"
+                        },
+                        "SelectUnit": {
+                            "expected": "15"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "15"
+                        }
+                    }
+                },
+                {
+                    "name": "16",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "16"
+                        },
+                        "SelectUnit": {
+                            "expected": "16"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "16"
+                        }
+                    }
+                },
+                {
+                    "name": "17",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "17"
+                        },
+                        "SelectUnit": {
+                            "expected": "17"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "17"
+                        }
+                    }
+                },
+                {
+                    "name": "18",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "18"
+                        },
+                        "SelectUnit": {
+                            "expected": "18"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "18"
+                        }
+                    }
+                },
+                {
+                    "name": "19",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "19"
+                        },
+                        "SelectUnit": {
+                            "expected": "19"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "19"
+                        }
+                    }
+                },
+                {
+                    "name": "20",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "20"
+                        },
+                        "SelectUnit": {
+                            "expected": "20"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "20"
+                        }
+                    }
+                }
+            ],
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        "选择剧情迷宫": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "主线第二章Day25 4:00",
+                    "pipeline_override": {
+                        "SelectStageType": {
+                            "expected": "追溯过去",
+                            "next": [
+                                "SelectStory",
+                                "[JumpBack]PreviousStory",
+                                "[JumpBack]NextStory"
+                            ]
+                        },
+                        "SelectStory": {
+                            "expected": "第二章"
+                        },
+                        "PreviousStory": {
+                            "expected": [
+                                "第三章",
+                                "第四章",
+                                "第五章"
+                            ]
+                        },
+                        "NextStory": {
+                            "expected": [
+                                "序章",
+                                "第一章"
+                            ]
+                        },
+                        "SelectDay": {
+                            "expected": "25"
+                        },
+                        "SelectTime": {
+                            "expected": "4:00"
+                        },
+                        "PreviousTime": {
+                            "recognition": "DirectHit"
+                        },
+                        "SelectUnit": {
+                            "next": [
+                                "NextTimePeriod",
+                                "[JumpBack]GoBack",
+                                "[JumpBack]ExitMenu"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        "消耗体力/入场券": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "体力(不足时使用体力石)",
+                    "pipeline_override": {
+                        "UseAPOrTickets": {
+                            "template": [
+                                "ConsumeAp.png"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "体力(不足时使用备用体力)",
+                    "pipeline_override": {
+                        "UseAPOrTickets": {
+                            "template": [
+                                "ConsumeAp.png"
+                            ]
+                        },
+                        "ConsumeAPStones": {
+                            "expected": "消耗备用体力"
+                        }
+                    }
+                },
+                {
+                    "name": "备用体力",
+                    "pipeline_override": {
+                        "UseAPOrTickets": {
+                            "template": [
+                                "ConsumeBackupAp.png"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "体力石",
+                    "pipeline_override": {
+                        "UseAPOrTickets": {
+                            "template": [
+                                "ConsumeApStone.png"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "入场券",
+                    "pipeline_override": {
+                        "UseAPOrTickets": {
+                            "template": [
+                                "ConsumeDungeonTicket.png",
+                                "ConsumePrismTicket.png",
+                                "ConsumeOrbTicket.png"
+                            ]
+                        }
+                    }
+                }
+            ],
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        "第几个精选活动": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "1",
+                    "pipeline_override": {
+                        "SelectEvent": {
+                            "target_offset": [
+                                100,
+                                150,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "2",
+                    "pipeline_override": {
+                        "SelectEvent": {
+                            "target_offset": [
+                                300,
+                                150,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "3",
+                    "pipeline_override": {
+                        "SelectEvent": {
+                            "target_offset": [
+                                500,
+                                150,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                }
+            ],
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        "选择技术模拟战关卡": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "31A 普通",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31A\\]普通"
+                        }
+                    }
+                },
+                {
+                    "name": "31A 困难",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31A\\]困难"
+                        }
+                    }
+                },
+                {
+                    "name": "31B 普通",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31B\\]普通"
+                        }
+                    }
+                },
+                {
+                    "name": "31B 困难",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31B\\]困难"
+                        }
+                    }
+                },
+                {
+                    "name": "31C 普通",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31C\\]普通"
+                        }
+                    }
+                },
+                {
+                    "name": "31C 困难",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31C\\]困难"
+                        }
+                    }
+                },
+                {
+                    "name": "31D 普通",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31D\\]普通"
+                        }
+                    }
+                },
+                {
+                    "name": "31D 困难",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31D\\]困难"
+                        }
+                    }
+                },
+                {
+                    "name": "31E 普通",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31E\\]普通"
+                        }
+                    }
+                },
+                {
+                    "name": "31E 困难",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31E\\]困难"
+                        }
+                    }
+                },
+                {
+                    "name": "31F 普通",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31F\\]普通"
+                        }
+                    }
+                },
+                {
+                    "name": "31F 困难",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31F\\]困难"
+                        }
+                    }
+                },
+                {
+                    "name": "31X 普通",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31X\\]普通"
+                        }
+                    }
+                },
+                {
+                    "name": "31X 困难",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31X\\]困难"
+                        }
+                    }
+                },
+                {
+                    "name": "MIX 困难",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[MIX\\]困难"
+                        }
+                    }
+                },
+                {
+                    "name": "无尽模式",
+                    "pipeline_override": {
+                        "SelectArtsBattleMode": {
+                            "next": "SelectArtsBattleEndless"
+                        },
+                        "SelectArtsBattleLevel": {
+                            "expected": "无尽模式"
+                        }
+                    }
+                }
+            ],
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        "选择强化回廊关卡": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "炎之回廊",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "炎之回廊"
+                        }
+                    }
+                },
+                {
+                    "name": "冰之回廊",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "冰之回廊"
+                        }
+                    }
+                },
+                {
+                    "name": "雷之回廊",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "雷之回廊"
+                        }
+                    }
+                },
+                {
+                    "name": "光之回廊",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "光之回廊"
+                        }
+                    }
+                },
+                {
+                    "name": "暗之回廊",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "暗之回廊"
+                        }
+                    }
+                },
+                {
+                    "name": "黄金跳虫巢穴",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "黄金跳虫巢穴"
+                        }
+                    }
+                }
+            ],
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        "选择圣环之庭关卡": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "雷鸣之庭",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "雷鸣之庭"
+                        }
+                    }
+                }
+            ],
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
+        "是否跳过战斗": {
+            "type": "switch",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "StartFight": {
+                            "expected": "跳过"
+                        },
+                        "Sally": {
+                            "expected": "跳过"
+                        }
+                    }
+                },
+                {
+                    "name": "No"
+                }
+            ],
+            "resource": [
+                "Bilibili (CN)"
+            ]
+        },
         "Prism Battle Boss": {
             "type": "select",
             "cases": [
@@ -392,6 +1998,9 @@
                         }
                     }
                 }
+            ],
+            "resource": [
+                "Global"
             ]
         },
         "Jewel Prism Battle Boss": {
@@ -445,6 +2054,9 @@
                         }
                     }
                 }
+            ],
+            "resource": [
+                "Global"
             ]
         },
         "Orb Boss": {
@@ -711,6 +2323,9 @@
                         }
                     }
                 }
+            ],
+            "resource": [
+                "Global"
             ]
         },
         "Orb Boss Level": {
@@ -749,7 +2364,10 @@
                     }
                 }
             ],
-            "default_case": "Lv.4"
+            "default_case": "Lv.4",
+            "resource": [
+                "Global"
+            ]
         },
         "Runs": {
             "type": "select",
@@ -820,6 +2438,9 @@
                         }
                     }
                 }
+            ],
+            "resource": [
+                "Global"
             ]
         },
         "Squad": {
@@ -1105,6 +2726,9 @@
                         }
                     }
                 }
+            ],
+            "resource": [
+                "Global"
             ]
         },
         "Story Maze Stage": {
@@ -1155,6 +2779,9 @@
                         }
                     }
                 }
+            ],
+            "resource": [
+                "Global"
             ]
         },
         "Stamina / Ticket": {
@@ -1249,6 +2876,9 @@
                         }
                     }
                 }
+            ],
+            "resource": [
+                "Global"
             ]
         },
         "Featured Event Index": {
@@ -1293,6 +2923,9 @@
                         }
                     }
                 }
+            ],
+            "resource": [
+                "Global"
             ]
         },
         "Arts Battle Stage": {
@@ -1429,6 +3062,9 @@
                         }
                     }
                 }
+            ],
+            "resource": [
+                "Global"
             ]
         },
         "Cavern": {
@@ -1482,6 +3118,9 @@
                         }
                     }
                 }
+            ],
+            "resource": [
+                "Global"
             ]
         },
         "Garden": {
@@ -1495,6 +3134,9 @@
                         }
                     }
                 }
+            ],
+            "resource": [
+                "Global"
             ]
         },
         "Skip Battle": {
@@ -1514,6 +3156,9 @@
                 {
                     "name": "No"
                 }
+            ],
+            "resource": [
+                "Global"
             ]
         }
     }

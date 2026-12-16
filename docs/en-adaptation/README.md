@@ -1,17 +1,23 @@
 # Maa-HBR English (Global) adaptation
 
 EN overlay for the Yostar/Steam global client (`HeavenBurnsRed.exe`, tag `HBR_EN`),
-built on top of the CN (Bilibili) resource. CN pipelines under `assets/resource/`
-are **never modified**; all EN changes live in `assets/resource_en/` plus EN
-strings in `assets/interface.json` (this fork branch is EN-targeted — CN battle
-tasks will not match with the translated interface overrides).
+built on top of the CN (Bilibili) resource. CN pipelines and the original
+upstream Bilibili tasks/options under `assets/interface_cn.json` are **never
+modified**; all EN changes live in `assets/resource_en/` plus the generated
+Global task/option set in `assets/interface.json`.
 
 ## How it works
 
-- `assets/interface.json` resource list now has two entries:
-  `Bilibili (CN)` = `{PROJECT_DIR}/resource` (base), and
-  `English (Global)` = `[{PROJECT_DIR}/resource, {PROJECT_DIR}/resource_en`]`
-  (EN pipeline/image/model files layered over the CN base).
+- `assets/interface.json` has two complete server settings, picked by the
+  `resource` selector in the GUI:
+  - **Bilibili (CN)** loads only `assets/resource` and shows the untouched
+    original upstream tasks/options (Chinese labels, CN overrides). Its
+    pristine source is `assets/interface_cn.json` (upstream `interface.json`).
+  - **Global** loads `{PROJECT_DIR}/resource` then `{PROJECT_DIR}/resource_en`
+    and shows the EN tasks/options (translated labels, EN overrides).
+  Every task and option carries a `resource` filter so only the selected
+  server's set is shown; the builder regenerates the combined file from
+  `assets/interface_cn.json`.
 - `assets/resource_en/pipeline/*.json` — copies of the 7 CN pipeline files with:
   EN OCR `expected` strings (87 node patches), text-bearing templates converted
   to OCR (mission tabs, gift/lottery buttons, login button), and space-
@@ -37,7 +43,7 @@ See `string-mapping.md` for every CN->EN decision and its evidence;
 - `validate_en_overlay.py`: node-name parity CN vs EN (135/135), all referenced
   templates present, zero CJK `expected` left in EN pipelines or interface
   overrides, interface option references resolve.
-- `pytest tests/ -q`: 12 characterization tests on the generated overlay.
+- `pytest tests/ -q`: 13 characterization tests on the generated overlay.
 - `en_replay.py --table tests/screens/replay.json`: 30 saved EN screens, 0 drift.
 - OCR spike (ONNX, en_us rec): all test phrases read correctly modulo spaces
   (9/18 exact, 9/18 only missing space glyphs — handled by `replace` pairs).

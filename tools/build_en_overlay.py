@@ -2,13 +2,14 @@
 
 Copies assets/resource/pipeline/*.json to assets/resource_en/pipeline/*.json
 applying EN node patches, copies images, installs the en_us PPOCR model set
-(det=zh_cn, rec=en_us per MaaCommonAssets README), patches assets/interface.json
-with an EN resource entry + EN override strings/labels, and writes
-docs/en-adaptation/string-mapping.md documenting every CN->EN decision.
+(det=zh_cn, rec=en_us per MaaCommonAssets README), generates assets/interface.json
+with two server settings (Bilibili: original upstream tasks/options from
+assets/interface_cn.json; Global: EN tasks/options, each set filtered by its
+resource), and writes docs/en-adaptation/string-mapping.md documenting every
+CN->EN decision.
 
-CN pipelines under assets/resource/ are never modified. interface.json IS
-modified (EN-targeted fork build; see docs/en-adaptation/README.md).
-Run from repo root: python tools/build_en_overlay.py
+CN pipelines under assets/resource/ and assets/interface_cn.json are never
+modified. Run from repo root: python tools/build_en_overlay.py
 """
 import json
 import shutil
@@ -527,13 +528,19 @@ def build_images_and_model():
     print(f"images copied: {n}; EN OCR model set -> {EN_MODEL} (det=zh_cn, rec/keys=en_us)")
 
 def patch_interface():
+    """Write assets/interface.json with two complete server settings.
+
+    `assets/interface_cn.json` is the untouched upstream interface (Bilibili).
+    The output keeps those tasks/options verbatim and appends a translated
+    Global copy of every task/option. Each set carries a `resource` filter, so
+    selecting "Bilibili (CN)" shows only the original Chinese tasks against the
+    CN pipeline, and selecting "Global" shows only the EN tasks against the
+    resource + resource_en overlay.
+    """
     p = ROOT / "assets" / "interface.json"
-    iface = json.loads(p.read_text(encoding="utf-8"))
-    # EN resource entry layered over CN base
-    res = iface.get("resource", [])
-    if not any(isinstance(r, dict) and "resource_en" in json.dumps(r) for r in res):
-        res.append({"name": "English (Global)", "path": ["{PROJECT_DIR}/resource", "{PROJECT_DIR}/resource_en"]})
-        iface["resource"] = res
+    base = ROOT / "assets" / "interface_cn.json"
+    cn = json.loads(base.read_text(encoding="utf-8"))
+    en = json.loads(json.dumps(cn, ensure_ascii=False))
     stats = {"expected": 0, "labels": 0}
     def walk(v):
         if isinstance(v, dict):
@@ -553,16 +560,26 @@ def patch_interface():
         elif isinstance(v, list):
             for i in v:
                 walk(i)
-    walk(iface)
+    walk(en)
+    # option dict keys are label-like too (referenced by task option lists by name)
+    opt = en.get("option", {})
+    new_opt = {}
+    for k, v in opt.items():
+        new_k = LABEL_MAP.get(k, k)
+        if new_k != k:
+            stats["labels"] += 1
+        new_opt[new_k] = v
+    en["option"] = new_opt
+    for t in en.get("task", []):
+        if isinstance(t.get("option"), list):
+            t["option"] = [LABEL_MAP.get(o, o) for o in t["option"]]
     # EN-specific option overrides that depend on a concrete EN screen.
-    # interface.json is already translated in place, so the corrected 竞技场
-    # mapping above cannot reach the English string written by earlier runs.
-    for t in iface.get("task", []):
+    for t in en.get("task", []):
         if t.get("name") == "Arena Training Farming":
             stage = t.get("pipeline_override", {}).get("SelectStageType")
             if isinstance(stage, dict):
                 stage["expected"] = "Arena"
-    for case in iface.get("option", {}).get("Stamina / Ticket", {}).get("cases", []):
+    for case in en.get("option", {}).get("Stamina / Ticket", {}).get("cases", []):
         if case.get("name") == "Stamina (use backup if insufficient)":
             case["pipeline_override"]["ConsumeAPStones"] = {"all_of": [
                 {"recognition": "OCR", "expected": ["Use Reserve Life Points"],
@@ -572,13 +589,13 @@ def patch_interface():
                  "lower": [0, 100, 100], "upper": [179, 255, 255],
                  "count": 400},
             ]}
-    for case in iface.get("option", {}).get("Story Maze Stage", {}).get("cases", []):
+    for case in en.get("option", {}).get("Story Maze Stage", {}).get("cases", []):
         stage = case.get("pipeline_override", {}).get("SelectStageType")
         if isinstance(stage, dict) and stage.get("expected") == "Flashback":
             # EN opens a radial menu from the hub card; past story lives under
             # "Relive Memories", not a "Flashback" tab.
             stage["expected"] = "Relive Memories"
-    for case in iface.get("option", {}).get("Squad", {}).get("cases", []):
+    for case in en.get("option", {}).get("Squad", {}).get("cases", []):
         n = case.get("name", "")
         if not n.isdigit():
             continue
@@ -592,8 +609,6 @@ def patch_interface():
                 ov["expected"] = pat
     # translate task descriptions (exact-name assignments + shared substrings)
     TEAM_NOTE_CN = "队伍名称需包含队伍序号(01-20),小于10的队伍序号需带前导0。如:03时之修炼场,12宝石棱镜战。"
-    TEAM_NOTE_OLD_EN = ("Squad names must contain the squad number (01-20); numbers under 10 need a "
-                        "leading zero. E.g. 03 Hyperbolic Time Arena, 12 Jewel Prism Battle.")
     TEAM_NOTE_EN = ("Squad names only need to contain the squad number: EN's default "
                     "`Squad 1` works, as does a CN-style `01`. E.g. 03 Hyperbolic Time Arena, "
                     "12 Jewel Prism Battle.")
@@ -605,30 +620,38 @@ def patch_interface():
                                   "have free pulls. E.g. if 2 pools have free pulls, set at least 2.",
         "Story Maze Farming": "Farm the story maze for solution drops or skill-level training.",
     }
-    for t in iface.get("task", []):
+    for t in en.get("task", []):
         d = t.get("description")
         if isinstance(d, str) and d:
             d = d.replace("目前仅支持扫荡B46-B50。\n", "Currently only supports sweeping L46-L50.\n")
             d = d.replace("目前仅会选择已解锁的最高难度(最新进度为特别训练II)。\n",
                           "Currently selects the highest unlocked difficulty (latest progress: Special Training II).\n")
             d = d.replace(TEAM_NOTE_CN, TEAM_NOTE_EN)
-            d = d.replace(TEAM_NOTE_OLD_EN, TEAM_NOTE_EN)
             t["description"] = DESC_EXACT.get(t.get("name"), d)
-    # option dict keys are label-like too (referenced by task option lists by name)
-    opt = iface.get("option", {})
-    new_opt = {}
-    for k, v in opt.items():
-        new_k = LABEL_MAP.get(k, k)
-        if new_k != k:
-            stats["labels"] += 1
-            # task "option" lists reference options by original key; rename there too
-        new_opt[new_k] = v
-    iface["option"] = new_opt
-    for t in iface.get("task", []):
-        if isinstance(t.get("option"), list):
-            t["option"] = [LABEL_MAP.get(o, o) for o in t["option"]]
+    # Two server settings: Bilibili keeps the original upstream interface and
+    # CN pipeline; Global gets the EN tasks/options over resource + resource_en.
+    bili_res, global_res = "Bilibili (CN)", "Global"
+    overlap = (set(cn["option"]) & set(en["option"])) | ({t["name"] for t in cn["task"]} & {t["name"] for t in en["task"]})
+    assert not overlap, f"CN/EN interface keys collide: {sorted(overlap)}"
+    for t in cn["task"]:
+        t["resource"] = [bili_res]
+    for o in cn["option"].values():
+        o["resource"] = [bili_res]
+    for t in en["task"]:
+        t["resource"] = [global_res]
+    for o in en["option"].values():
+        o["resource"] = [global_res]
+    iface = dict(en)
+    iface["resource"] = [
+        {"name": bili_res, "label": "Bilibili (CN)", "path": ["{PROJECT_DIR}/resource"]},
+        {"name": global_res, "label": "Global (EN)", "path": ["{PROJECT_DIR}/resource", "{PROJECT_DIR}/resource_en"]},
+    ]
+    iface["task"] = cn["task"] + en["task"]
+    merged_opts = dict(cn["option"])
+    merged_opts.update(en["option"])
+    iface["option"] = merged_opts
     p.write_text(json.dumps(iface, ensure_ascii=False, indent=4) + "\n", encoding="utf-8")
-    print(f"interface.json patched: {stats}")
+    print(f"interface.json written: {len(cn['task'])} Bilibili tasks + {len(en['task'])} Global tasks; {stats}")
 
 def write_mapping_doc():
     lines = ["# CN -> EN string mapping (EN overlay)", "",

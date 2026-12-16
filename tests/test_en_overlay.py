@@ -150,8 +150,10 @@ def test_all_referenced_templates_exist():
 
 def test_interface_en_resource_and_no_cjk_expected():
     iface = load(ROOT / "assets/interface.json")
-    names = [r.get("name") for r in iface.get("resource", [])]
-    assert names == ["Bilibili (CN)", "English (Global)"]
+    res = iface["resource"]
+    assert [r["name"] for r in res] == ["Bilibili (CN)", "Global"]
+    assert res[0]["path"] == ["{PROJECT_DIR}/resource"]
+    assert res[1]["path"] == ["{PROJECT_DIR}/resource", "{PROJECT_DIR}/resource_en"]
     bad = []
 
     def walk(v):
@@ -165,13 +167,46 @@ def test_interface_en_resource_and_no_cjk_expected():
             for i in v:
                 walk(i)
 
-    walk(iface)
+    for t in iface["task"]:
+        assert t.get("resource") in (["Bilibili (CN)"], ["Global"]), t["name"]
+        if t["resource"] == ["Global"]:
+            walk(t)
+    for k, v in iface["option"].items():
+        assert v.get("resource") in (["Bilibili (CN)"], ["Global"]), k
+        if v["resource"] == ["Global"]:
+            walk(v)
     assert bad == []
+
+
+def test_bilibili_setting_is_original_maa_hbr():
+    iface = load(ROOT / "assets/interface.json")
+    base = load(ROOT / "assets/interface_cn.json")
+    cn_tasks = [t for t in iface["task"] if t["resource"] == ["Bilibili (CN)"]]
+    global_tasks = [t for t in iface["task"] if t["resource"] == ["Global"]]
+    assert len(cn_tasks) == len(global_tasks) == len(base["task"]) == 21
+    # Bilibili tasks/options are the untouched upstream ones (only a resource
+    # filter added); Global carries the EN translations and EN pipeline fixes.
+    for t in cn_tasks:
+        src = next(b for b in base["task"] if b["name"] == t["name"])
+        assert {k: v for k, v in t.items() if k != "resource"} == src
+    for k, src in base["option"].items():
+        got = iface["option"][k]
+        assert got.get("resource") == ["Bilibili (CN)"]
+        assert {kk: vv for kk, vv in got.items() if kk != "resource"} == src
+    cn_names = {t["name"] for t in cn_tasks}
+    assert "竞技场挂机" in cn_names and "Arena Training Farming" in {t["name"] for t in global_tasks}
+    # CN-specific overrides stay Chinese on the Bilibili set; EN strings on Global.
+    cn_arena = next(t for t in cn_tasks if t["name"] == "竞技场挂机")
+    assert CJK.search(cn_arena["pipeline_override"]["SelectStageType"]["expected"])
+    en_arena = next(t for t in global_tasks if t["name"] == "Arena Training Farming")
+    assert en_arena["pipeline_override"]["SelectStageType"]["expected"] == "Arena"
 
 
 def test_interface_descriptions_translated():
     iface = load(ROOT / "assets/interface.json")
     for t in iface.get("task", []):
+        if t.get("resource") != ["Global"]:
+            continue
         d = t.get("description") or ""
         assert not CJK.search(d), f"{t.get('name')}: {d!r}"
 
@@ -182,6 +217,7 @@ def test_interface_option_refs_resolve():
     for t in iface.get("task", []):
         for o in t.get("option", []) or []:
             assert o in opt_keys, f"{t.get('name')} -> missing option {o}"
+            assert iface["option"][o]["resource"] == t["resource"], f"{t.get('name')} -> {o}"
 
 
 def test_validate_script_passes():

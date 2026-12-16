@@ -47,34 +47,69 @@ for pf in sorted((ROOT / "assets/resource_en/pipeline").glob("*.json")):
 all_en_node_names = set().union(*en_nodes.values()) if en_nodes else set()
 
 iface = load(ROOT / "assets/interface.json")
-opt_keys = set(iface.get("option", {}).keys())
+base_cn = load(ROOT / "assets/interface_cn.json")
+resources = [r["name"] for r in iface.get("resource", [])]
+if resources != ["Bilibili (CN)", "Global"]:
+    failures.append(f"resource entries must be ['Bilibili (CN)', 'Global'], got {resources}")
+cn_path = next((r["path"] for r in iface["resource"] if r["name"] == "Bilibili (CN)"), None)
+gl_path = next((r["path"] for r in iface["resource"] if r["name"] == "Global"), None)
+if cn_path != ["{PROJECT_DIR}/resource"]:
+    failures.append(f"Bilibili resource must load only the CN base, got {cn_path}")
+if gl_path != ["{PROJECT_DIR}/resource", "{PROJECT_DIR}/resource_en"]:
+    failures.append(f"Global resource must layer resource_en over resource, got {gl_path}")
+
+opt_map = iface.get("option", {})
 for t in iface.get("task", []):
+    res = t.get("resource")
+    if not isinstance(res, list) or len(res) != 1 or res[0] not in resources:
+        failures.append(f"task {t.get('name')!r} must be filtered to one resource, got {res}")
+        continue
     for o in t.get("option", []) or []:
-        if o not in opt_keys:
+        if o not in opt_map:
             failures.append(f"task {t.get('name')!r} references missing option {o!r}")
-cjk_expected, cjk_labels = [], []
-def walk(v, key_hint=""):
+        elif opt_map[o].get("resource") != res:
+            failures.append(f"task {t.get('name')!r} ({res}) uses option {o!r} of {opt_map[o].get('resource')}")
+    if res == ["Bilibili (CN)"]:
+        base = next((b for b in base_cn["task"] if b["name"] == t["name"]), None)
+        if base is None or {k: v for k, v in t.items() if k != "resource"} != base:
+            failures.append(f"Bilibili task {t.get('name')!r} differs from original interface_cn.json")
+for k, v in opt_map.items():
+    res = v.get("resource")
+    if not isinstance(res, list) or len(res) != 1 or res[0] not in resources:
+        failures.append(f"option {k!r} must be filtered to one resource, got {res}")
+    elif res == ["Bilibili (CN)"]:
+        base = base_cn["option"].get(k)
+        if base is None or {kk: vv for kk, vv in v.items() if kk != "resource"} != base:
+            failures.append(f"Bilibili option {k!r} differs from original interface_cn.json")
+for k in base_cn["option"]:
+    if k not in opt_map:
+        failures.append(f"original Bilibili option {k!r} missing from interface.json")
+for t in base_cn["task"]:
+    if not any(x["name"] == t["name"] for x in iface.get("task", [])):
+        failures.append(f"original Bilibili task {t['name']!r} missing from interface.json")
+
+def walk(v, in_global):
     if isinstance(v, dict):
         for k, x in v.items():
-            if k == "expected":
+            if k == "expected" and in_global:
                 for s in strings_of(x):
                     if CJK.search(s):
-                        cjk_expected.append(s)
-            elif k == "name" and isinstance(x, str) and CJK.search(x):
-                cjk_labels.append(x)
+                        warnings.append(f"Global interface still has CJK expected {s!r}")
+            elif k == "name" and in_global and isinstance(x, str) and CJK.search(x):
+                warnings.append(f"Global interface still has CJK name {x!r}")
             if k == "pipeline_override" and isinstance(x, dict):
                 for node_name in x:
                     if node_name not in all_en_node_names:
                         failures.append(f"interface pipeline_override references unknown node {node_name!r}")
-            walk(x, k)
+            walk(x, in_global)
     elif isinstance(v, list):
         for i in v:
-            walk(i, key_hint)
-walk(iface)
-if cjk_expected:
-    warnings.append(f"interface.json still has {len(cjk_expected)} CJK expected strings: {sorted(set(cjk_expected))[:20]}")
-if cjk_labels:
-    warnings.append(f"interface.json still has {len(set(cjk_labels))} distinct CJK labels/names (GUI cosmetics): {sorted(set(cjk_labels))[:20]}")
+            walk(i, in_global)
+
+for t in iface.get("task", []):
+    walk(t, t.get("resource") == ["Global"])
+for k, v in opt_map.items():
+    walk({k: v}, v.get("resource") == ["Global"])
 
 # EN OCR model set present?
 model_dir = ROOT / "assets/resource_en/model/ocr"

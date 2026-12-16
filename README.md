@@ -21,8 +21,9 @@ An HBR automation helper built on the new Maa architecture
 
 > **English (Global) fork:** this branch adds a layered English resource overlay
 > (`assets/resource_en/`) for the global EN client — see
-> [docs/en-adaptation/README.md](docs/en-adaptation/README.md). Select the
-> `English (Global)` resource in the GUI.
+> [docs/en-adaptation/README.md](docs/en-adaptation/README.md). The GUI resource
+> selector offers `Bilibili (CN)` (the untouched original project) and `Global`
+> (the EN overlay, with EN tasks and options).
 
 ## Introduction
 
