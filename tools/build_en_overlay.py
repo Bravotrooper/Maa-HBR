@@ -487,7 +487,16 @@ def write_mapping_doc():
               "- Gift Box `Claim All` is grey with nothing to claim and OCR still reads it, so `GetGift`",
               "  is an And with a saturation gate: enabled pill S 125-140 (CN template), disabled S 38-51",
               "  (live frame). Only the disabled side has been observed on EN; the enabled side assumes",
-              "  the EN pill keeps the CN pink."]
+              "  the EN pill keeps the CN pink.",
+              "",
+              "## EN dialogue (story) UI, 2026-12-15", "",
+              "- There is no \"Tap screen to proceed\" hint on EN: the whole dialogue area is tappable,",
+              "  so `ClickScreen` cannot match and the bot cannot dismiss a single line. Not fixable",
+              "  by re-stringing; it needs a different marker (the top-right cluster) plus a fixed",
+              "  click target, and that must be tried on a throwaway scene, never mid-story.",
+              "- `SkipStory` does recognise on EN: its CN template matches the `>|` button at",
+              "  (1105,46,52,49). Whether clicking it completes the skip is untested (destructive).",
+              "- Cluster coordinates in 1280x720: `<` 957,69 | pause 1035,69 | `>|` 1123,69 | `>>` 1226,69."]
     out = ROOT / "docs" / "en-adaptation" / "string-mapping.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")
