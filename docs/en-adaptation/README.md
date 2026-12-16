@@ -78,10 +78,16 @@ Confirmed end to end and wired back into `tools/build_en_overlay.py`:
   (`Squads` in the pause dial). The exploration phase has no `Sortie`, so the
   CN `Sally` step is unreachable there; Esc closes the pause dial.
 
-Still unverified live: Reward Missions, the `StartFight`/AP/ticket dialog on EN
-wording, a full Story Maze farm cycle, and the end-of-battle results/Fight Again
-loop driven by the Arena task itself (both screens are pinned in the replay
-table).
+Still unverified live: the Reward Missions task end to end (its entry nodes now
+match the EN Missions screen, but the claim itself was not run), the
+`StartFight`/AP/ticket dialog on EN wording, and a full Story Maze farm cycle.
+Story Maze is blocked by account
+progress on the test account (Main Scenario only at Chapter 1 Day 6): Relive
+Memories lists just Prologue and Chapter 1, and entering the maze answers with
+"Unlocked by advancing in the Main Scenario". So the day/time screens
+(`SelectDay`, `SelectTime`, `StartFromTheMiddle`) have never been on screen; in
+addition `NextStory` re-fires while the centred chapter still matches its
+`expected`, so an unfinished account loops there instead of exiting.
 
 Known noise: `UseAPOrTickets` logs "templates or threshold is empty" on every
 loop of an Arena run. Its default template list is empty upstream; the node is

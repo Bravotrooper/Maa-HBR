@@ -36,7 +36,8 @@ Screens added from the 2026-12-15/16 live run:
   only the first (the availability line reads `1 free …` vs `0 free …`); both
   still match `TraverseLottery`, neither is the hub.
 - `memory_select.png` — Relive Memories chapter list; blind-OCR story nodes match,
-  `SkipStory`/`ExitWindow` do not.
+  `SkipStory`/`ExitWindow` do not. On the unfinished test account only Prologue
+  and Chapter 1 exist; the Story Maze day/time screens were never reachable.
 - `story_dialogue.png` — a story line with no "Tap screen to proceed" hint. Pins
   the fact that only the blind `Click` fallback advances it.
 - `hub_dialogue.png` — hub with the idle dialogue up: `AtHomepage` true through
