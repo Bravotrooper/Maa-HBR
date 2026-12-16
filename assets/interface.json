@@ -316,7 +316,7 @@
             ],
             "pipeline_override": {
                 "SelectStageType": {
-                    "expected": "Hyperbolic Time Arena",
+                    "expected": "Arena",
                     "next": [
                         "ArenaTraining",
                         "[JumpBack]SkipStory"

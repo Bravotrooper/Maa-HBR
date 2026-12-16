@@ -147,7 +147,10 @@ NODE_PATCHES = {
         "SelectBoss": {"replace": None},
         "SelectDungeonType": {"expected": ["Caverns of Cultivation", "Cultivation"]},
         "SelectDungeonLevel": {"expected": ["Caverns of Fire"]},
-        "ArenaTraining": {"expected": ["Arena Training", "Hyperbolic Time Arena"]},
+        # EN titles the arena training stage list "Basic Training" (top-left,
+        # capture 21-22); the CN label "Arena Training" did not match it, so
+        # Arena Training Farming stalled before clicking Sortie.
+        "ArenaTraining": {"expected": ["Basic Training", "Arena Training"]},
         "StartFight": {"expected": ["Fight", "Squad Formation", "Challenge"]},
         "AtConfirmConsumeRate": {"expected": ["Reward", "Rate"]},
         # EN "Recover Life Point(s)" modal: button "Use Lifestones" (CN
@@ -225,7 +228,10 @@ IFACE_EXPECTED = {
     "宝珠迷宫": "Oubliette of Tears",
     "圣环之庭": "Gardens of Sacred Rings",
     "B46-B50": "L46~L50",
-    "竞技场": "Hyperbolic Time Arena",
+    # CN 竞技场 = EN Arena (the arena training mode); "Hyperbolic Time Arena"
+    # is CN 时之修炼场, a different mode. Mapping 竞技场 to Hyperbolic Time
+    # Arena sent Arena Training Farming's SelectStageType at the wrong entry.
+    "竞技场": "Arena",
     "出击": "Sortie",
     "追溯过去": "Flashback",
     "第二章": "Chapter 2",
@@ -419,6 +425,13 @@ def patch_interface():
                 walk(i)
     walk(iface)
     # EN-specific option overrides that depend on a concrete EN screen.
+    # interface.json is already translated in place, so the corrected 竞技场
+    # mapping above cannot reach the English string written by earlier runs.
+    for t in iface.get("task", []):
+        if t.get("name") == "Arena Training Farming":
+            stage = t.get("pipeline_override", {}).get("SelectStageType")
+            if isinstance(stage, dict):
+                stage["expected"] = "Arena"
     for case in iface.get("option", {}).get("Stamina / Ticket", {}).get("cases", []):
         if case.get("name") == "Stamina (use backup if insufficient)":
             case["pipeline_override"]["ConsumeAPStones"] = {"all_of": [
@@ -548,6 +561,18 @@ def write_mapping_doc():
               "  (208,23 / 220,24); IsAutoOn/Full/EndFight/Sally/ClickScreen/SkipStory/GiveUp all",
               "  miss. `Withdraw` is only the keyboard hint at (650,678), so GiveUp does not",
               "  take it. The tutorial tip has no ClickScreen string; dismissing it is unhandled.",
+              "- Arena training stage list (capture 21-22): header `Basic Training` (105,3) with",
+              "  clear count 2/5, rows Beginner Lv. 1/2/3 (Slash/Pierce/Crush), pink `Sortie`",
+              "  button at (878,610). ArenaTraining now expects Basic Training / Arena Training;",
+              "  Arena Training Farming's StartFight override (`Sortie`, roi 277,411,1000,265)",
+              "  hits that button, and base Sally (`Sortie`) also hits it. SelectStageType for",
+              "  that task is now `Arena` (was Hyperbolic Time Arena, a CN->EN mix-up: CN 竞技场",
+              "  is Arena; Hyperbolic Time Arena is CN 时之修炼场). GoBack's CN arrow template",
+              "  does NOT match this screen's back arrow. Base SelectStageType/SelectBoss/",
+              "  SelectOrbBoss/SelectLevel (no expected) and HasSelectedUnit/SelectUnit/",
+              "  HasSelectedArtsBattleUnit (no expected) false-hit here without their task/",
+              "  option overrides; with Squad=1, HasSelectedUnit expects 01 and misses.",
+              "  The screen after Sortie and the list containing the `Arena` entry are unseen.",
               ""]
     out = ROOT / "docs" / "en-adaptation" / "string-mapping.md"
     out.parent.mkdir(parents=True, exist_ok=True)

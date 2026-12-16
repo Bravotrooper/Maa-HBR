@@ -21,3 +21,6 @@ The same disabled/enabled pair exists for `GetReward` (`missions_milestones.png`
 an enabled prompt). `battle_tutorial.png` / `battle.png` pin the in-battle `Auto` read
 and the nodes that must stay off on the battle HUD; `main_scenario_radial.png` pins
 the EN Main Scenario radial menu and `settings.png` the Settings overlay.
+`basic_training.png` pins the EN Arena training stage list; its entry also names
+`task` + `options` so the replay merges the task/option `pipeline_override` exactly
+as the runtime does (`Arena Training Farming` + `Squad: 1`).

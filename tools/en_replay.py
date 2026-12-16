@@ -92,6 +92,24 @@ def describe(reco):
     return f"{reco.algorithm} hit={reco.hit} box={reco.box}{bit}"
 
 
+def task_overrides(task_name, options):
+    """pipeline_override of an interface task plus chosen option cases."""
+    if not task_name:
+        return {}
+    iface = json.loads((ROOT / "assets/interface.json").read_text(encoding="utf-8"))
+    task = next(t for t in iface["task"] if t["name"] == task_name)
+    patches = [task.get("pipeline_override") or {}]
+    for opt_name, case_name in (options or {}).items():
+        case = next(c for c in iface["option"][opt_name]["cases"]
+                    if c["name"] == case_name)
+        patches.append(case.get("pipeline_override") or {})
+    merged = {}
+    for patch in patches:
+        for node, keys in patch.items():
+            merged.setdefault(node, {}).update(keys)
+    return merged
+
+
 def main():
     nodes = load_nodes()
     tasker = make_tasker()
@@ -101,8 +119,10 @@ def main():
         bad = 0
         for case in table:
             img = np.asarray(Image.open(ROOT / case["image"]).convert("RGB"))
+            overrides = task_overrides(case.get("task"), case.get("options"))
             for node_name, want in case["expect"].items():
-                reco = run(tasker, nodes[node_name], img)
+                node = {**nodes[node_name], **overrides.get(node_name, {})}
+                reco = run(tasker, node, img)
                 ok = bool(reco.hit) == want
                 bad += not ok
                 print(f"{'PASS' if ok else 'FAIL'} {Path(case['image']).name} {node_name} want={want} {describe(reco)}")

@@ -163,5 +163,26 @@
       "MainStory": false,
       "AtHomepage": false
     }
+  },
+  {
+    "image": "tests/screens/basic_training.png",
+    "task": "Arena Training Farming",
+    "options": {
+      "Squad": "1"
+    },
+    "expect": {
+      "ArenaTraining": true,
+      "StartFight": true,
+      "Sally": true,
+      "SelectStageType": false,
+      "HasSelectedUnit": false,
+      "SelectUnit": false,
+      "GiveUp": false,
+      "GoBack": false,
+      "AtHomepage": false,
+      "MainStory": false,
+      "Mission": false,
+      "ExitWindow": false
+    }
   }
 ]

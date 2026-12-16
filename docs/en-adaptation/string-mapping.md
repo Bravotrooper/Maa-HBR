@@ -53,7 +53,7 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - `Battle.json:SelectOrbBossType` -> ['Orb Boss', 'OrbBoss']
 - `Battle.json:SelectDungeonType` -> ['Caverns of Cultivation', 'Cultivation']
 - `Battle.json:SelectDungeonLevel` -> ['Caverns of Fire']
-- `Battle.json:ArenaTraining` -> ['Arena Training', 'Hyperbolic Time Arena']
+- `Battle.json:ArenaTraining` -> ['Basic Training', 'Arena Training']
 - `Battle.json:StartFight` -> ['Fight', 'Squad Formation', 'Challenge']
 - `Battle.json:AtConfirmConsumeRate` -> ['Reward', 'Rate']
 - `Battle.json:ApNotEnough` -> ['Insufficient Stamina', 'Not Enough Stamina', 'Out of Stamina']
@@ -91,7 +91,7 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - `宝珠迷宫` -> `Oubliette of Tears`
 - `圣环之庭` -> `Gardens of Sacred Rings`
 - `B46-B50` -> `L46~L50`
-- `竞技场` -> `Hyperbolic Time Arena`
+- `竞技场` -> `Arena`
 - `出击` -> `Sortie`
 - `追溯过去` -> `Flashback`
 - `第二章` -> `Chapter 2`
@@ -216,4 +216,16 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
   (208,23 / 220,24); IsAutoOn/Full/EndFight/Sally/ClickScreen/SkipStory/GiveUp all
   miss. `Withdraw` is only the keyboard hint at (650,678), so GiveUp does not
   take it. The tutorial tip has no ClickScreen string; dismissing it is unhandled.
+- Arena training stage list (capture 21-22): header `Basic Training` (105,3) with
+  clear count 2/5, rows Beginner Lv. 1/2/3 (Slash/Pierce/Crush), pink `Sortie`
+  button at (878,610). ArenaTraining now expects Basic Training / Arena Training;
+  Arena Training Farming's StartFight override (`Sortie`, roi 277,411,1000,265)
+  hits that button, and base Sally (`Sortie`) also hits it. SelectStageType for
+  that task is now `Arena` (was Hyperbolic Time Arena, a CN->EN mix-up: CN 竞技场
+  is Arena; Hyperbolic Time Arena is CN 时之修炼场). GoBack's CN arrow template
+  does NOT match this screen's back arrow. Base SelectStageType/SelectBoss/
+  SelectOrbBoss/SelectLevel (no expected) and HasSelectedUnit/SelectUnit/
+  HasSelectedArtsBattleUnit (no expected) false-hit here without their task/
+  option overrides; with Squad=1, HasSelectedUnit expects 01 and misses.
+  The screen after Sortie and the list containing the `Arena` entry are unseen.
 

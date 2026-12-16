@@ -53,7 +53,7 @@ def test_key_node_translations():
     # shorter string still matches the longer one, so this is the LIVE value.
     assert "Mission" in en_pipeline("Mission.json")["Mission"]["expected"]
     assert "Gift Box" in en_pipeline("Gift.json")["GiftBox"]["expected"]
-    assert "Hyperbolic Time Arena" in en_pipeline("Battle.json")["ArenaTraining"]["expected"]
+    assert "Basic Training" in en_pipeline("Battle.json")["ArenaTraining"]["expected"]
 
 
 def test_en_screen_wiring():
@@ -71,6 +71,10 @@ def test_en_screen_wiring():
     assert maze["expected"] == "Relive Memories"
     backup = iface["option"]["Stamina / Ticket"]["cases"][1]["pipeline_override"]["ConsumeAPStones"]
     assert backup["all_of"][0]["expected"] == ["Use Reserve Life Points"]
+    assert battle["ArenaTraining"]["expected"] == ["Basic Training", "Arena Training"]
+    arena = next(t for t in iface["task"] if t["name"] == "Arena Training Farming")
+    assert arena["pipeline_override"]["SelectStageType"]["expected"] == "Arena"
+    assert arena["pipeline_override"]["StartFight"]["expected"] == "Sortie"
 
 
 def test_space_normalization_replace_pairs():

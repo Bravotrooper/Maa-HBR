@@ -388,8 +388,8 @@
     "ArenaTraining": {
         "recognition": "OCR",
         "expected": [
-            "Arena Training",
-            "Hyperbolic Time Arena"
+            "Basic Training",
+            "Arena Training"
         ],
         "action": "Click",
         "next": [
@@ -398,12 +398,12 @@
         ],
         "replace": [
             [
-                "ArenaTraining",
-                "Arena Training"
+                "BasicTraining",
+                "Basic Training"
             ],
             [
-                "HyperbolicTimeArena",
-                "Hyperbolic Time Arena"
+                "ArenaTraining",
+                "Arena Training"
             ]
         ]
     },
