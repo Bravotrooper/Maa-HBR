@@ -443,6 +443,9 @@ enc_temp_folder/*
 deps
 build
 install
+# MFAAvalonia release, downloaded by CI into MFA/ before packaging
+MFA
+MFA
 
 # Tools
 tools/ImageCropper/**/*.png
