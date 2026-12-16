@@ -10,6 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CJK = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
+# Must match EXTRA_NODES in tools/build_en_overlay.py.
+EN_EXTRA_NODES = {"Gift.json": {"GiftMenu"}}
 
 
 def load(p):
@@ -35,7 +37,10 @@ def test_node_parity_with_cn():
     for pf in sorted((ROOT / "assets/resource_en/pipeline").glob("*.json")):
         cn = load(ROOT / "assets/resource/pipeline" / pf.name)
         en = load(pf)
-        assert set(en) == set(cn), pf.name
+        # EN may add a node where the Global client needs an extra hop; nothing
+        # else may drift from CN, and no CN node may go missing.
+        assert set(cn) - set(en) == set(), pf.name
+        assert set(en) - set(cn) <= EN_EXTRA_NODES.get(pf.name, set()), pf.name
 
 
 def test_no_cjk_expected_in_en_pipelines():
@@ -69,7 +74,14 @@ def test_space_normalization_replace_pairs():
 def test_text_templates_converted_to_ocr():
     assert en_pipeline("Mission.json")["WeeklyMission"]["recognition"] == "OCR"
     assert "template" not in en_pipeline("Mission.json")["WeeklyMission"]
-    assert en_pipeline("Gift.json")["GetGift"]["recognition"] == "OCR"
+    getgift = en_pipeline("Gift.json")["GetGift"]
+    # CN matched a text template; EN reads the label, and gates on the pill colour
+    # so a greyed-out Claim All cannot match (same shape as Mission:GetReward).
+    assert getgift["recognition"] == "And"
+    assert "template" not in getgift
+    assert any(s.get("recognition") == "OCR" and "Claim" in (s.get("expected") or [])
+               for s in getgift["all_of"])
+    assert any(s.get("recognition") == "ColorMatch" for s in getgift["all_of"])
     assert en_pipeline("General.json")["LoginButton"]["recognition"] == "OCR"
     assert en_pipeline("Lottery.json")["FreeLottery"]["recognition"] == "OCR"
 

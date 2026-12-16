@@ -12,6 +12,6 @@ To add one:
 3. Add an entry to `replay.json` with the nodes that must match and must not match.
 4. Run the table; every line prints the box and text it actually found.
 
-`Gift` on `home.png` is the reason negatives are in the table: the CN node expects a
-Gift button on the hub, and the EN hub has none, so the assertion records that the
-node cannot match there.
+`GetGift` on `giftbox_empty.png` is the reason negatives are in the table: the gift
+box with nothing to claim still draws `Claim All` (grey), OCR still reads the label,
+and the node must refuse it anyway — otherwise it clicks a dead pill forever.

@@ -5,7 +5,18 @@
             "AtHomepage": true,
             "EndHomepage": true,
             "Mission": true,
-            "Gift": false
+            "Gift": true,
+            "GiftMenu": false
+        }
+    },
+    {
+        "image": "tests/screens/giftbox_empty.png",
+        "expect": {
+            "GiftBox": true,
+            "GetGift": false,
+            "GiftMenu": false,
+            "Gift": false,
+            "AtHomepage": false
         }
     },
     {

@@ -54,9 +54,33 @@ NODE_PATCHES = {
         "GetCommonReward": {"expected": ["Claim"]},
     },
     "Gift.json": {
-        "Gift": {"expected": ["Gift"]},
+        # The EN hub has no gift button: gifts live behind the Menu dial
+        # (verified on the live client 2026-12-15: Menu -> Gift -> Gift Box).
+        # `Gift` therefore opens the Menu, and the EN-only `GiftMenu` node takes
+        # the dial entry -- see EXTRA_NODES.
+        "Gift": {"recognition": "OCR", "roi": [56, 595, 97, 92],
+                 "expected": ["Menu"], "next": ["GiftMenu", "Gift"]},
         "GiftBox": {"expected": ["Gift Box"]},
-        "GetGift": {"recognition": "OCR", "expected": ["Claim", "Receive"], "template": None},
+        # "Claim All" is drawn grey with nothing to claim and OCR still reads it,
+        # so an OCR-only node would click a dead pill forever (the Mission:GetReward
+        # bug). Gate on the pill fill: enabled S 125-140, disabled S 38-51.
+        "GetGift": {
+            "recognition": "And",
+            "action": "Click",
+            "post_wait_freezes": 500,
+            "template": None,
+            "expected": None,
+            "roi": None,
+            "all_of": [
+                {"recognition": "OCR", "expected": ["Claim", "Receive"],
+                 "roi": [987, 606, 242, 55]},
+                {"recognition": "ColorMatch", "method": 40,
+                 "roi": [987, 606, 242, 55],
+                 "lower": [0, 80, 60], "upper": [179, 255, 255],
+                 "count": 150},
+            ],
+            "box_index": 0,
+        },
         "GetConfirm": {"expected": ["Claim"]},
         "GetCancel": {"expected": ["Cancel"]},
         "HasWeeklyFreeGift": {"expected": ["Free Gift"]},
@@ -149,6 +173,27 @@ NODE_PATCHES = {
         "NextTimePeriod": {"expected": ["Next Period"]},
         "RunRight": {"expected": ["Proceed"]},
         "RunLeft": {"expected": ["Proceed"]},
+    },
+}
+
+# Nodes that exist only on EN. The Global client moves a few entries off the hub
+# onto the Menu dial, so the CN chain needs one extra hop; the node-name parity
+# check allows exactly these.
+EXTRA_NODES = {
+    "Gift.json": {
+        "GiftMenu": {
+            "recognition": "OCR",
+            # Dial entry for the gift box: icon centres at ~(659,408) and the
+            # label reads at ~(684,468) in 1280x720 pipeline space (mapped from a
+            # live 1926x1131 capture, cross-checked against ExitMenu's ROI).
+            # OCR the label (the reliable half), click up into the icon.
+            "roi": [640, 440, 110, 60],
+            "expected": ["Gift"],
+            "action": "Click",
+            "target_offset": [0, -30, 0, 0],
+            "post_wait_freezes": 800,
+            "next": ["GiftBox", "GiftMenu"],
+        }
     },
 }
 
@@ -295,6 +340,11 @@ def build_pipelines():
                 else:
                     data[node_name][k] = v
             changed += 1
+        for node_name, node in EXTRA_NODES.get(pf.name, {}).items():
+            if node_name in data:
+                raise SystemExit(f"extra node collides with CN node: {pf.name}:{node_name}")
+            data[node_name] = node
+            changed += 1
         # en PP-OCR rec has no space glyph: normalize nospace->spaced via `replace`
         # (same mechanism CN pipeline uses for "AUTO OFF"). Skip regex-y expecteds.
         for node_name, node in data.items():
@@ -427,7 +477,17 @@ def write_mapping_doc():
               "- Event status text (Open/Now Open), Featured tab, Event Prism Battle entry",
               "- Baseball node (SkipBaseball), ClickScreen second alternative, Challenge button",
               "- Template-retained nodes: AtHomepage/AtHomePage2, TopLevel crops, TimeTrainingArena icon, Consume* icons",
-              "- EN boss names on select screens (core name without [Vision] prefix assumed)"]
+              "- EN boss names on select screens (core name without [Vision] prefix assumed)",
+              "",
+              "## EN layout changes (verified on the live client, 2026-12-15)", "",
+              "- Gift has no hub button on EN: it hangs off the Menu dial (Menu -> Gift -> Gift Box).",
+              "  `Gift` now opens the Menu and the EN-only `GiftMenu` node takes the dial entry.",
+              "  Dial coordinates (icon ~659,408 / label ~684,468) were mapped from a live capture",
+              "  and cross-checked against ExitMenu's ROI, but the click itself is still unclicked.",
+              "- Gift Box `Claim All` is grey with nothing to claim and OCR still reads it, so `GetGift`",
+              "  is an And with a saturation gate: enabled pill S 125-140 (CN template), disabled S 38-51",
+              "  (live frame). Only the disabled side has been observed on EN; the enabled side assumes",
+              "  the EN pill keeps the CN pink."]
     out = ROOT / "docs" / "en-adaptation" / "string-mapping.md"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(lines) + "\n", encoding="utf-8")

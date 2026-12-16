@@ -20,9 +20,8 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - `General.json:SkipTimeLimitShop` -> ['Limited-Time Shop', 'Limited Shop', 'Shop']
 - `General.json:SkipBaseball` -> ['Bunt', 'Hit and Run']
 - `General.json:GetCommonReward` -> ['Claim']
-- `Gift.json:Gift` -> ['Gift']
+- `Gift.json:Gift` -> ['Menu']
 - `Gift.json:GiftBox` -> ['Gift Box']
-- `Gift.json:GetGift` -> ['Claim', 'Receive']
 - `Gift.json:GetConfirm` -> ['Claim']
 - `Gift.json:GetCancel` -> ['Cancel']
 - `Gift.json:HasWeeklyFreeGift` -> ['Free Gift']
@@ -162,3 +161,14 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - Baseball node (SkipBaseball), ClickScreen second alternative, Challenge button
 - Template-retained nodes: AtHomepage/AtHomePage2, TopLevel crops, TimeTrainingArena icon, Consume* icons
 - EN boss names on select screens (core name without [Vision] prefix assumed)
+
+## EN layout changes (verified on the live client, 2026-12-15)
+
+- Gift has no hub button on EN: it hangs off the Menu dial (Menu -> Gift -> Gift Box).
+  `Gift` now opens the Menu and the EN-only `GiftMenu` node takes the dial entry.
+  Dial coordinates (icon ~659,408 / label ~684,468) were mapped from a live capture
+  and cross-checked against ExitMenu's ROI, but the click itself is still unclicked.
+- Gift Box `Claim All` is grey with nothing to claim and OCR still reads it, so `GetGift`
+  is an And with a saturation gate: enabled pill S 125-140 (CN template), disabled S 38-51
+  (live frame). Only the disabled side has been observed on EN; the enabled side assumes
+  the EN pill keeps the CN pink.
