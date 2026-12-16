@@ -83,6 +83,11 @@ wording, a full Story Maze farm cycle, and the end-of-battle results/Fight Again
 loop driven by the Arena task itself (both screens are pinned in the replay
 table).
 
+Known noise: `UseAPOrTickets` logs "templates or threshold is empty" on every
+loop of an Arena run. Its default template list is empty upstream; the node is
+harmless on zero-cost stages, and the real AP-consuming dialog is the unverified
+part above.
+
 ## Phase 4: live debug loop (needs the EN client on screen)
 
 Run Maa-HBR.exe, select resource `English (Global)`, controller `PC`

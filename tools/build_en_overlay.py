@@ -214,7 +214,12 @@ NODE_PATCHES = {
                          "target": [944, 140, 12, 12]},
         "LimitedTimeMission": {"recognition": "OCR", "expected": ["Event"], "template": None, "threshold": None},
         "BackToHomepage": {"recognition": "OCR", "expected": ["Limited-Time", "Limited Time", "Limited"], "template": None, "threshold": None},
-        "EnterRewardMission": {"expected": ["Reward Missions", "Bonus Missions", "Incentive Missions"]},
+        # EN has no aggregate "Reward Missions" screen (the string does not exist
+        # in the EN client; the Missions screen only has Daily/Weekly/Milestones/
+        # Challenges/Event/Limited Time tabs). The reward task therefore lands on
+        # the Missions screen itself: match its title, then GetReward1 claims the
+        # visible tab ("Claim All"). EN's per-tab claim means one tab per run.
+        "EnterRewardMission": {"expected": ["Reward Missions", "Bonus Missions", "Incentive Missions", "Missions"]},
         "GetReward1": {"recognition": "OCR", "expected": ["Claim", "Receive"], "template": None},
     },
     "Battle.json": {

@@ -296,7 +296,8 @@
         "expected": [
             "Reward Missions",
             "Bonus Missions",
-            "Incentive Missions"
+            "Incentive Missions",
+            "Missions"
         ],
         "next": [
             "NoReward",

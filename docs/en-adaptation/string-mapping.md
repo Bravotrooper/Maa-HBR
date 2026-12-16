@@ -44,7 +44,7 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - `Mission.json:EventMission` -> ['Challenge']
 - `Mission.json:LimitedTimeMission` -> ['Event']
 - `Mission.json:BackToHomepage` -> ['Limited-Time', 'Limited Time', 'Limited']
-- `Mission.json:EnterRewardMission` -> ['Reward Missions', 'Bonus Missions', 'Incentive Missions']
+- `Mission.json:EnterRewardMission` -> ['Reward Missions', 'Bonus Missions', 'Incentive Missions', 'Missions']
 - `Mission.json:GetReward1` -> ['Claim', 'Receive']
 - `Battle.json:MainStory` -> ['Story', 'Main Story', 'Scenario', 'Scenari']
 - `Battle.json:Event` -> ['Event']
