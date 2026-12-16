@@ -85,22 +85,22 @@
     "EndHomepage": {
         "recognition": "OCR",
         "roi": [
-            1040,
+            40,
             600,
-            230,
-            110
+            140,
+            100
         ],
         "expected": [
-            "HOME"
+            "Menu"
         ]
     },
     "AtHomepage": {
         "recognition": "OCR",
         "roi": [
-            1040,
+            40,
             600,
-            230,
-            110
+            140,
+            100
         ],
         "next": [
             "SkipHomepageDialogue",
@@ -109,7 +109,7 @@
             "[JumpBack]GoBack"
         ],
         "expected": [
-            "HOME"
+            "Menu"
         ]
     },
     "GoBack": {

@@ -12,6 +12,7 @@ To add one:
 3. Add an entry to `replay.json` with the nodes that must match and must not match.
 4. Run the table; every line prints the box and text it actually found.
 
-`GetGift` on `giftbox_empty.png` is the reason negatives are in the table: the gift
-box with nothing to claim still draws `Claim All` (grey), OCR still reads the label,
-and the node must refuse it anyway — otherwise it clicks a dead pill forever.
+`GetGift` is the reason negatives are in the table: on `giftbox_empty.png` the gift box
+with nothing to claim still draws `Claim All` (grey), OCR still reads the label, and
+the node must refuse it anyway — otherwise it clicks a dead pill forever.
+`giftbox_full.png` is its positive twin: same node, same roi, enabled pink pill, hits.

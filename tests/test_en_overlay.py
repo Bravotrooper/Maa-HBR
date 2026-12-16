@@ -10,8 +10,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CJK = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
-# Must match EXTRA_NODES in tools/build_en_overlay.py.
-EN_EXTRA_NODES = {"Gift.json": {"GiftMenu"}}
 
 
 def load(p):
@@ -37,10 +35,7 @@ def test_node_parity_with_cn():
     for pf in sorted((ROOT / "assets/resource_en/pipeline").glob("*.json")):
         cn = load(ROOT / "assets/resource/pipeline" / pf.name)
         en = load(pf)
-        # EN may add a node where the Global client needs an extra hop; nothing
-        # else may drift from CN, and no CN node may go missing.
-        assert set(cn) - set(en) == set(), pf.name
-        assert set(en) - set(cn) <= EN_EXTRA_NODES.get(pf.name, set()), pf.name
+        assert set(en) == set(cn), pf.name
 
 
 def test_no_cjk_expected_in_en_pipelines():

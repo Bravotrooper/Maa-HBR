@@ -5,8 +5,27 @@
             "AtHomepage": true,
             "EndHomepage": true,
             "Mission": true,
+            "Gift": false
+        }
+    },
+    {
+        "image": "tests/screens/hub_early.png",
+        "expect": {
+            "AtHomepage": true,
+            "EndHomepage": true,
             "Gift": true,
-            "GiftMenu": false
+            "Mission": true,
+            "GiftBox": false,
+            "GetGift": false,
+            "HasWeeklyFreeGift": false
+        }
+    },
+    {
+        "image": "tests/screens/menu_dial.png",
+        "expect": {
+            "AtHomepage": false,
+            "Gift": false,
+            "GiftBox": false
         }
     },
     {
@@ -14,9 +33,26 @@
         "expect": {
             "GiftBox": true,
             "GetGift": false,
-            "GiftMenu": false,
             "Gift": false,
             "AtHomepage": false
+        }
+    },
+    {
+        "image": "tests/screens/giftbox_full.png",
+        "expect": {
+            "GiftBox": true,
+            "GetGift": true,
+            "Gift": false,
+            "AtHomepage": false
+        }
+    },
+    {
+        "image": "tests/screens/acquired.png",
+        "expect": {
+            "ClickScreen": true,
+            "AtHomepage": false,
+            "GiftBox": false,
+            "GetGift": false
         }
     },
     {

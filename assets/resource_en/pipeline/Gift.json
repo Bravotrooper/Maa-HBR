@@ -3,17 +3,17 @@
         "recognition": "OCR",
         "action": "Click",
         "roi": [
-            56,
-            595,
-            97,
-            92
+            207,
+            557,
+            178,
+            163
         ],
         "expected": [
-            "Menu"
+            "Gift"
         ],
         "post_wait_freezes": 500,
         "next": [
-            "GiftMenu",
+            "GiftBox",
             "Gift"
         ]
     },
@@ -201,30 +201,6 @@
         "next": [
             "ConfirmPurchase",
             "GoBackHomepage"
-        ]
-    },
-    "GiftMenu": {
-        "recognition": "OCR",
-        "roi": [
-            640,
-            440,
-            110,
-            60
-        ],
-        "expected": [
-            "Gift"
-        ],
-        "action": "Click",
-        "target_offset": [
-            0,
-            -30,
-            0,
-            0
-        ],
-        "post_wait_freezes": 800,
-        "next": [
-            "GiftBox",
-            "GiftMenu"
         ]
     }
 }

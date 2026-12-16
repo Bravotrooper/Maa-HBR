@@ -9,8 +9,8 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - `General.json:AcceptAgreement` -> ['Agree']
 - `General.json:Login` -> ['Tap to Start', 'BURNS', 'HEAVEN']
 - `General.json:LoginButton` -> ['Tap to Start', 'BURNS', 'HEAVEN']
-- `General.json:AtHomepage` -> ['HOME']
-- `General.json:EndHomepage` -> ['HOME']
+- `General.json:AtHomepage` -> ['Menu']
+- `General.json:EndHomepage` -> ['Menu']
 - `General.json:HomepageButton` -> ['HOME']
 - `General.json:ClickScreen` -> ['Tap screen to proceed', 'Tap to Start']
 - `General.json:Menu` -> ['Menu']
@@ -20,7 +20,7 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 - `General.json:SkipTimeLimitShop` -> ['Limited-Time Shop', 'Limited Shop', 'Shop']
 - `General.json:SkipBaseball` -> ['Bunt', 'Hit and Run']
 - `General.json:GetCommonReward` -> ['Claim']
-- `Gift.json:Gift` -> ['Menu']
+- `Gift.json:Gift` -> ['Gift']
 - `Gift.json:GiftBox` -> ['Gift Box']
 - `Gift.json:GetConfirm` -> ['Claim']
 - `Gift.json:GetCancel` -> ['Cancel']
@@ -164,21 +164,24 @@ M = MasterLocalize.json label; C = candidate, UNVERIFIED against the live EN UI 
 
 ## EN layout changes (verified on the live client, 2026-12-15)
 
-- Gift has no hub button on EN: it hangs off the Menu dial (Menu -> Gift -> Gift Box).
-  `Gift` now opens the Menu and the EN-only `GiftMenu` node takes the dial entry.
-  Dial coordinates (icon ~659,408 / label ~684,468) were mapped from a live capture
-  and cross-checked against ExitMenu's ROI, but the click itself is still unclicked.
-- Gift Box `Claim All` is grey with nothing to claim and OCR still reads it, so `GetGift`
-  is an And with a saturation gate: enabled pill S 125-140 (CN template), disabled S 38-51
-  (live frame). Only the disabled side has been observed on EN; the enabled side assumes
-  the EN pill keeps the CN pink.
-
-## EN dialogue (story) UI, 2026-12-15
-
-- There is no "Tap screen to proceed" hint on EN: the whole dialogue area is tappable,
-  so `ClickScreen` cannot match and the bot cannot dismiss a single line. Not fixable
-  by re-stringing; it needs a different marker (the top-right cluster) plus a fixed
-  click target, and that must be tried on a throwaway scene, never mid-story.
-- `SkipStory` does recognise on EN: its CN template matches the `>|` button at
-  (1105,46,52,49). Whether clicking it completes the skip is untested (destructive).
-- Cluster coordinates in 1280x720: `<` 957,69 | pause 1035,69 | `>|` 1123,69 | `>>` 1226,69.
+- Hub variants: the early hub (Main Scenario Chapter 1 Day 4) shows the bottom bar
+  Menu 57,637 | Recruit 158,636 | Gift 276,636 | Missions 357,637, Battles 968,637,
+  Extras 1182,636, and no HOME button. The other hub variant shows Menu 90,658 |
+  Missions 280,655 with a HOME button bottom-right. AtHomepage/EndHomepage key on the
+  bottom-left `Menu` button (roi 40,600,140,100): both variants show it, the Menu dial
+  does not.
+- Gift: the CN node works unchanged on EN. Its roi [207,557,178,163] covers the early
+  hub's Gift button at 276,636; the other hub variant has no Gift label there, so the
+  node simply does not match on it. (The Menu dial also has a Gift entry, unused.)
+- Gift Box `Claim All`: OCR reads the label whether or not anything is claimable, so
+  `GetGift` is an And with a saturation gate. Live frames: enabled pill 8567 px with
+  S>=80 (CN template S 125-140); empty box 0 px (S 38-51, max 51). Both verified.
+- ClickScreen: EN has no "Tap screen to proceed" in dialogue (the whole box is
+  tappable), but the string DOES appear on the memoria/acquire overlay under
+  "SS[...] Acquired", so ClickScreen still handles reward popups and still cannot
+  dismiss a dialogue line.
+- SkipStory's CN template matches the EN dialogue `>|` button at (1105,46,52,49);
+  clicking it through is untested (destructive to story).
+- Dialogue cluster in 1280x720: `<` 957,69 | pause 1035,69 | `>|` 1123,69 | `>>` 1226,69;
+  the hub/Garden dialogue row has 8 buttons (back, cat/home, frame, log, gear, pause,
+  skip, fast-forward).

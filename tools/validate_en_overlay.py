@@ -13,9 +13,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CJK = re.compile(r"[\u4e00-\u9fff\u3400-\u4dbf]")
-# Nodes the EN overlay adds on purpose; must match EXTRA_NODES in
-# tools/build_en_overlay.py (the parity check below allows only these).
-EN_EXTRA_NODES = {"Gift.json": {"GiftMenu"}}
 failures = []
 warnings = []
 
@@ -37,10 +34,8 @@ en_nodes = {}
 for pf in sorted((ROOT / "assets/resource_en/pipeline").glob("*.json")):
     en = load(pf)
     cn = load(ROOT / "assets/resource/pipeline" / pf.name)
-    missing = set(cn) - set(en)
-    extra = set(en) - set(cn)
-    if missing or extra - EN_EXTRA_NODES.get(pf.name, set()):
-        failures.append(f"{pf.name}: node set differs from CN (missing={missing}, unexpected extra={extra - EN_EXTRA_NODES.get(pf.name, set())})")
+    if set(en) != set(cn):
+        failures.append(f"{pf.name}: node set differs from CN (missing={set(cn)-set(en)}, extra={set(en)-set(cn)})")
     en_nodes[pf.name] = set(en)
     for node_name, node in en.items():
         for s in strings_of(node.get("expected", [])):
