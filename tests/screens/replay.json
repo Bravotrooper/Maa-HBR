@@ -1,0 +1,41 @@
+[
+    {
+        "image": "tests/screens/home.png",
+        "expect": {
+            "AtHomepage": true,
+            "EndHomepage": true,
+            "Mission": true,
+            "Gift": false
+        }
+    },
+    {
+        "image": "tests/screens/missions_daily.png",
+        "expect": {
+            "Mission": false,
+            "ConfirmAtDailyMission": true,
+            "WeeklyMission": true,
+            "ChallengeMission": true,
+            "EventMission": true,
+            "LimitedTimeMission": true,
+            "GetReward": false,
+            "AtHomepage": false
+        }
+    },
+    {
+        "image": "tests/screens/missions_monthly.png",
+        "expect": {
+            "DailyMission": true,
+            "Mission": false,
+            "GetReward": false,
+            "AtHomepage": false
+        }
+    },
+    {
+        "image": "tests/screens/missions_milestones.png",
+        "expect": {
+            "ConfirmAtDailyMission": true,
+            "ChallengeMission": true,
+            "GetReward": false
+        }
+    }
+]

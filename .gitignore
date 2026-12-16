@@ -450,3 +450,6 @@ tools/ImageCropper/**/*.png
 .nicegui
 **/config/
 debug
+
+# EN replay captures (tests/screens/README.md)
+tests/screens/*.png

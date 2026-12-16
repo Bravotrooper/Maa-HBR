@@ -59,6 +59,27 @@ tab names, mission tab names, AP dialog wording, auto-sweep buttons, Arts
 Battle stage-list format, retained CN templates). Fix those from debug
 screenshots of the real EN UI — do not guess.
 
+### Replay saved screens instead of re-running the task
+
+Most failures are recognition, not actions, and recognition needs no game:
+save a screenshot, then ask the pipeline's own recognizer what it sees. Both
+run offline in about a second.
+
+```bash
+python tools/en_ocr_debug.py shot.png            # every OCR box: text, box, score
+python tools/en_replay.py shot.png GetReward     # one node: hit, box, sub-results
+python tools/en_replay.py --table tests/screens/replay.json
+```
+
+The table is the drift gate: `tests/screens/replay.json` asserts which nodes must
+match (and must *not* match) on each saved screen, and exits 1 on any change.
+Screenshots stay out of git (encoding for these tools needs a capture from the
+game); `tests/screens/README.md` says how to add one.
+
+A live task run clicks, and a story scene is the one screen where that is
+destructive — advance it in the game, never through the bot. `run_maa_test.py`
+refuses to start unless the homepage marker matches.
+
 ## Cosmetic leftovers
 
 Task/option/boss labels and task descriptions in `interface.json` are fully
