@@ -1,26 +1,26 @@
-name: 其他问题
-description: 任何其他问题
+name: Other question
+description: Anything else.
 labels: []
 body:
   - type: checkboxes
     id: check
     attributes:
-      label: 是否已经存在相同issue?
-      description: 请搜索Issues查看是否已经存在描述了你要提出的bug的issue.
+      label: Is there an existing issue for this?
+      description: Please search the Issues to see whether your question is already answered.
       options:
-      - label: 我已经搜索了Issues
+      - label: I have searched the existing Issues
         required: true
   - type: textarea
     id: version
     attributes:
-      label: 版本号
-      description: 输入你所使用的Maa-HBR版本号
+      label: Version
+      description: Enter the Maa-HBR version you are using
     validations:
       required: true
   - type: textarea
     id: describe
     attributes:
-      label: 具体内容
-      description: 简要描述你的问题
+      label: Details
+      description: Briefly describe your question
     validations:
       required: true
