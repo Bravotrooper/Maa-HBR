@@ -1,0 +1,75 @@
+{
+    "addons": {
+        "devTools": {
+            "enabled": true
+        },
+        "github": {
+            "enabled": true
+        },
+        "vscode": {
+            "enabled": true
+        }
+    },
+    "controller": {
+        "kinds": [
+            "Adb",
+            "Win32"
+        ]
+    },
+    "features": {
+        "ci": {
+            "enabled": true
+        },
+        "quality": {
+            "enabled": true
+        },
+        "release": {
+            "enabled": true
+        },
+        "vscode": {
+            "enabled": true
+        }
+    },
+    "license": {
+        "spdx": "AGPL-3.0-or-later"
+    },
+    "maafw": {
+        "channel": "stable",
+        "version": ""
+    },
+    "network": {
+        "mode": "auto"
+    },
+    "project": {
+        "displayName": "Maa-HBR Global",
+        "initialTemplate": "agent",
+        "slug": "maa-hbr-global",
+        "version": "0.1.0"
+    },
+    "python": {
+        "devCommand": [
+            "uv",
+            "run",
+            "python",
+            "agent/main.py"
+        ],
+        "recommendedPython": "3.13",
+        "requiresPython": ">=3.13,<3.14"
+    },
+    "resources": [
+        {
+            "enabled": true,
+            "label": "Base",
+            "path": "resource/base",
+            "slug": "base"
+        }
+    ],
+    "runtime": {
+        "mfa": {
+            "channel": "stable",
+            "enabled": true,
+            "version": ""
+        }
+    },
+    "schemaVersion": 2
+}

@@ -1,0 +1,381 @@
+{
+    "StartHBR": {
+        "action": "StartApp",
+        "package": "com.bilibili.heaven"
+    },
+    "EndHBR": {
+        "pre_delay": 2000,
+        "action": "StopApp",
+        "package": "com.bilibili.heaven"
+    },
+    "EndHBR_PC": {
+        "pre_delay": 2000,
+        "action": "DoNothing",
+        "next": [
+            "EndGame",
+            "[JumpBack]Menu"
+        ]
+    },
+    "EndGame": {
+        "recognition": "OCR",
+        "expected": "End Game",
+        "action": "Click",
+        "next": [
+            "OK",
+            "EndGame"
+        ]
+    },
+    "AcceptAgreement": {
+        "recognition": "OCR",
+        "roi": [
+            628,
+            442,
+            176,
+            90
+        ],
+        "expected": "Agree",
+        "action": "Click"
+    },
+    "Login": {
+        "recognition": "OCR",
+        "expected": [
+            "Tap to Start"
+        ],
+        "action": "Click"
+    },
+    "LoginButton": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            455,
+            322,
+            356,
+            140
+        ],
+        "template": "LoginButton.png",
+        "action": "Click"
+    },
+    "EndHomepage": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            20,
+            213,
+            149,
+            144
+        ],
+        "template": "AtHomePage1__70_263_49_44__20_213_149_144.png"
+    },
+    "AtHomepage": {
+        "recognition": "OCR",
+        "roi": [
+            940,
+            635,
+            340,
+            40
+        ],
+        "expected": [
+            "HOME",
+            "Battles"
+        ]
+    },
+    "GoBack": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            0,
+            0,
+            1225,
+            190
+        ],
+        "template": [
+            "GoBack__27_22_50_55__0_0_127_127.png"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 2000
+    },
+    "ExitWindow": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            0,
+            0,
+            1225,
+            190
+        ],
+        "template": [
+            "TopRightGoBack__1121_103_69_67__1071_53_169_167.png"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 2000
+    },
+    "SkipHomepageDialogue": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            0,
+            183,
+            573,
+            392
+        ],
+        "template": "AtHomePage2__0_233_523_292__0_183_573_392.png",
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": [
+            "SkipHomepageDialogue",
+            "EndHomepage"
+        ]
+    },
+    "GoBackHomepage": {
+        "timeout": 300000,
+        "next": [
+            "AtHomepage",
+            "[JumpBack]AcceptAgreement",
+            "[JumpBack]Login",
+            "[JumpBack]LoginButton",
+            "[JumpBack]SkipCutscene",
+            "[JumpBack]EndAutoSweep",
+            "[JumpBack]EndFight",
+            "[JumpBack]ClickScreen",
+            "[JumpBack]SkipStory",
+            "[JumpBack]GoBack",
+            "[JumpBack]ExitWindow",
+            "[JumpBack]ExitMenu",
+            "[JumpBack]HomepageButton",
+            "[JumpBack]OK",
+            "[JumpBack]Cancel",
+            "[JumpBack]SkipTimeLimitShop",
+            "[JumpBack]GetCommonReward"
+        ]
+    },
+    "HomepageButton": {
+        "recognition": "OCR",
+        "roi": [
+            1058,
+            519,
+            222,
+            201
+        ],
+        "expected": "HOME",
+        "pre_wait_freezes": 500,
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": [
+            "OK"
+        ]
+    },
+    "ForceGoBackHomepage": {
+        "post_wait_freezes": 1000,
+        "next": [
+            "AtHomepage",
+            "[JumpBack]ExitWindow",
+            "[JumpBack]ClickTopLeft"
+        ]
+    },
+    "ClickTopLeft": {
+        "roi": [
+            0,
+            0,
+            20,
+            20
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1000
+    },
+    "Click": {
+        "action": "Click",
+        "target": [
+            475,
+            320
+        ]
+    },
+    "ClickScreen": {
+        "recognition": "OCR",
+        "expected": [
+            "Tap to Continue",
+            "Let's go"
+        ],
+        "action": "Click"
+    },
+    "SkipStory": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1056,
+            0,
+            152,
+            145
+        ],
+        "template": "SkipStory__1106_46_52_49__1056_0_152_145.png",
+        "pre_wait_freezes": 500,
+        "action": "Click"
+    },
+    "SwipeUp": {
+        "action": "Swipe",
+        "begin": [
+            681,
+            521
+        ],
+        "end": [
+            681,
+            200
+        ],
+        "duration": 2000,
+        "post_delay": 2000
+    },
+    "SwipeDown": {
+        "action": "Swipe",
+        "begin": [
+            681,
+            200
+        ],
+        "end": [
+            681,
+            521
+        ],
+        "duration": 2000,
+        "post_delay": 2000
+    },
+    "SwipeLeft": {
+        "action": "Swipe",
+        "begin": [
+            681,
+            320
+        ],
+        "end": [
+            200,
+            320
+        ],
+        "duration": 2000,
+        "post_delay": 2000
+    },
+    "SwipeRight": {
+        "action": "Swipe",
+        "begin": [
+            200,
+            320
+        ],
+        "end": [
+            681,
+            320
+        ],
+        "duration": 2000,
+        "post_delay": 2000
+    },
+    "SkipCutscene": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            1056,
+            0,
+            152,
+            145
+        ],
+        "template": "SkipStory__1106_46_52_49__1056_0_152_145.png",
+        "pre_delay": 500,
+        "action": "Click",
+        "post_wait_freezes": 500
+    },
+    "Menu": {
+        "recognition": "OCR",
+        "roi": [
+            30,
+            595,
+            140,
+            92
+        ],
+        "expected": "Menu",
+        "pre_wait_freezes": 500,
+        "action": "Click",
+        "post_wait_freezes": 500
+    },
+    "UnitButton": {
+        "recognition": "OCR",
+        "roi": [
+            362,
+            522,
+            130,
+            126
+        ],
+        "expected": "Squads",
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": [
+            "UnitList"
+        ]
+    },
+    "ExitMenu": {
+        "recognition": "OCR",
+        "roi": [
+            361,
+            547,
+            530,
+            156
+        ],
+        "expected": [
+            "Squads",
+            "Units",
+            "Memorias",
+            "Inventory"
+        ],
+        "action": "Click",
+        "target": [
+            27,
+            22,
+            50,
+            55
+        ],
+        "post_wait_freezes": 500
+    },
+    "Cancel": {
+        "recognition": "OCR",
+        "roi": [
+            94,
+            461,
+            1126,
+            238
+        ],
+        "expected": "Cancel",
+        "pre_wait_freezes": 500,
+        "action": "Click",
+        "post_wait_freezes": 500
+    },
+    "OK": {
+        "recognition": "OCR",
+        "expected": "Confirm",
+        "pre_wait_freezes": 500,
+        "action": "Click",
+        "post_wait_freezes": 500
+    },
+    "SkipTimeLimitShop": {
+        "recognition": "OCR",
+        "roi": [
+            469,
+            80,
+            329,
+            113
+        ],
+        "expected": "Limited Shop",
+        "pre_wait_freezes": 500,
+        "action": "Click",
+        "target": [
+            0,
+            0,
+            20,
+            20
+        ]
+    },
+    "SkipBaseball": {
+        "recognition": "OCR",
+        "expected": "Center Counter",
+        "pre_wait_freezes": 500,
+        "action": "Click",
+        "post_wait_freezes": 500
+    },
+    "GetCommonReward": {
+        "recognition": "OCR",
+        "roi": [
+            287,
+            337,
+            679,
+            383
+        ],
+        "expected": "Claim",
+        "pre_wait_freezes": 500,
+        "action": "Click",
+        "post_wait_freezes": 500
+    }
+}

@@ -1,0 +1,1458 @@
+{
+    "interface_version": 2,
+    "name": "maa-hbr-global",
+    "label": "Maa-HBR Global",
+    "icon": "resource/base/image/logo.ico",
+    "version": "v0.1.0",
+    "license": "LICENSE",
+    "description": "MaaFramework automation project for Heaven Burns Red (Global server)",
+    "controller": [
+        {
+            "name": "Emulator",
+            "label": "Android Emulator",
+            "type": "Adb"
+        },
+        {
+            "name": "PC",
+            "label": "PC Client",
+            "type": "Win32",
+            "win32": {
+                "mouse": "Seize",
+                "screencap": "FramePool"
+            }
+        }
+    ],
+    "resource": [
+        {
+            "name": "Global",
+            "path": [
+                "./resource/base"
+            ]
+        }
+    ],
+    "task": [
+        {
+            "name": "Start Game",
+            "entry": "StartHBR",
+            "default_check": true,
+            "description": "Start the game (if not already running).\nNote: this task cannot launch the PC client. Configure PC launch under Settings > Startup Settings."
+        },
+        {
+            "name": "Return to Home",
+            "entry": "GoBackHomepage",
+            "default_check": true,
+            "description": "Return to Home after starting the game before running other tasks."
+        },
+        {
+            "name": "Prism Battle",
+            "entry": "StartBattle",
+            "default_check": false,
+            "description": "Team name must include its 2-digit index (01-20); pad with a leading 0 below 10. e.g. 03TimeTraining, 12GemPrism.",
+            "pipeline_override": {
+                "SelectStageType": {
+                    "roi": [
+                        724,
+                        517,
+                        103,
+                        45
+                    ],
+                    "expected": "Prism Battle"
+                }
+            },
+            "option": [
+                "Prism Battle Boss",
+                "Consume Stamina / Ticket",
+                "Consume Count",
+                "Select Team",
+                "Skip Battle"
+            ]
+        },
+        {
+            "name": "Gem Prism Battle",
+            "entry": "StartBattle",
+            "default_check": false,
+            "description": "Team name must include its 2-digit index (01-20); pad with a leading 0 below 10. e.g. 03TimeTraining, 12GemPrism.",
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "Gem Prism Battle"
+                }
+            },
+            "option": [
+                "Gem Prism Battle Boss",
+                "Consume Stamina / Ticket",
+                "Consume Count",
+                "Select Team",
+                "Skip Battle"
+            ]
+        },
+        {
+            "name": "Orb Boss",
+            "entry": "StartBattle",
+            "default_check": false,
+            "description": "Team name must include its 2-digit index (01-20); pad with a leading 0 below 10. e.g. 03TimeTraining, 12GemPrism.",
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "Orb Boss",
+                    "next": "SelectOrbBossType"
+                }
+            },
+            "option": [
+                "Orb Boss",
+                "Orb Boss Difficulty",
+                "Consume Stamina / Ticket",
+                "Consume Count",
+                "Select Team"
+            ]
+        },
+        {
+            "name": "Current Event Prism Battle",
+            "entry": "StartBattle",
+            "default_check": false,
+            "description": "Team name must include its 2-digit index (01-20); pad with a leading 0 below 10. e.g. 03TimeTraining, 12GemPrism.",
+            "pipeline_override": {
+                "StartBattle": {
+                    "next": "Event"
+                }
+            },
+            "option": [
+                "Consume Stamina / Ticket",
+                "Consume Count",
+                "Select Team",
+                "Skip Battle"
+            ]
+        },
+        {
+            "name": "Featured Event Prism Battle",
+            "entry": "StartBattle",
+            "default_check": false,
+            "description": "Team name must include its 2-digit index (01-20); pad with a leading 0 below 10. e.g. 03TimeTraining, 12GemPrism.",
+            "pipeline_override": {
+                "StartBattle": {
+                    "next": "Event"
+                },
+                "Event": {
+                    "next": "EnterPastStoryEvent"
+                },
+                "SelectEvent": {
+                    "roi": [
+                        451,
+                        57,
+                        331,
+                        86
+                    ],
+                    "expected": [
+                        "Open",
+                        "Featured"
+                    ]
+                }
+            },
+            "option": [
+                "Selected Event Index",
+                "Consume Stamina / Ticket",
+                "Consume Count",
+                "Select Team",
+                "Skip Battle"
+            ]
+        },
+        {
+            "name": "Enhancement Corridor Sweep",
+            "entry": "StartBattle",
+            "default_check": false,
+            "description": "Team name must include its 2-digit index (01-20); pad with a leading 0 below 10. e.g. 03TimeTraining, 12GemPrism.",
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "Wastes",
+                    "next": "DungeonClickToFirstPage"
+                },
+                "StartFight": {
+                    "expected": "Skip"
+                },
+                "Sally": {
+                    "expected": "Skip"
+                }
+            },
+            "option": [
+                "Select Corridor Stage",
+                "Consume Stamina / Ticket",
+                "Consume Count",
+                "Select Team"
+            ]
+        },
+        {
+            "name": "Jewel Maze Sweep",
+            "entry": "StartBattle",
+            "default_check": false,
+            "description": "Only sweeps B46-B50.\nTeam name must include its 2-digit index (01-20); pad with a leading 0 below 10. e.g. 03TimeTraining, 12GemPrism.",
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "Wastes",
+                    "next": "DungeonClickToFirstPage"
+                },
+                "SelectDungeonType": {
+                    "expected": "Jewel Maze"
+                },
+                "StartFight": {
+                    "expected": "Skip"
+                },
+                "Sally": {
+                    "expected": "Skip"
+                },
+                "SelectDungeonLevel": {
+                    "expected": "B46-B50"
+                }
+            },
+            "option": [
+                "Consume Stamina / Ticket",
+                "Consume Count",
+                "Select Team"
+            ]
+        },
+        {
+            "name": "Holy Ring Garden Sweep",
+            "entry": "StartBattle",
+            "default_check": false,
+            "description": "Team name must include its 2-digit index (01-20); pad with a leading 0 below 10. e.g. 03TimeTraining, 12GemPrism.",
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "Wastes",
+                    "next": "DungeonClickToFirstPage"
+                },
+                "SelectDungeonType": {
+                    "expected": "Holy Ring Garden"
+                },
+                "StartFight": {
+                    "expected": "Skip"
+                },
+                "Sally": {
+                    "expected": "Skip"
+                }
+            },
+            "option": [
+                "Select Holy Garden Stage",
+                "Consume Stamina / Ticket",
+                "Consume Count",
+                "Select Team"
+            ]
+        },
+        {
+            "name": "Daily Free Recruit",
+            "entry": "Lottery",
+            "default_check": true,
+            "description": "Set this to at least the number of banners with free draws available (e.g. 2 banners with free draws -> set to 2)."
+        },
+        {
+            "name": "Claim Weekly Free Pack",
+            "entry": "WeeklyFreeGift",
+            "default_check": true
+        },
+        {
+            "name": "Claim Gifts",
+            "entry": "Gift",
+            "default_check": true
+        },
+        {
+            "name": "Claim Mission Rewards",
+            "entry": "Mission",
+            "default_check": true
+        },
+        {
+            "name": "Claim Incentive Mission Rewards",
+            "entry": "RewardMission",
+            "default_check": true
+        },
+        {
+            "name": "Time Training Field",
+            "entry": "EnterTimeTrainingArena",
+            "default_check": true
+        },
+        {
+            "name": "Story Dungeon Auto",
+            "entry": "MainStory",
+            "default_check": false,
+            "description": "Sweep the maze for solutions or to level skills",
+            "pipeline_override": {
+                "Menu": {
+                    "next": "UnitButton"
+                }
+            },
+            "option": [
+                "Select Team",
+                "Select Story Dungeon"
+            ]
+        },
+        {
+            "name": "Arena Auto",
+            "entry": "StrengthenAndCultivate",
+            "default_check": false,
+            "description": "Only selects the highest unlocked difficulty (latest: Special Training II).\nTeam name must include its 2-digit index (01-20); pad with a leading 0 below 10. e.g. 03TimeTraining, 12GemPrism.",
+            "pipeline_override": {
+                "SelectStageType": {
+                    "expected": "Arena",
+                    "next": [
+                        "ArenaTraining",
+                        "[JumpBack]SkipStory"
+                    ]
+                },
+                "StartFight": {
+                    "expected": "Sortie"
+                },
+                "EndFight": {
+                    "next": "FightAgainLoop"
+                }
+            },
+            "option": [
+                "Select Team"
+            ]
+        },
+        {
+            "name": "Arts Battle",
+            "entry": "StartCasual",
+            "pipeline_override": {
+                "HasSelectedUnit": {
+                    "next": [
+                        "StartArtsBattle",
+                        "[JumpBack]GoBack"
+                    ]
+                },
+                "SelectUnit": {
+                    "post_wait_freezes": 1000,
+                    "next": [
+                        "StartArtsBattle",
+                        "[JumpBack]GoBack"
+                    ]
+                }
+            },
+            "option": [
+                "Select Team",
+                "Select Simulation Stage"
+            ]
+        },
+        {
+            "name": "Exit Game (Android)",
+            "entry": "EndHBR"
+        },
+        {
+            "name": "Exit Game (PC)",
+            "entry": "EndHBR_PC"
+        }
+    ],
+    "option": {
+        "Prism Battle Boss": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "Abyssal Crusher",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "Abyssal Crusher"
+                        }
+                    }
+                },
+                {
+                    "name": "Chrysalis",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "Chrysalis"
+                        }
+                    }
+                },
+                {
+                    "name": "Razorwing",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "Razorwing"
+                        }
+                    }
+                }
+            ]
+        },
+        "Gem Prism Battle Boss": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "Alloy Crusher",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "Alloy Crusher"
+                        }
+                    }
+                },
+                {
+                    "name": "Hail Gorgon",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "Hail Gorgon"
+                        }
+                    }
+                },
+                {
+                    "name": "Pyle Golem T",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "Pyle Golem T"
+                        }
+                    }
+                },
+                {
+                    "name": "Gyrevault",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "Gyrevault"
+                        }
+                    }
+                },
+                {
+                    "name": "Veiled Charon O",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "Veiled Charon O"
+                        }
+                    }
+                },
+                {
+                    "name": "Arachne A",
+                    "pipeline_override": {
+                        "SelectBoss": {
+                            "expected": "Arachne A"
+                        }
+                    }
+                }
+            ]
+        },
+        "Orb Boss": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "Critical Orb - Exo Observer R",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                201,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Exo Observer R"
+                        }
+                    }
+                },
+                {
+                    "name": "Revive Orb - Exo Observer B",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                201,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Exo Observer B"
+                        }
+                    }
+                },
+                {
+                    "name": "Boost Orb - Exo Observer Y",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                201,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Exo Observer Y"
+                        }
+                    }
+                },
+                {
+                    "name": "Shield Orb - Exo Observer W",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                201,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Exo Observer W"
+                        }
+                    }
+                },
+                {
+                    "name": "Assault Orb - Exo Observer P",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                201,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Exo Observer P"
+                        }
+                    }
+                },
+                {
+                    "name": "Focus Orb - Nihil Sinister R",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                490,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Nihil Sinister R"
+                        }
+                    }
+                },
+                {
+                    "name": "Fill Orb - Nihil Sinister B",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                490,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Nihil Sinister B"
+                        }
+                    }
+                },
+                {
+                    "name": "Heal Orb - Nihil Sinister Y",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                490,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Nihil Sinister Y"
+                        }
+                    }
+                },
+                {
+                    "name": "Soften Orb - Nihil Sinister W",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                490,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Nihil Sinister W"
+                        }
+                    }
+                },
+                {
+                    "name": "Decay Orb - Nihil Sinister P",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                490,
+                                124
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Nihil Sinister P"
+                        }
+                    }
+                },
+                {
+                    "name": "Amon R",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                778,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Amon R"
+                        }
+                    }
+                },
+                {
+                    "name": "Amon B",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                778,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Amon B"
+                        }
+                    }
+                },
+                {
+                    "name": "Amon Y",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                778,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Amon Y"
+                        }
+                    }
+                },
+                {
+                    "name": "Amon W",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                778,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Amon W"
+                        }
+                    }
+                },
+                {
+                    "name": "Amon P",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                778,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "expected": "Amon P"
+                        }
+                    }
+                },
+                {
+                    "name": "Exo Observer Ω",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                1074,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "recognition": "TemplateMatch",
+                            "template": [
+                                "OrbBossOmega1.png"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Nihil Sinister Ω",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                1074,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "recognition": "TemplateMatch",
+                            "template": [
+                                "OrbBossOmega2.png"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Amon Ω",
+                    "pipeline_override": {
+                        "SelectOrbBossType": {
+                            "target": [
+                                1074,
+                                126
+                            ]
+                        },
+                        "SelectOrbBoss": {
+                            "recognition": "TemplateMatch",
+                            "template": [
+                                "OrbBossOmega3.png"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "Orb Boss Difficulty": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "Lv.1",
+                    "pipeline_override": {
+                        "HasSelectedOrbLevel": {
+                            "expected": "1"
+                        }
+                    }
+                },
+                {
+                    "name": "Lv.2",
+                    "pipeline_override": {
+                        "HasSelectedOrbLevel": {
+                            "expected": "2"
+                        }
+                    }
+                },
+                {
+                    "name": "Lv.3",
+                    "pipeline_override": {
+                        "HasSelectedOrbLevel": {
+                            "expected": "3"
+                        }
+                    }
+                },
+                {
+                    "name": "Lv.4",
+                    "pipeline_override": {
+                        "HasSelectedOrbLevel": {
+                            "expected": "4"
+                        }
+                    }
+                }
+            ],
+            "default_case": "Lv.4"
+        },
+        "Consume Count": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "Clear Remaining Stamina",
+                    "pipeline_override": {
+                        "AtConfirmConsumeRate": {
+                            "next": [
+                                "ClearAP",
+                                "APOK"
+                            ]
+                        },
+                        "APOK": {
+                            "next": [
+                                "APOK",
+                                "HasSelectedUnit",
+                                "UnitList",
+                                "StartFight",
+                                "ApNotEnough"
+                            ]
+                        },
+                        "ApNotEnough": {
+                            "next": "ForceGoBackHomepage"
+                        }
+                    }
+                },
+                {
+                    "name": "1",
+                    "pipeline_override": {
+                        "AtConfirmConsumeRate": {
+                            "next": "APOK"
+                        },
+                        "ConsumeNAPs": {
+                            "expected": "1"
+                        }
+                    }
+                },
+                {
+                    "name": "2",
+                    "pipeline_override": {
+                        "ConsumeNAPs": {
+                            "expected": "2"
+                        }
+                    }
+                },
+                {
+                    "name": "3",
+                    "pipeline_override": {
+                        "ConsumeNAPs": {
+                            "expected": "3"
+                        }
+                    }
+                },
+                {
+                    "name": "4",
+                    "pipeline_override": {
+                        "ConsumeNAPs": {
+                            "expected": "4"
+                        }
+                    }
+                },
+                {
+                    "name": "5",
+                    "pipeline_override": {
+                        "ConsumeNAPs": {
+                            "expected": "5"
+                        }
+                    }
+                }
+            ]
+        },
+        "Select Team": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "1",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "01"
+                        },
+                        "SelectUnit": {
+                            "expected": "01"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "01"
+                        }
+                    }
+                },
+                {
+                    "name": "2",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "02"
+                        },
+                        "SelectUnit": {
+                            "expected": "02"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "02"
+                        }
+                    }
+                },
+                {
+                    "name": "3",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "03"
+                        },
+                        "SelectUnit": {
+                            "expected": "03"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "03"
+                        }
+                    }
+                },
+                {
+                    "name": "4",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "04"
+                        },
+                        "SelectUnit": {
+                            "expected": "04"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "04"
+                        }
+                    }
+                },
+                {
+                    "name": "5",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "05"
+                        },
+                        "SelectUnit": {
+                            "expected": "05"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "05"
+                        }
+                    }
+                },
+                {
+                    "name": "6",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "06"
+                        },
+                        "SelectUnit": {
+                            "expected": "06"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "06"
+                        }
+                    }
+                },
+                {
+                    "name": "7",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "07"
+                        },
+                        "SelectUnit": {
+                            "expected": "07"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "07"
+                        }
+                    }
+                },
+                {
+                    "name": "8",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "08"
+                        },
+                        "SelectUnit": {
+                            "expected": "08"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "08"
+                        }
+                    }
+                },
+                {
+                    "name": "9",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "09"
+                        },
+                        "SelectUnit": {
+                            "expected": "09"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "09"
+                        }
+                    }
+                },
+                {
+                    "name": "10",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "10"
+                        },
+                        "SelectUnit": {
+                            "expected": "10"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "10"
+                        }
+                    }
+                },
+                {
+                    "name": "11",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "11"
+                        },
+                        "SelectUnit": {
+                            "expected": "11"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "11"
+                        }
+                    }
+                },
+                {
+                    "name": "12",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "12"
+                        },
+                        "SelectUnit": {
+                            "expected": "12"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "12"
+                        }
+                    }
+                },
+                {
+                    "name": "13",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "13"
+                        },
+                        "SelectUnit": {
+                            "expected": "13"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "13"
+                        }
+                    }
+                },
+                {
+                    "name": "14",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "14"
+                        },
+                        "SelectUnit": {
+                            "expected": "14"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "14"
+                        }
+                    }
+                },
+                {
+                    "name": "15",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "15"
+                        },
+                        "SelectUnit": {
+                            "expected": "15"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "15"
+                        }
+                    }
+                },
+                {
+                    "name": "16",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "16"
+                        },
+                        "SelectUnit": {
+                            "expected": "16"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "16"
+                        }
+                    }
+                },
+                {
+                    "name": "17",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "17"
+                        },
+                        "SelectUnit": {
+                            "expected": "17"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "17"
+                        }
+                    }
+                },
+                {
+                    "name": "18",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "18"
+                        },
+                        "SelectUnit": {
+                            "expected": "18"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "18"
+                        }
+                    }
+                },
+                {
+                    "name": "19",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "19"
+                        },
+                        "SelectUnit": {
+                            "expected": "19"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "19"
+                        }
+                    }
+                },
+                {
+                    "name": "20",
+                    "pipeline_override": {
+                        "HasSelectedUnit": {
+                            "expected": "20"
+                        },
+                        "SelectUnit": {
+                            "expected": "20"
+                        },
+                        "HasSelectedArtsBattleUnit": {
+                            "expected": "20"
+                        }
+                    }
+                }
+            ]
+        },
+        "Select Story Dungeon": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "Main Story Ch.2 Day25 4:00",
+                    "pipeline_override": {
+                        "SelectStageType": {
+                            "expected": "Trace the Past",
+                            "next": [
+                                "SelectStory",
+                                "[JumpBack]PreviousStory",
+                                "[JumpBack]NextStory"
+                            ]
+                        },
+                        "SelectStory": {
+                            "expected": "Chapter 2"
+                        },
+                        "PreviousStory": {
+                            "expected": [
+                                "Chapter 3",
+                                "Chapter 4",
+                                "Chapter 5"
+                            ]
+                        },
+                        "NextStory": {
+                            "expected": [
+                                "Prologue",
+                                "Chapter 1"
+                            ]
+                        },
+                        "SelectDay": {
+                            "expected": "25"
+                        },
+                        "SelectTime": {
+                            "expected": "4:00"
+                        },
+                        "PreviousTime": {
+                            "recognition": "DirectHit"
+                        },
+                        "SelectUnit": {
+                            "next": [
+                                "NextTimePeriod",
+                                "[JumpBack]GoBack",
+                                "[JumpBack]ExitMenu"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "Consume Stamina / Ticket": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "Stamina (use Stamina Stone if short)",
+                    "pipeline_override": {
+                        "UseAPOrTickets": {
+                            "template": [
+                                "ConsumeAp.png"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Stamina (use Backup Stamina if short)",
+                    "pipeline_override": {
+                        "UseAPOrTickets": {
+                            "template": [
+                                "ConsumeAp.png"
+                            ]
+                        },
+                        "ConsumeAPStones": {
+                            "expected": "Use Backup Stamina"
+                        }
+                    }
+                },
+                {
+                    "name": "Backup Stamina",
+                    "pipeline_override": {
+                        "UseAPOrTickets": {
+                            "template": [
+                                "ConsumeBackupAp.png"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Stamina Stone",
+                    "pipeline_override": {
+                        "UseAPOrTickets": {
+                            "template": [
+                                "ConsumeApStone.png"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Tickets",
+                    "pipeline_override": {
+                        "UseAPOrTickets": {
+                            "template": [
+                                "ConsumeDungeonTicket.png",
+                                "ConsumePrismTicket.png",
+                                "ConsumeOrbTicket.png"
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "Selected Event Index": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "1",
+                    "pipeline_override": {
+                        "SelectEvent": {
+                            "target_offset": [
+                                100,
+                                150,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "2",
+                    "pipeline_override": {
+                        "SelectEvent": {
+                            "target_offset": [
+                                300,
+                                150,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "3",
+                    "pipeline_override": {
+                        "SelectEvent": {
+                            "target_offset": [
+                                500,
+                                150,
+                                0,
+                                0
+                            ]
+                        }
+                    }
+                }
+            ]
+        },
+        "Select Simulation Stage": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "31A Normal",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31A\\]Normal"
+                        }
+                    }
+                },
+                {
+                    "name": "31A Hard",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31A\\]Hard"
+                        }
+                    }
+                },
+                {
+                    "name": "31B Normal",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31B\\]Normal"
+                        }
+                    }
+                },
+                {
+                    "name": "31B Hard",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31B\\]Hard"
+                        }
+                    }
+                },
+                {
+                    "name": "31C Normal",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31C\\]Normal"
+                        }
+                    }
+                },
+                {
+                    "name": "31C Hard",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31C\\]Hard"
+                        }
+                    }
+                },
+                {
+                    "name": "31D Normal",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31D\\]Normal"
+                        }
+                    }
+                },
+                {
+                    "name": "31D Hard",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31D\\]Hard"
+                        }
+                    }
+                },
+                {
+                    "name": "31E Normal",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31E\\]Normal"
+                        }
+                    }
+                },
+                {
+                    "name": "31E Hard",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31E\\]Hard"
+                        }
+                    }
+                },
+                {
+                    "name": "31F Normal",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31F\\]Normal"
+                        }
+                    }
+                },
+                {
+                    "name": "31F Hard",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31F\\]Hard"
+                        }
+                    }
+                },
+                {
+                    "name": "31X Normal",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31X\\]Normal"
+                        }
+                    }
+                },
+                {
+                    "name": "31X Hard",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[31X\\]Hard"
+                        }
+                    }
+                },
+                {
+                    "name": "MIX Hard",
+                    "pipeline_override": {
+                        "SelectArtsBattleLevel": {
+                            "expected": "\\[MIX\\]Hard"
+                        }
+                    }
+                },
+                {
+                    "name": "Endless Mode",
+                    "pipeline_override": {
+                        "SelectArtsBattleMode": {
+                            "next": "SelectArtsBattleEndless"
+                        },
+                        "SelectArtsBattleLevel": {
+                            "expected": "Endless Mode"
+                        }
+                    }
+                }
+            ]
+        },
+        "Select Corridor Stage": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "Corridor of Flame",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "Corridor of Flame"
+                        }
+                    }
+                },
+                {
+                    "name": "Corridor of Ice",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "Corridor of Ice"
+                        }
+                    }
+                },
+                {
+                    "name": "Corridor of Thunder",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "Corridor of Thunder"
+                        }
+                    }
+                },
+                {
+                    "name": "Corridor of Light",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "Corridor of Light"
+                        }
+                    }
+                },
+                {
+                    "name": "Corridor of Darkness",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "Corridor of Darkness"
+                        }
+                    }
+                },
+                {
+                    "name": "Golden Flea Nest",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "Golden Flea Nest"
+                        }
+                    }
+                }
+            ]
+        },
+        "Select Holy Garden Stage": {
+            "type": "select",
+            "cases": [
+                {
+                    "name": "Thunder Garden",
+                    "pipeline_override": {
+                        "SelectDungeonLevel": {
+                            "expected": "Thunder Garden"
+                        }
+                    }
+                }
+            ]
+        },
+        "Skip Battle": {
+            "type": "switch",
+            "cases": [
+                {
+                    "name": "Yes",
+                    "pipeline_override": {
+                        "StartFight": {
+                            "expected": "Skip"
+                        },
+                        "Sally": {
+                            "expected": "Skip"
+                        }
+                    }
+                },
+                {
+                    "name": "No"
+                }
+            ]
+        }
+    }
+}

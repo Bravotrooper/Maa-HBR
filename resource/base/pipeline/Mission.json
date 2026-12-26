@@ -1,0 +1,215 @@
+{
+    "Mission": {
+        "recognition": "OCR",
+        "roi": [
+            270,
+            630,
+            200,
+            80
+        ],
+        "expected": "Missions",
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": [
+            "MonthlyMission",
+            "Mission"
+        ]
+    },
+    "GetReward": {
+        "recognition": "TemplateMatch",
+        "template": "MissionGetReward__999_606_210_53__949_556_310_153.png",
+        "action": "Click",
+        "post_wait_freezes": 2000
+    },
+    "MissionPopup": {
+        "recognition": "Or",
+        "any_of": [
+            "GetReward",
+            "OK",
+            "ClickScreen"
+        ],
+        "action": "Click",
+        "post_wait_freezes": 1000
+    },
+    "MonthlyMission": {
+        "recognition": "OCR",
+        "expected": "Monthly Missions",
+        "action": "Click",
+        "post_wait_freezes": 2000,
+        "next": [
+            "[JumpBack]MissionPopup",
+            "DailyMission"
+        ]
+    },
+    "DailyMission": {
+        "recognition": "OCR",
+        "expected": "Pass",
+        "action": "Click",
+        "target": [
+            13,
+            17,
+            79,
+            70
+        ],
+        "post_wait_freezes": 500,
+        "next": "ConfirmAtDailyMission"
+    },
+    "ConfirmAtDailyMission": {
+        "recognition": "OCR",
+        "roi": [
+            77,
+            0,
+            160,
+            101
+        ],
+        "expected": "Missions",
+        "pre_wait_freezes": 1000,
+        "action": "Click",
+        "target": [
+            66,
+            133,
+            139,
+            22
+        ],
+        "next": [
+            "[JumpBack]MissionPopup",
+            "WeeklyMission"
+        ]
+    },
+    "WeeklyMission": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            67,
+            1280,
+            150
+        ],
+        "expected": "Weekly",
+        "action": "Click",
+        "next": [
+            "[JumpBack]MissionPopup",
+            "AccumulatedMission"
+        ]
+    },
+    "AccumulatedMission": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            67,
+            1280,
+            150
+        ],
+        "expected": "Milestones",
+        "action": "Click",
+        "post_delay": 3000,
+        "next": [
+            "[JumpBack]MissionPopup",
+            "ChallengeMission"
+        ]
+    },
+    "ChallengeMission": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            67,
+            1280,
+            150
+        ],
+        "expected": "Challenges",
+        "action": "Click",
+        "next": [
+            "[JumpBack]MissionPopup",
+            "EventMission"
+        ]
+    },
+    "EventMission": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            67,
+            1280,
+            150
+        ],
+        "expected": "Event",
+        "action": "Click",
+        "post_delay": 500,
+        "next": [
+            "[JumpBack]MissionPopup",
+            "LimitedTimeMission"
+        ]
+    },
+    "LimitedTimeMission": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            67,
+            1280,
+            150
+        ],
+        "expected": "Limited Time",
+        "action": "Click",
+        "next": [
+            "[JumpBack]MissionPopup",
+            "BackToHomepage"
+        ]
+    },
+    "BackToHomepage": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            67,
+            1280,
+            150
+        ],
+        "expected": "Limited Time",
+        "next": "GoBackHomepage"
+    },
+    "RewardMission": {
+        "next": [
+            "EnterRewardMission",
+            "[JumpBack]Menu"
+        ]
+    },
+    "EnterRewardMission": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            0,
+            477,
+            457
+        ],
+        "expected": "Incentive Missions",
+        "action": "Click",
+        "post_wait_freezes": 2000,
+        "next": [
+            "NoReward",
+            "[JumpBack]GetReward1"
+        ]
+    },
+    "GetReward1": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            948,
+            549,
+            328,
+            151
+        ],
+        "template": "MissionGetReward__999_606_210_53__949_556_310_153.png",
+        "action": "Click",
+        "post_wait_freezes": 2000,
+        "next": "OK"
+    },
+    "NoReward": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            948,
+            549,
+            328,
+            151
+        ],
+        "template": "NoReward.png",
+        "next": [
+            "GoBackHomepage"
+        ]
+    }
+}

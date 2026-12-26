@@ -1,0 +1,186 @@
+{
+    "Gift": {
+        "next": [
+            "GiftHomeButton",
+            "GiftMenuButton",
+            "GiftOpenMenu",
+            "GiftBox"
+        ]
+    },
+    "GiftHomeButton": {
+        "recognition": "OCR",
+        "roi": [
+            207,
+            557,
+            178,
+            163
+        ],
+        "expected": "Gift",
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": [
+            "GiftBox",
+            "GiftHomeButton"
+        ]
+    },
+    "GiftMenuButton": {
+        "recognition": "OCR",
+        "roi": [
+            650,
+            440,
+            110,
+            60
+        ],
+        "expected": "^Gift$",
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": [
+            "GiftBox",
+            "GiftMenuButton"
+        ]
+    },
+    "GiftOpenMenu": {
+        "recognition": "OCR",
+        "roi": [
+            30,
+            595,
+            140,
+            92
+        ],
+        "expected": "Menu",
+        "pre_wait_freezes": 500,
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "GiftMenuButton",
+            "GiftOpenMenu",
+            "GoBackHomepage"
+        ]
+    },
+    "GiftBox": {
+        "recognition": "OCR",
+        "roi": [
+            0,
+            0,
+            245,
+            110
+        ],
+        "expected": "Gift Box",
+        "post_wait_freezes": 500,
+        "next": [
+            "GetGift",
+            "GoBackHomepage"
+        ]
+    },
+    "GetGift": {
+        "recognition": "TemplateMatch",
+        "roi": [
+            987,
+            606,
+            242,
+            55
+        ],
+        "template": "GetGift__987_606_242_55__937_556_342_155.png",
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": [
+            "GetGift",
+            "GetConfirm",
+            "GoBackHomepage"
+        ]
+    },
+    "GetConfirm": {
+        "recognition": "OCR",
+        "roi": [
+            737,
+            582,
+            130,
+            49
+        ],
+        "expected": "Receive",
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "GetOK",
+            "GetCancel"
+        ]
+    },
+    "GetOK": {
+        "recognition": "OCR",
+        "expected": "Confirm",
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": [
+            "GetOK",
+            "GoBackHomepage"
+        ]
+    },
+    "GetCancel": {
+        "recognition": "OCR",
+        "expected": "Cancel",
+        "action": "Click",
+        "post_wait_freezes": 500,
+        "next": "GoBackHomepage"
+    },
+    "WeeklyFreeGift": {
+        "post_wait_freezes": 1000,
+        "next": [
+            "HasWeeklyFreeGift",
+            "GoBackHomepage"
+        ]
+    },
+    "HasWeeklyFreeGift": {
+        "recognition": "OCR",
+        "roi": [
+            921,
+            34,
+            252,
+            83
+        ],
+        "expected": "Free Pack",
+        "action": "Click",
+        "target": [
+            1113,
+            40,
+            25,
+            26
+        ],
+        "post_wait_freezes": 1000,
+        "next": [
+            "PurchaseWeeklyFreeGift",
+            "HasWeeklyFreeGift"
+        ]
+    },
+    "PurchaseWeeklyFreeGift": {
+        "recognition": "OCR",
+        "expected": "Weekly Free Pack",
+        "action": "Click",
+        "target_offset": [
+            14,
+            114,
+            -30,
+            0
+        ],
+        "post_wait_freezes": 1000,
+        "next": [
+            "ConfirmPurchase",
+            "PurchaseWeeklyFreeGift"
+        ]
+    },
+    "ConfirmPurchase": {
+        "recognition": "OCR",
+        "roi": [
+            295,
+            458,
+            726,
+            178
+        ],
+        "expected": "Purchase",
+        "action": "Click",
+        "post_wait_freezes": 1000,
+        "next": [
+            "ConfirmPurchase",
+            "GoBackHomepage"
+        ]
+    }
+}
